@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cryptic No. 1 and No. 2</title>
+<meta name="claude:search" content="Cryptic crosswords on a black page, each a 15 by 15 grid with an on-screen keyboard. Every letter typed turns its square into a window onto a colour-field painting in crimson and rust hidden behind the grid, and a row of circles under the grid spells a solution as the ringed squares are filled. Nothing is confirmed until a whole grid is right. Crossword puzzles, word puzzles.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+:root{
+  /* Plan: a colour-field painting hidden behind a crossword. Black page, ivory squares; each letter typed turns its
+     square into a window onto the painting (soft-edged fields of colour on a dark ground, set in the script as ART),
+     so the picture develops as the grid fills. A sheet (masthead with the puzzle tabs, board) sits above a fixed dock
+     (solution word, current clue, keyboard). The painting is only ever seen through the squares; a finished grid
+     stays as it is, with a line of congratulation under it. */
+  --bg:#000; --paper:#f1eadb; --ink:#17140f; --graphite:#7a7469; --mute:#958e82; --line:#2c2925; --key:#1c1a17;
+  --ours:#f3c79a; --word:rgba(118,164,226,.42); --at:rgba(64,128,226,.64); --ring:#2b63c4; --mark:#b4532a; --shown:#7c2d12; --bad:#a01212;
+  --font:"Newsreader",Georgia,"Times New Roman",serif;
+  --cs:calc((min(100vw - 20px, 456px) - 28px) / 15);
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--paper);font-family:var(--font);display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--at);outline-offset:2px}
+.l{display:block;text-box:trim-both cap alphabetic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sheet{flex:1;min-height:0;overflow-y:auto;padding:10px 10px 28px;scrollbar-width:none}
+#sheet::-webkit-scrollbar{display:none}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:456px;margin:0 auto 8px}
+#tabs{display:flex;gap:4px;margin-right:auto}
+#tabs button{padding:5px 9px;white-space:nowrap;border-radius:999px;font-size:14px;letter-spacing:.05em;color:var(--mute)}
+#tabs button[aria-pressed=true]{background:var(--key);color:var(--paper)}
+#tabs button.done::after{content:"\00a0\2713"}
+.mast h1{margin:0;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.mast p{margin:0;font-size:15px;font-style:italic;color:var(--mute)}
+#board{position:relative;width:max-content;margin:6px auto 0}
+#grid{position:relative;z-index:1;display:grid;grid-auto-rows:var(--cs);gap:var(--gap,2px);width:max-content;-webkit-user-select:none;user-select:none}
+/* a square: its window onto the painting, then the selection wash, then the letter and its number */
+.c{position:relative;display:grid;place-items:center;background:var(--paper);color:var(--ink);
+  font-size:calc(var(--cs)*.6);font-weight:600;line-height:1;text-transform:uppercase;transition:color .4s}
+.c.t{background:var(--ours)}
+.b{background:none}
+.pt{position:absolute;inset:0;pointer-events:none;background-image:var(--art);
+  background-size:calc(var(--cols)*var(--cs) + (var(--cols) - 1)*var(--gap)) calc(var(--rows)*var(--cs) + (var(--rows) - 1)*var(--gap));
+  background-position:calc(var(--c)*(var(--cs) + var(--gap))*-1) calc(var(--r)*(var(--cs) + var(--gap))*-1);
+  opacity:0;transform:scale(.25);border-radius:50%;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),border-radius .6s ease,filter .4s}
+.c.inked .pt,#grid.preview .pt{opacity:1;transform:none;border-radius:0}   /* the colour soaks in from the middle of the square */
+#grid.drain .pt{transition-delay:var(--dd)}
+.c.inked.lt,#grid.preview .c.lt{color:var(--paper)}
+.c.inked > .l{text-shadow:0 0 3px rgba(255,255,255,.3)}                    /* a faint halo keeps letters clear where a square straddles two colours */
+.c.inked.lt > .l{text-shadow:0 0 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.5)}
+.c::after{content:"";position:absolute;inset:0;pointer-events:none;transition:background-color .12s}
+.c.on::after{background:var(--word)}
+.c.at::after{background:var(--at);box-shadow:inset 0 0 0 2px var(--ring)}
+.c.inked.on::after{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
+.c.inked.at::after{background:rgba(255,255,255,.36);box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 0 3.5px rgba(0,0,0,.4)}
+.c.sweep::after{animation:sweep .75s ease var(--sw) backwards}             /* a filled answer catches the light once, square by square */
+@keyframes sweep{0%,100%{background-color:rgba(255,255,255,0)}45%{background-color:rgba(255,255,255,.5)}}
+.c > .l,.c > .n{position:relative;z-index:2}
+.c.rev > .l{font-style:italic}
+.c.bad > .l{text-decoration:line-through;text-decoration-thickness:2px}
+.c.bad .pt{filter:grayscale(1) brightness(.7)}
+.c > .n{position:absolute;top:2px;left:3px;font:500 max(7px,calc(var(--cs)*.25))/1 ui-sans-serif,system-ui,sans-serif;color:inherit;opacity:.75}
+.c.sol::before{content:"";position:absolute;inset:2px;z-index:2;border-radius:50%;box-shadow:inset 0 0 0 1.3px var(--mark)}
+.c.inked.sol::before{box-shadow:inset 0 0 0 1.3px currentColor;opacity:.7}
+/* a slow light drifting over the board, so the colour seems to breathe */
+#glow{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;mix-blend-mode:soft-light;opacity:.55}
+#glow::before{content:"";position:absolute;left:-20%;top:-40%;width:140%;height:70%;background:radial-gradient(closest-side,rgba(255,246,228,.95),rgba(255,246,228,0));animation:drift 13s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(140%)}}
+</style>
+<main id="sheet">
+  <header class="mast"><h1>Cryptic</h1><nav id="tabs" aria-label="Puzzles"></nav><p>for Bella</p></header>
+  <div id="board">
+    <div id="grid" aria-label="Crossword grid"></div>
+    <div id="glow" aria-hidden="true"></div>
+  </div>
+</main>
+
+<style>
+#dock{flex:none;position:relative;width:100%;max-width:476px;margin:0 auto;box-sizing:border-box;padding:0 6px 10px;-webkit-user-select:none;user-select:none}
+#word{display:flex;justify-content:center;gap:3px;padding:8px 2px 7px}
+.w{flex:none;width:calc((min(100vw,476px) - 70px)/15);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.3px var(--mark);
+  color:var(--ink);font-size:calc((min(100vw,476px) - 70px)/15*.6);font-weight:600;line-height:1;text-transform:uppercase;transition:background-color .2s,color .25s}
+.w.gap{margin-right:9px}
+.w.has{background:var(--paper)}
+#bar{display:grid;grid-template-columns:38px 1fr 34px 38px;align-items:center;min-height:62px;border-top:1px solid var(--line)}
+#bar > button{height:44px;display:grid;place-items:center;color:var(--mute);border-radius:10px}
+#clue{padding:6px 4px}
+#cl{display:block;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+#ct{display:block;font-size:16.5px;line-height:1.28;text-wrap:pretty}
+#menu{position:absolute;right:44px;bottom:calc(100% - 46px);z-index:2;display:grid;min-width:190px;padding:5px;border-radius:14px;background:#22201c;box-shadow:0 0 0 1px var(--line),0 10px 30px #000}
+#menu[hidden]{display:none}
+#menu button{padding:11px 12px;text-align:left;font-size:16px;border-radius:10px}
+#menu button:active{background:var(--line)}
+#kb{display:grid;gap:5px;padding-top:2px}
+.kr{display:grid;grid-template-columns:repeat(20,1fr);column-gap:5px}
+.kr i{grid-column:span 1}
+.kr i.wd{grid-column:span 3}
+.k{grid-column:span 2;height:42px;border-radius:12px;background:var(--key);display:grid;place-items:center;font-size:18px;font-weight:500;line-height:1;text-transform:uppercase;transition:transform .08s}
+.k.wd{grid-column:span 3}
+.k:active{transform:scale(.94);background:var(--line)}
+@media (hover:hover) and (pointer:fine){#kb{display:none}}
+#note{margin:0;padding:0 8px 8px;text-align:center;font-size:14.5px;font-style:italic;color:var(--mute)}
+#note[hidden]{display:none}
+#fin{padding:14px 10px 12px;text-align:center;border-top:1px solid var(--line)}
+#fin[hidden]{display:none}
+#fin .big{margin:0 0 6px;font-size:24px;font-weight:600;line-height:1.2;text-wrap:balance;color:var(--paper)}
+#fin p{margin:0;font-size:16.5px;line-height:1.4;color:var(--mute);text-wrap:balance}
+#fin p:empty{display:none}
+#go{margin-top:12px;padding:9px 18px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:16px;font-weight:600}
+#go[hidden]{display:none}
+.after{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
+.after button{padding:4px 6px;font-size:14.5px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+#fin.rise{animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+body.won #bar,body.won #kb{display:none}
+body.won .w{animation:lift .6s ease both;animation-delay:calc(var(--i)*55ms)}
+@keyframes lift{40%{transform:translateY(-7px)}}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div id="dock">
+  <div id="word" aria-label="Solution word"></div>
+  <p id="note" hidden>Every square is filled, but something isn’t right yet.</p>
+  <div id="bar">
+    <button id="prev" aria-label="Previous clue"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+    <div id="clue"><span id="cl"></span><span id="ct"></span></div>
+    <button id="more" aria-label="Check, reveal or start over" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="2.8"/></svg></button>
+    <button id="next" aria-label="Next clue"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+  </div>
+  <div id="menu" hidden>
+    <button data-m="check">Check this answer</button>
+    <button data-m="reveal">Reveal this letter</button>
+    <button data-m="reset">Start over</button>
+  </div>
+  <div id="kb">
+    <div class="kr">
+      <button class="k" data-k="q"><span class="l">q</span></button><button class="k" data-k="w"><span class="l">w</span></button><button class="k" data-k="e"><span class="l">e</span></button><button class="k" data-k="r"><span class="l">r</span></button><button class="k" data-k="t"><span class="l">t</span></button><button class="k" data-k="y"><span class="l">y</span></button><button class="k" data-k="u"><span class="l">u</span></button><button class="k" data-k="i"><span class="l">i</span></button><button class="k" data-k="o"><span class="l">o</span></button><button class="k" data-k="p"><span class="l">p</span></button>
+    </div>
+    <div class="kr">
+      <i></i><button class="k" data-k="a"><span class="l">a</span></button><button class="k" data-k="s"><span class="l">s</span></button><button class="k" data-k="d"><span class="l">d</span></button><button class="k" data-k="f"><span class="l">f</span></button><button class="k" data-k="g"><span class="l">g</span></button><button class="k" data-k="h"><span class="l">h</span></button><button class="k" data-k="j"><span class="l">j</span></button><button class="k" data-k="k"><span class="l">k</span></button><button class="k" data-k="l"><span class="l">l</span></button>
+    </div>
+    <div class="kr">
+      <i class="wd"></i><button class="k" data-k="z"><span class="l">z</span></button><button class="k" data-k="x"><span class="l">x</span></button><button class="k" data-k="c"><span class="l">c</span></button><button class="k" data-k="v"><span class="l">v</span></button><button class="k" data-k="b"><span class="l">b</span></button><button class="k" data-k="n"><span class="l">n</span></button><button class="k" data-k="m"><span class="l">m</span></button><button class="k wd" data-k="del" aria-label="Delete letter"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z"/><path d="m12 9.5 5 5m0-5-5 5"/></svg></button>
+    </div>
+  </div>
+  <div id="fin" hidden>
+    <p class="big" id="fb"></p>
+    <p id="fs"></p>
+    <button id="go" hidden></button>
+    <div class="after"><button id="again">Start over</button></div>
+  </div>
+</div>
+
+<script>
+(()=>{
+const FIN=['A win is a win is a win.','Happy birthday, Bella.'];   // second line only once every grid is done
+const PUZ=[{"name":"No. 1","rows":15,"cols":15,"store":"cryptic-duo:1:v3","grid":"Q1VCSVNNLi5IT0xZQ09XVS5VLlcuLi4uLkkuLi4uUi5NLk8uUklQT1NURS4uTC5CLlIuLi4uLkIuLi5JWS5MLkRFTFVTSU9OLi5OLi5FLi4uLi5OLk4uLi5ULi5CLkQuRC5BLi4uSy5FLi5FLkkuUi5QLi4uQS5SLk1FTlNSRUEuLi4uUi5WRi4uLkcuQS4uLi4uQS5JQURJRVUuTS4uLi5OT1NFTS5OLkkuLi4uLk4uSy5XLi5OLlNVUEVSUE9XRVIuLi5JLkUuLi4uLkkuLi4uQU5URS4uUE9MQVJCRUFS","entries":[["A",1,0,0,6,"6","Style seen in sleep? Cub is first to materialise",0],["A",4,0,8,7,"4,3","My blessed bully!",0],["A",6,2,6,7,"7","Return I repost in error",0],["A",8,4,4,8,"8","One-sided fancy? Unsoiled, strangely",0],["A",13,8,1,7,"4,3","What the Crown must prove: renames, criminally",0],["A",15,10,0,5,"5","Former opener? A god in Paris",0],["A",17,10,11,4,"4","Kissing spot? Some stones only sent back",0],["A",19,12,4,10,"10","REM calls quickly, say? Senior officer might",0],["A",20,14,0,4,"4","It’s upped in pleasant evening",0],["A",21,14,6,9,"5,4","One told to take care when parole bar is broken",0],["D",1,0,0,5,"5","Like locks after rain? Scoundrel gutted lovely",0],["D",2,0,2,9,"9","Dickens’s beadle joins working party: one told it’s time to flee",0],["D",3,0,4,5,"5","Current opener? Second term",0],["D",5,0,10,6,"6","Ancestral capital? Learner is good, in France",0],["D",7,3,14,9,"9","Initial screening? Bury opinion",0],["D",9,4,8,4,"4","Same here! Criticises going up",0],["D",10,6,4,8,"8","Cover stuck in our heads? Dig issue, mashed up",0],["D",11,6,6,5,"5","What a girl can do: armed, wildly",0],["D",12,6,12,7,"7","OK, a rake ruined night at the mic",0],["D",14,9,0,3,"3","Your people, on the street: loud in the morning",0],["D",16,10,2,5,"5","Tag used too often? Local gets it",0],["D",18,11,10,4,"4","Pictured smoking at night? Casino irregulars, partly",0]],"sol":[71,153,179,60,9,125,177,41,3,165,187,163],"gaps":[2,6]},{"name":"No. 2","rows":15,"cols":15,"store":"cryptic-duo:2:v3","grid":"Q0VTVExBVklFLi5KQU0uTC5VLkkuLi4uLi4uQy5JQS5ELksuQUxMT1dJVC5OSS5PLkUuLi4uLi4uVS5TUi5LLlcuLi4uLlBBU1RBVi5VLkkuQy4uLi4uUi5OTy4uLlNMQVkuVEFURS5FWS5QLkUuTS5CLi4uVS4uQVdPTC5BUEhBTlRBU0lBTi5TLkIuLi5CLi4uLi4uVC5ILk9CVklPVVNMWS5OLi4uLlMuLi5PLi4uLi5BV0lUQ0guUEVOQ0lMUy5QLi5GLi4uLi4uLi4uWS5FLlNMT1cuRklWRVRJTUVT","entries":[["A",1,0,0,9,"4,2,3","Gallic shrug: least vice, sadly",0],["A",4,0,11,3,"3","Session on the side? Some pyjamas",0],["A",7,2,6,7,"5,2","Drop it, bruv! To a will, contested",0],["A",8,4,10,5,"5","Over a penne, say",0],["A",10,6,4,4,"4","It goes on runners, reportedly: knock them dead",0],["A",11,6,9,4,"4","Modern, perhaps: time, then had a bite",0],["A",14,8,0,4,"4","Missing: a depression coming back",0],["A",15,8,5,10,"10","It keeps pictures for dreams: a pub worker by continent",0],["A",17,10,4,9,"9","Duh! Old bishop against promise to pay: crafty",0],["A",19,12,0,5,"5","Charmer has western yen",0],["A",21,12,6,7,"7","Primarily, pretty easily nicked colouring implements, left stashed?",0],["A",23,14,1,4,"4","How it’s supposedly being taken? Owls flying",0],["A",24,14,6,9,"4,5","On a handful of occasions, misfit Eve reforms",0],["D",1,0,0,11,"11","One who saw it coming, crashing into cavalry",0],["D",2,0,2,6,"6","Grid one might be trapped in: UK duos, lost",0],["D",3,0,4,8,"8","Returned compliment? Fancy sage",0],["D",5,0,12,9,"5,4","Half of a crime? Performance by us about us",0],["D",6,1,14,6,"6","Barking at home, yet all there",0],["D",9,5,6,4,"4","Cold measure of current? That’s over the top",0],["D",12,7,2,4,"4","Cut-glass Italian flower: quiet!",0],["D",13,7,8,6,"6","Degree, then godsend, for one you’ll see soon",0],["D",16,9,4,4,"4","Voilà! Hobs refitted",0],["D",18,10,14,5,"5","One that plays in the Amazon? Aspen, remixed",0],["D",20,12,2,3,"3","Line managers, initially thought fairly loving",0],["D",22,12,12,3,"3","Mother of all comebacks, in short? Some easy money",0]],"sol":[160,77,143,169,27,60,217,194,99,41,213,129],"gaps":[]}];                              // per puzzle: grid (solution, '.' = no square), entries [dir, number, row, col, length, enumeration, clue, ours], sol squares
+// Colour-field paintings, one per puzzle: a dark ground and soft-edged fields [left, top, right, bottom as fractions of the board, colour]
+const ART=[                                    // crimson and rust: deep red and burnt orange-brown on near-black grounds, with one pale band each.
+  // Field edges sit on the boundaries between rows of squares, so a square is rarely half one colour and half another.
+  {ground:'#1a070a',fields:[[.07,.068,.93,.53,'#a3142e'],[.07,.54,.93,.60,'#dba3a0'],[.07,.665,.93,.935,'#96391a']]},
+  {ground:'#160a08',fields:[[.07,.068,.93,.265,'#96391a'],[.07,.335,.93,.798,'#a8132f'],[.07,.805,.93,.932,'#d08a7f']]},
+  {ground:'#150809',fields:[[.07,.068,.93,.465,'#96391a'],[.07,.535,.93,.932,'#9c1530']]}];
+const $=id=>document.getElementById(id);
+const sheet=$('sheet'), gridEl=$('grid'), wordEl=$('word'), menu=$('menu'), more=$('more'), tabs=$('tabs'), board=$('board');
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let pi=0, ROWS=15, COLS=15, STORE, G, E=[], at={}, SOL=[], fill=[], shown=new Set(), bad=new Set(), cur=null, won=false, armed=0, cellEl={}, wEl=[], seq=0, was=[], artPx=null;
+// a small seeded generator, so each puzzle keeps the same painting every time it is opened
+function rng(seed){ let a=seed>>>0; return ()=>{ a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+// ---- tile size: cells and gaps in whole device pixels, so every tile lands on the pixel grid
+function fit(){
+  const dpr=window.devicePixelRatio||1, avail=Math.min(sheet.clientWidth-20,456);
+  const gap=Math.max(1,Math.round(2*dpr))/dpr, cell=Math.floor((avail-gap*(COLS-1))/COLS*dpr)/dpr;
+  document.documentElement.style.setProperty('--gap',gap+'px'); document.documentElement.style.setProperty('--cs',cell+'px');
+}
+addEventListener('resize',fit);
+
+// ---- the painting: washes on a dark ground, then each field laid down in many faint, slightly shifted passes so its edges stay soft
+const rgb=h=>{ const n=parseInt(h.slice(1),16); return [n>>16,n>>8&255,n&255]; };
+const lum=([r,g,b])=>[r,g,b].map(v=>{ v/=255; return v<=.03928?v/12.92:((v+.055)/1.055)**2.4; }).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+function makeArt(k){
+  const A=ART[k%ART.length], S=720, cv=document.createElement('canvas'), R=rng(77+k*131); cv.width=cv.height=S; const g=cv.getContext('2d');
+  const box=(x0,y0,x1,y1,r)=>{ g.beginPath(); g.moveTo(x0+r,y0); g.lineTo(x1-r,y0); g.quadraticCurveTo(x1,y0,x1,y0+r); g.lineTo(x1,y1-r); g.quadraticCurveTo(x1,y1,x1-r,y1);
+    g.lineTo(x0+r,y1); g.quadraticCurveTo(x0,y1,x0,y1-r); g.lineTo(x0,y0+r); g.quadraticCurveTo(x0,y0,x0+r,y0); g.closePath(); g.fill(); };
+  g.fillStyle=A.ground; g.fillRect(0,0,S,S);
+  for(let i=0;i<8;i++){ const x=R()*S, y=R()*S, r=S*(.3+.4*R()), w=g.createRadialGradient(x,y,0,x,y,r);
+    w.addColorStop(0,R()<.5?'rgba(255,232,214,.075)':'rgba(0,0,0,.18)'); w.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=w; g.fillRect(0,0,S,S); }
+  for(const [a,b,c,d,col] of A.fields){
+    const x0=a*S, y0=b*S, x1=c*S, y1=d*S, f=S*.03, N=24, j=()=>(R()-.5)*f*.7;
+    g.fillStyle=col; g.globalAlpha=.105;
+    for(let i=0;i<N;i++){ const e=f*(1-2.2*i/(N-1)); box(x0-e+j(),y0-e+j(),x1+e+j(),y1+e+j(),f*1.3); }
+    g.globalAlpha=1;
+    for(let i=0;i<170;i++){ const y=y0+R()*(y1-y0), x=x0+R()*(x1-x0)*.6, w=Math.min((x1-x0)*(.15+.6*R()),x1-x);       // dry-brush streaks
+      g.fillStyle=R()<.5?'rgba(255,255,255,.035)':'rgba(0,0,0,.05)'; g.fillRect(x,y,w,1+R()*2.6); }
+    const cx=(x0+x1)/2, cy=(y0+y1)/2, rx=(x1-x0)*.6; g.save(); g.translate(cx,cy); g.scale(1,(y1-y0)/(x1-x0));                // light from inside the field
+    const li=g.createRadialGradient(0,0,0,0,0,rx); li.addColorStop(0,'rgba(255,244,224,.13)'); li.addColorStop(1,'rgba(255,244,224,0)'); g.fillStyle=li; g.fillRect(-rx,-rx,rx*2,rx*2); g.restore();
+  }
+  const im=g.getImageData(0,0,S,S), p=im.data;                                  // canvas grain
+  for(let i=0;i<p.length;i+=4){ const n=(R()-.5)*15; p[i]+=n; p[i+1]+=n; p[i+2]+=n; }
+  g.putImageData(im,0,0); artPx=p;
+  board.style.setProperty('--art','url('+cv.toDataURL('image/jpeg',.9)+')');
+}
+
+// ---- saved progress, one record per puzzle
+function stored(k){
+  const D=PUZ[k], g=atob(D.grid); let f=Array(g.length).fill(''), s=new Set();
+  try{
+    const d=JSON.parse(localStorage.getItem(D.store)||'null');
+    if(d&&typeof d.f==='string'&&d.f.length===g.length){
+      f=[...d.f].map((c,x)=>g[x]!=='.'&&/[A-Z]/.test(c)?c:'');
+      if(Array.isArray(d.s)) s=new Set(d.s.filter(x=>Number.isInteger(x)&&g[x]&&g[x]!=='.'&&f[x]===g[x]));
+    }
+  }catch(err){}
+  return {f,s,g};
+}
+const isDone=k=>{ const t=stored(k); return [...t.g].every((ch,x)=>ch==='.'||t.f[x]===ch); };
+// the next unfinished puzzle after this one, or -1 when every grid is done
+function nextOpen(){ for(let s=1;s<PUZ.length;s++){ const j=(pi+s)%PUZ.length; if(!isDone(j)) return j; } return -1; }
+function markTabs(){ for(const b of tabs.children){ const j=+b.dataset.p; b.setAttribute('aria-pressed',String(j===pi)); b.classList.toggle('done',isDone(j)); } }
+
+// ---- open a puzzle: build its grid and solution row, restore its progress
+function open(k){
+  pi=k; const D=PUZ[k]; ROWS=D.rows; COLS=D.cols; STORE=D.store; G=atob(D.grid); SOL=D.sol;
+  E=D.entries.map(([d,n,r,c,len,en,clue,ours],j)=>{
+    const idx=[]; for(let i=0;i<len;i++) idx.push(d==='A' ? r*COLS+c+i : (r+i)*COLS+c);
+    return {k:j,d,n,len,en,idx,ours,clue:clue+' ('+en+')'};
+  });
+  at={}; for(const e of E) e.idx.forEach((x,i)=>{ (at[x]=at[x]||{})[e.d]=[e,i]; });
+  const t=stored(k); fill=t.f; shown=t.s; bad=new Set(); won=false; cellEl={}; const mine=++seq;
+  gridEl.textContent=''; wordEl.textContent=''; gridEl.className='';
+  gridEl.style.gridTemplateColumns=`repeat(${COLS},var(--cs))`; board.style.setProperty('--cols',COLS); board.style.setProperty('--rows',ROWS); fit(); makeArt(k);
+  const R=rng(511+k*37);
+  for(let x=0;x<ROWS*COLS;x++){
+    if(G[x]==='.'){ const q=document.createElement('div'); q.className='b'; gridEl.appendChild(q); continue; }
+    const b=document.createElement('button'); b.className='c'; b.dataset.x=x;
+    if(['A','D'].some(d=>at[x][d]&&at[x][d][0].ours)) b.classList.add('t');
+    const r=Math.floor(x/COLS), c=x%COLS, p=document.createElement('i'); p.className='pt';                // this square's window onto the painting
+    p.style.setProperty('--c',c); p.style.setProperty('--r',r); p.style.setProperty('--dd',(R()*1.1).toFixed(2)+'s'); b.appendChild(p);
+    let dark=0; for(const [u,v] of [[.5,.5],[.35,.38],[.65,.38],[.35,.62],[.65,.62],[.5,.3],[.5,.7],[.3,.5],[.7,.5]]){ const o=(Math.floor((r+v)/ROWS*720)*720+Math.floor((c+u)/COLS*720))*4; dark+=lum([artPx[o],artPx[o+1],artPx[o+2]]); }
+    if(dark/9<.18) b.classList.add('lt');                                        // light lettering where the paint is dark
+    const l=document.createElement('span'); l.className='l'; b.appendChild(l); b._l=l;
+    cellEl[x]=b; gridEl.appendChild(b);
+  }
+
+  for(const e of E){
+    const first=cellEl[e.idx[0]];
+    if(!first.querySelector('.n')){ const n=document.createElement('span'); n.className='n'; n.textContent=e.n; first.appendChild(n); }
+  }
+  wEl=SOL.map((x,i)=>{
+    cellEl[x].classList.add('sol');
+    const b=document.createElement('button'); b.className='w'+(D.gaps.includes(i)?' gap':''); b.style.setProperty('--i',i); b.dataset.x=x;
+    b.setAttribute('aria-label','Solution letter '+(i+1));
+    const l=document.createElement('span'); l.className='l'; b.appendChild(l); wordEl.appendChild(b); return b;
+  });
+  document.body.classList.remove('won'); $('fin').hidden=true; $('fin').classList.remove('rise'); closeMenu(); sheet.scrollTop=0;
+  const firstOpen=E.find(e=>!filled(e))||E[0]; cur={e:firstOpen,i:0};
+  try{ localStorage.setItem('cryptic-duo:tab',String(k)); }catch(err){}
+  was=E.map(filled);
+  if(E.every(solved)) win(false); else paint();
+  markTabs();
+  if(!won&&!fill.some(Boolean)&&!calm.matches){                                  // an empty grid opens with a glimpse of the whole painting, which then drains away
+    const later=(ms,f)=>setTimeout(()=>{ if(mine===seq&&!won) f(); },ms);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(mine===seq) gridEl.classList.add('preview'); }));
+    later(1700,()=>{ gridEl.classList.add('drain'); gridEl.classList.remove('preview'); }); later(3900,()=>gridEl.classList.remove('drain'));
+  }
+}
+
+// ---- state helpers
+const solved=e=>e.idx.every(x=>fill[x]===G[x]);
+const inked=x=>shown.has(x);                    // only revealed letters are fixed; nothing else is confirmed
+const filled=e=>e.idx.every(x=>fill[x]);
+const curX=()=>cur.e.idx[cur.i];
+function save(){ try{ localStorage.setItem(STORE,JSON.stringify({f:fill.map(c=>c||'.').join(''),s:[...shown]})); }catch(err){} }
+
+function paint(){
+  const on=new Set(cur.e.idx), x0=curX();
+  for(const x in cellEl){
+    const b=cellEl[x], i=+x, a=at[i];
+    b._l.textContent=fill[i]; b.classList.toggle('inked',!!fill[i]);
+    b.classList.toggle('on',!won&&on.has(i)); b.classList.toggle('at',!won&&i===x0);
+    b.classList.toggle('rev',shown.has(i)); b.classList.toggle('bad',bad.has(i));
+    const names=['A','D'].filter(d=>a[d]).map(d=>a[d][0].n+(d==='A'?' across':' down')).join(', ');
+    b.setAttribute('aria-label',names+(fill[i]?', '+fill[i]:', empty'));
+  }
+  SOL.forEach((x,i)=>{ wEl[i].firstChild.textContent=fill[x]; wEl[i].classList.toggle('has',!!fill[x]); });
+  $('note').hidden = won || !E.every(filled);
+  $('cl').textContent=cur.e.n+(cur.e.d==='A'?' across':' down');
+  $('ct').textContent=cur.e.clue;
+}
+function show(el){
+  const a=el.getBoundingClientRect(), b=sheet.getBoundingClientRect();
+  if(a.top<b.top+6) sheet.scrollTop-=b.top+6-a.top; else if(a.bottom>b.bottom-6) sheet.scrollTop+=a.bottom-b.bottom+6;
+}
+function select(e,i,reveal){ cur={e,i}; closeMenu(); paint(); if(reveal!==false) show(cellEl[curX()]); }
+
+function afterChange(){
+  save(); paint();
+  const now=E.map(filled); now.forEach((f,j)=>{ if(f&&!was[j]) sweep(E[j]); }); was=now;   // an answer catches the light when its last square is filled, right or wrong
+  if(E.every(solved)) win(true);
+}
+function sweep(e){
+  const mine=seq;
+  e.idx.forEach((x,i)=>{ const b=cellEl[x]; b.style.setProperty('--sw',i*45+'ms'); b.classList.remove('sweep'); void b.offsetWidth; b.classList.add('sweep'); });
+  setTimeout(()=>{ if(mine===seq) for(const x of e.idx) cellEl[x].classList.remove('sweep'); },e.len*45+900);
+}
+
+function type(ch){
+  if(won) return;
+  const x=curX();
+  if(!inked(x)){ fill[x]=ch; bad.delete(x); }      // a revealed square keeps its letter; the key press still moves on one square
+  if(cur.i<cur.e.len-1) cur.i++;
+  afterChange();
+}
+function back(){
+  if(won) return;
+  let x=curX();
+  if(!fill[x]||inked(x)){ if(cur.i>0){ cur.i--; x=curX(); } }
+  if(!inked(x)){ fill[x]=''; bad.delete(x); }
+  afterChange();
+}
+function step(dir){                                  // next / previous clue, preferring ones with empty squares
+  const n=E.length; let k=cur.e.k;
+  for(let t=0;t<n;t++){ k=(k+dir+n)%n; if(!filled(E[k])) break; }
+  if(filled(E[k])) k=(cur.e.k+dir+n)%n;
+  select(E[k],0);
+}
+function tap(x){
+  const a=at[x]; let d=cur.e.d;
+  if(x===curX() && a.A && a.D) d = d==='A'?'D':'A'; else if(!a[d]) d = d==='A'?'D':'A';
+  select(a[d][0],a[d][1],false);
+}
+function move(dr,dc){
+  const x=curX(), r=Math.floor(x/COLS)+dr, c=x%COLS+dc;
+  if(r<0||c<0||r>=ROWS||c>=COLS) return;
+  const y=r*COLS+c, a=at[y]; if(!a) return;
+  const want=dc?'A':'D', d=a[want]?want:(a.A?'A':'D');
+  select(a[d][0],a[d][1]);
+}
+
+// ---- menu: check, reveal, start over
+function closeMenu(){ menu.hidden=true; more.setAttribute('aria-expanded','false'); armed=0; menu.querySelector('[data-m=reset]').textContent='Start over'; }
+more.addEventListener('click',()=>{ if(menu.hidden){ menu.hidden=false; more.setAttribute('aria-expanded','true'); } else closeMenu(); });
+menu.addEventListener('click',ev=>{
+  const m=ev.target.closest('button'); if(!m) return; const act=m.dataset.m;
+  if(act==='check'){ for(const x of cur.e.idx) if(fill[x]&&fill[x]!==G[x]) bad.add(x); closeMenu(); paint(); }
+  else if(act==='reveal'){ const x=curX(); fill[x]=G[x]; shown.add(x); bad.delete(x); closeMenu(); afterChange(); }
+  else if(act==='reset'){
+    if(!armed){ armed=1; m.textContent='Tap again to clear the grid'; return; }
+    reset();
+  }
+});
+
+function reset(){
+  fill=fill.map(()=>''); shown.clear(); bad.clear(); won=false; seq++; document.body.classList.remove('won'); $('fin').hidden=true;
+  gridEl.className=''; was=E.map(()=>false);
+  save(); select(E[0],0); sheet.scrollTop=0; markTabs();
+}
+function win(fresh){                                // the grid stays exactly as she finished it
+  won=true; closeMenu(); document.body.classList.add('won'); paint(); markTabs();
+  const nx=nextOpen(), go=$('go'), fin=$('fin'), mine=++seq;
+  $('fb').textContent=FIN[0]; $('fs').textContent=nx<0?FIN[1]:'';
+  go.hidden=nx<0; if(nx>=0) go.textContent='On to '+PUZ[nx].name;
+  gridEl.classList.remove('preview','drain');
+  if(!fresh||calm.matches){ fin.hidden=false; return; }
+  sheet.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{ if(mine===seq&&won){ fin.hidden=false; fin.classList.add('rise'); } },900);   // after the last answer has caught the light
+}
+$('again').addEventListener('click',ev=>{           // two taps, so a slip of the thumb cannot wipe a finished grid
+  const b=ev.currentTarget;
+  if(b.dataset.armed){ delete b.dataset.armed; b.textContent='Start over'; reset(); return; }
+  b.dataset.armed='1'; b.textContent='Tap again to clear this grid';
+  setTimeout(()=>{ if(b.dataset.armed){ delete b.dataset.armed; b.textContent='Start over'; } },3500);
+});
+// ---- input
+gridEl.addEventListener('click',ev=>{ const b=ev.target.closest('.c'); if(b&&!won) tap(+b.dataset.x); });
+wordEl.addEventListener('click',ev=>{ const b=ev.target.closest('.w'); if(!b||won) return; const x=+b.dataset.x, a=at[x], d=a[cur.e.d]?cur.e.d:(a.A?'A':'D'); select(a[d][0],a[d][1]); });
+tabs.addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(b&&+b.dataset.p!==pi) open(+b.dataset.p); });
+$('go').addEventListener('click',()=>{ const nx=nextOpen(); if(nx>=0) open(nx); });
+$('prev').addEventListener('click',ev=>{ if(ev.detail) ev.currentTarget.blur(); step(-1); });   // taps don't leave a focus ring behind
+$('next').addEventListener('click',ev=>{ if(ev.detail) ev.currentTarget.blur(); step(1); });
+$('kb').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return; if(b.dataset.k==='del') back(); else type(b.dataset.k.toUpperCase()); });
+addEventListener('keydown',ev=>{
+  if(ev.metaKey||ev.ctrlKey||ev.altKey||won) return;
+  const k=ev.key;
+  if(/^[a-zA-Z]$/.test(k)){ ev.preventDefault(); type(k.toUpperCase()); }
+  else if(k==='Backspace'){ ev.preventDefault(); back(); }
+  else if(k==='Enter'||k==='Tab'){ ev.preventDefault(); step(ev.shiftKey?-1:1); }
+  else if(k===' '){ ev.preventDefault(); tap(curX()); }
+  else if(k==='ArrowLeft'){ ev.preventDefault(); move(0,-1); } else if(k==='ArrowRight'){ ev.preventDefault(); move(0,1); }
+  else if(k==='ArrowUp'){ ev.preventDefault(); move(-1,0); } else if(k==='ArrowDown'){ ev.preventDefault(); move(1,0); }
+  else if(k==='Escape') closeMenu();
+});
+
+PUZ.forEach((D,j)=>{ const b=document.createElement('button'); b.dataset.p=j; b.textContent=D.name; tabs.appendChild(b); });
+let start=0; try{ const v=parseInt(localStorage.getItem('cryptic-duo:tab'),10); if(v>=0&&v<PUZ.length) start=v; }catch(err){}
+open(start);
+})();
+</script>
+</body>
+</html>
