@@ -1316,7 +1316,23 @@ function keepOffline(files) {
     .then(() => caches.open('flk2-cards-v1')).then(c => c.addAll(['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png'].concat(files)))
     .catch(() => {});
 }
-load().then(() => { route(); keepOffline(['data/index.json'].concat(D.subjects.map(s => 'data/' + s.id + '.json'))); }).catch(err => {
+/* An app left open in the background would go on showing the version it was opened with. Each time it comes back
+   to the front on the menu, ask the server whether the page has changed, and reload if it has. */
+let pageTag = null;
+const serverTag = () => fetch('./', {method: 'HEAD', cache: 'no-store'}).then(r => r.ok ? (r.headers.get('etag') || r.headers.get('last-modified') || '').replace(/^W\/|"/g, '') : '').catch(() => '');
+function freshen() {
+  if (document.hidden || location.protocol !== 'https:' || !$('#v-menu').classList.contains('on')) return;
+  serverTag().then(tag => {
+    if (!tag) return;
+    if (!pageTag || tag === pageTag) { pageTag = tag; return; }
+    let last = 0; try { last = +sessionStorage.getItem('sqe-flk2:reloaded') || 0; } catch (e) {}
+    if (Date.now() - last < 6e5) return;   // at most one reload in ten minutes, whatever the server says
+    try { sessionStorage.setItem('sqe-flk2:reloaded', Date.now()); } catch (e) {}
+    location.reload();
+  });
+}
+document.addEventListener('visibilitychange', freshen);
+load().then(() => { route(); freshen(); keepOffline(['data/index.json'].concat(D.subjects.map(s => 'data/' + s.id + '.json'))); }).catch(err => {
   $('#menu-body').innerHTML = `<p class="state">The cards did not load. Reload the page.</p>`;
   console.error(err);
 });
