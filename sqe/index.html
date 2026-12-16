@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FLK2 revision cards</title>
-<meta name="claude:search" content="Revision flashcards for the SQE1 FLK2 solicitors' exam in England and Wales, arranged by subject and chapter like a bundle index. Pick a chapter, tap a card to turn it over and back, reveal step lists one step at a time, and mark it known or again; missed cards come back, and a progress bar shifts from red to green as more are known. Yellow legal-pad question sheets that turn over to pale blue answer sheets, on a deep navy desk. Flashcards, flip cards, law revision.">
+<meta name="claude:search" content="Revision flashcards for the SQE1 FLK2 solicitors' exam in England and Wales: Land Law, Property Practice, Trusts, Wills and Administration of Estates, Solicitors Accounts, Criminal Law, Criminal Practice, and Ethics. Pick a subject and chapter, tap a card to turn it over, and mark it known or again; rounds of twenty, missed cards come back later, and a progress bar shifts from red to green. Yellow legal-pad question sheets that turn over to pale blue answer sheets, on a deep navy desk. Flip cards, law revision.">
 <meta name="theme-color" content="#0f1830">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FLK2 cards">
@@ -17,7 +17,7 @@
 :root{
   /* Plan: a desk at night. Deep navy desk, pale ink text, tape pink as the only accent on it. The cards are paper
      under a lamp: a yellow legal-pad sheet with its double red margin rule for the question, turning over to a
-     pale blue sheet for the answer. The index reads like a bundle index. Green and amber are status colours only.
+     pale blue sheet for the answer. Green and red are status colours only.
      One theme by choice: the paper colours are the point, so the page does not follow light and dark mode. */
   --desk:#0f1830; --glow:#1e2e5c; --panel:#18233f; --ink:#e9edf6; --ink-2:#a0acc7; --rule:#2a3757;
   --tape:#ee79a5; --tape-ink:#f39bbc;
@@ -92,15 +92,15 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 
 .foot{margin-top:40px;font-size:14px;color:var(--ink-2);display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
 .textbtn{border:0;background:none;padding:10px 0;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.confirm{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.confirm .btn{min-height:40px;font-size:14px;padding:0 14px}
+.confirm{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.confirm .btn{min-height:44px;min-width:76px;font-size:14px;padding:0 14px}
 
 /* ---------- study ---------- */
 #v-study.on{display:flex;flex-direction:column;overflow:hidden}
 .s-head{display:flex;align-items:center;gap:12px;padding:8px 16px 6px;min-height:52px;width:100%;max-width:640px;margin:0 auto}
-.s-back{font-size:22px;line-height:1;font-weight:700;text-decoration:none;padding:9px 12px 11px 0;white-space:nowrap}
+.s-back{font-size:22px;line-height:1;font-weight:700;text-decoration:none;min-width:48px;min-height:44px;display:flex;align-items:center;margin-left:-4px;padding:0 12px 2px 4px;white-space:nowrap}
 .s-title{flex:1;min-width:0;margin:0;font-size:14px;color:var(--ink-2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s-undo{border:1px solid var(--ink-2);border-radius:8px;background:transparent;font-size:13px;font-weight:700;padding:8px 10px;cursor:pointer;color:var(--ink-2);white-space:nowrap;transition:opacity .2s ease}
+.s-undo{border:1px solid var(--ink-2);border-radius:8px;background:transparent;font-size:14px;font-weight:700;min-height:44px;padding:0 14px;cursor:pointer;color:var(--ink-2);white-space:nowrap;transition:opacity .2s ease}
 .s-undo[disabled]{opacity:0;pointer-events:none}
 /* The progress bar: always in view, grows with each card known and shifts from crimson to green. */
 .prog{position:relative;z-index:4;display:flex;align-items:center;gap:12px;width:100%;max-width:640px;margin:0 auto;padding:6px 16px 0}
@@ -151,7 +151,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .face::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;border-radius:0 0 9px 9px;background:linear-gradient(to bottom,transparent,var(--face-bg));pointer-events:none}
 .card.lean-r .face{box-shadow:0 0 0 4px var(--good),0 0 26px 2px var(--good),var(--shadow)}
 .card.lean-l .face{box-shadow:0 0 0 4px var(--again),0 0 26px 2px var(--again),var(--shadow)}
-.face-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:26px 22px 36px 50px}
+.face-body{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;padding:26px 22px 36px 50px}
 .where{margin:0;font-size:13px;color:var(--t2);letter-spacing:.02em}
 .q{margin:auto 0;font:400 clamp(21px,3.6vw,26px)/1.34 var(--display);text-wrap:balance}
 .kind{margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
@@ -327,6 +327,10 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* More of this side lies below the edge: a small arrow, gone once she has scrolled to the end. (.cut, not .more: that class is taken.) */
+.more-cue{position:absolute;right:12px;bottom:8px;z-index:2;width:30px;height:30px;border-radius:50%;background:var(--card-ink);color:var(--face-bg);display:grid;place-items:center;opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.more-cue svg{width:16px;height:16px}
+.face.cut .more-cue{opacity:.92;transform:none}
 </style>
 </head>
 <body ontouchstart="">
@@ -343,7 +347,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 
 <section id="v-study" class="view" aria-label="Study">
   <header class="s-head">
-    <a class="s-back" id="s-back" href="#menu" aria-label="Back to the menu">←</a>
+    <a class="s-back" id="s-back" href="#menu" data-nav="back" aria-label="Back">←</a>
     <p class="s-title" id="s-title"></p>
     <button class="s-undo" id="b-undo" type="button" disabled>Undo</button>
   </header>
@@ -402,6 +406,7 @@ const due = id => st(id) === 1 && age(id) >= GAP;
 const unseen = ids => ids.filter(id => !st(id));
 const oldest = ids => ids.slice().sort((a, b) => rec(a)[2] - rec(b)[2]);
 const cap = ids => ids.length <= ROUND + 5 ? ids : ids.slice(0, ROUND);
+const roundSize = n => n <= ROUND + 5 ? n : ROUND;   // how many of n cards one round takes: the number a button shows
 
 /* ---------- data ---------- */
 /* order: every card in book order. core: the cards counted in the bars and served first (p 1); a chapter's extra
@@ -480,7 +485,6 @@ const missedRound = ids => cap(oldest(ids.filter(due)));
 function scopeInfo(scope) {
   if (scope === 'mix') return {ids: mixedRound(D.order), title: 'Shuffled', shuffle: true, home: 'menu'};
   if (scope === 'missed') return {ids: missedRound(D.order), title: 'Missed cards', shuffle: true, home: 'menu'};
-  if (scope === 'again') { const l = store.get(KEY.l, null) || {}; return {ids: (l.missed || []).filter(id => D.cards[id]), title: l.title || 'Missed cards', home: l.home || 'menu', ch: D.chapters[l.ch]}; }
   const kind = scope.slice(0, 2), id = scope.slice(2);
   if (kind === 'c-' && D.chapters[id]) { const ch = D.chapters[id], r = chapterRound(ch); return {ids: r.ids, title: `${ch.sub.title} · ${chName(ch)}${r.more ? ' · more detail' : ''}`, ch, home: 'sub-' + ch.sub.id}; }
   if (kind === 'e-' && D.chapters[id] && D.chapters[id].extra.length) { const ch = D.chapters[id]; return {ids: extraRound(ch), title: `${ch.sub.title} · ${chName(ch)} · more detail`, ch, home: 'sub-' + ch.sub.id}; }
@@ -495,9 +499,33 @@ function show(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
   const v = $('#v-' + name); if (v && name !== 'study') v.scrollTop = 0;
 }
-function go(h) { if (location.hash === '#' + h) route(); else location.hash = h; }
+/* Every move inside the app goes through here, so that Back (the browser's, a swipe from the edge, or the arrow)
+   always means "the screen I was on before": cards and their finish screen share one history entry, and each
+   entry remembers the screens under it (trail). */
+let dealNew = false, drawn = null;
+const trail = () => (history.state && history.state.trail) || [];
+const here = () => location.hash.replace(/^#/, '') || 'menu';
+function nav(h, replace) {
+  try {
+    if (replace) history.replaceState({trail: trail()}, '', '#' + h);
+    else history.pushState({trail: trail().concat(here())}, '', '#' + h);
+  } catch (e) { if (replace) location.replace('#' + h); else location.hash = h; }   // a sandboxed frame may refuse pushState
+  route();
+}
+function back(fallback) { if (trail().length) history.back(); else nav(fallback, true); }
+function home(h) { const t = trail(), i = t.lastIndexOf(h); if (i >= 0) history.go(i - t.length); else nav(h, true); }
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const h = a.getAttribute('href').slice(1), how = a.dataset.nav;
+  dealNew = 'fresh' in a.dataset;   // a Shuffle button deals a new round; only "Carry on" reopens an unfinished one
+  if (how === 'back') back(h); else if (how === 'home') home(h); else nav(h, how === 'replace');
+});
 function route() {
-  const h = location.hash.replace(/^#/, '') || 'menu';
+  const h = here();
+  drawn = h;
+  if (h !== 'menu') confirmReset = false;
   if (h.startsWith('study-')) return openStudy(h.slice(6));
   if (h.startsWith('sub-') && D.subs[h.slice(4)]) return openSubject(D.subs[h.slice(4)]);
   if (h.startsWith('notes-') && D.chapters[h.slice(6)]) return openNotes(D.chapters[h.slice(6)]);
@@ -508,6 +536,7 @@ function route() {
 
 /* ---------- menu ---------- */
 const CHEVRON = '<svg class="tile-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LIST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const SHUFFLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.6 0 2.8-1 3.9-2.4M21 7h-3.5c-1.6 0-2.8 1-3.9 2.4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function resumable() {
   const s = store.get(KEY.s, null);
@@ -520,9 +549,9 @@ function nextUp() {
   for (let k = 0; k < all.length; k++) { const ch = all[(i + k) % all.length]; if (unseen(chIds(ch)).length) return ch; }
   return null;
 }
-function upButton(ch, cls, started) {
+function upButton(ch, cls, started, attr) {
   const left = unseen(chIds(ch)).length, part = left < ch.core.length;
-  return `<a class="btn ${cls} cta" href="#study-c-${esc(ch.id)}"><span>${!started ? 'Start' : part ? 'Carry on' : 'Next chapter'}</span><small>${esc(ch.sub.title)}${part || left > ROUND + 5 ? ` · ${left} left` : ''}</small><small>${esc(chName(ch))}</small></a>`;
+  return `<a class="btn ${cls} cta" href="#study-c-${esc(ch.id)}"${attr || ''}><span>${!started ? 'Start' : part ? 'Carry on' : 'Next chapter'}</span><small>${esc(ch.sub.title)}${part || left > ROUND + 5 ? ` · ${left} left` : ''}</small><small>${esc(chName(ch))}</small></a>`;
 }
 const isWeak = id => st(id) === 1 || rec(id)[1] >= 2;
 const missedTag = ids => { const x = ids.filter(id => st(id) === 1).length; return x ? `<b class="tile-x">${x} missed</b>` : ''; };
@@ -538,14 +567,14 @@ function renderMenu() {
     <div class="total">${bar(known, total)}<span class="total-n">${known}/${total}</span></div>
   </header>
   <div class="go">`;
-  if (lead) h += `<a class="btn primary cta" href="#study-missed">Repeat ${missed} missed</a>`;
+  if (lead) h += `<a class="btn primary cta" href="#study-missed">Repeat ${roundSize(missed)} missed</a>`;
   if (resume) { const t = String(resume.title).split(' · '); h += `<a class="btn primary cta" href="#study-${esc(resume.scope)}"><span>Carry on</span><small>${esc(t[0])} · ${resume.done}/${resume.total}</small>${t[1] ? `<small>${esc(t.slice(1).join(' · '))}</small>` : ''}</a>`; }
   else if (nextCh) h += upButton(nextCh, lead ? 'line' : 'primary', started);
   h += `<div class="go-2">
-      ${missed && !lead ? `<a class="btn again" href="#study-missed">Repeat ${missed} missed</a>` : ''}
-      <a class="btn ${!resume && !nextCh && !lead ? 'primary' : 'line'}" href="#study-mix">${SHUFFLE}Shuffle ${ROUND}</a>
+      ${missed && !lead ? `<a class="btn again" href="#study-missed">Repeat ${roundSize(missed)} missed</a>` : ''}
+      <a class="btn ${!resume && !nextCh && !lead ? 'primary' : 'line'}" href="#study-mix" data-fresh>${SHUFFLE}Shuffle ${Math.min(ROUND, inPlay(D.order).length)}</a>
     </div>
-    ${weak ? `<a class="btn line" href="#weak">Last look · ${weak}</a>` : ''}
+    ${weak ? `<a class="btn quiet" href="#weak">${LIST}Read missed cards · ${weak}</a>` : ''}
   </div>
   <ul class="tiles">` + D.subjects.map(sub => {
     const ids = subIds(sub), k = knownIn(ids), done = k === ids.length;
@@ -575,13 +604,13 @@ function openSubject(sub) {
   const ids = subIds(sub), known = knownIn(ids), missed = subAll(sub).filter(due).length;
   const up = sub.chapters.find(ch => unseen(chIds(ch)).length);
   $('#sub-body').innerHTML = `<header class="sheet-head">
-    <a class="crumb" href="#menu">← Menu</a>
+    <a class="crumb" href="#menu" data-nav="home">← Menu</a>
     <h1>${esc(sub.title)}</h1>
     <div class="total">${bar(known, ids.length)}<span class="total-n">${known}/${ids.length}</span></div>
   </header>
   <div class="go"><div class="go-2">
-    ${missed ? `<a class="btn again" href="#study-m-${esc(sub.id)}">Repeat ${missed} missed</a>` : ''}
-    <a class="btn line" href="#study-x-${esc(sub.id)}">${SHUFFLE}Shuffle ${ROUND}</a>
+    ${missed ? `<a class="btn again" href="#study-m-${esc(sub.id)}">Repeat ${roundSize(missed)} missed</a>` : ''}
+    <a class="btn line" href="#study-x-${esc(sub.id)}" data-fresh>${SHUFFLE}Shuffle ${Math.min(ROUND, inPlay(subAll(sub)).length)}</a>
   </div></div>
   <ol class="tiles">` + sub.chapters.map(ch => {
     const n = ch.core.length, k = knownIn(chIds(ch)), done = k === n;
@@ -593,11 +622,13 @@ function openSubject(sub) {
     </a></li>`;
   }).join('') + `</ol>`;
   show('sub');
+  const at = $('#sub-body .tile.ch[href="#study-c-' + (store.get(KEY.c, null) || '') + '"]') || $('#sub-body .tile.up');
+  if (at && at.getBoundingClientRect().bottom > innerHeight) at.scrollIntoView({block: 'center'});
 }
 
 /* ---------- study ---------- */
 /* side: which face is up. seen: the answer has been up at least once. revealed: steps shown so far. */
-let session = null, side = 'q', seen = false, revealed = 0, busy = false, undo = null;
+let session = null, side = 'q', seen = false, revealed = 0, busy = false, undo = null, gradeFrom = 0;
 const stage = $('#stage');
 const cur = () => session && D.cards[session.queue[0]];
 const saveSession = () => store.set(KEY.s, session);
@@ -605,15 +636,15 @@ const stepsPending = () => { const c = cur(); return !!c && c.type === 'steps' &
 const gradable = () => !!cur() && seen && !stepsPending();
 
 function openStudy(scope) {
-  const saved = store.get(KEY.s, null);
+  const saved = dealNew ? null : store.get(KEY.s, null); dealNew = false;
   if (saved && saved.scope === scope && saved.queue && saved.queue.length && saved.queue.every(id => D.cards[id])) session = saved;
   else {
     const info = scopeInfo(scope);
-    if (!info || !info.ids.length) { location.replace('#menu'); return; }
+    if (!info || !info.ids.length) { nav('menu', true); return; }
     const ids = info.ids.slice();
     if (info.shuffle) shuffle(ids);
+    /* kept from the first mark on (grade saves it): a round opened and left untouched must not replace the one in progress */
     session = {scope, title: info.title, home: info.home, ch: info.ch ? info.ch.id : null, queue: ids, total: ids.length, done: 0, first: {}};
-    saveSession();
   }
   if (session.ch) store.set(KEY.c, session.ch);
   busy = false; undo = null;
@@ -649,11 +680,13 @@ function renderCard() {
             <div class="q${c.q.length <= 64 ? ' big' : ''}">${fmt(c.q)}</div>
             ${steps ? `<p class="kind">${c.marker === 'alpha' ? plural(c.steps.length, 'item', 'items') : plural(c.steps.length, 'step', 'steps')}</p>` : ''}
           </div>
+          <span class="more-cue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
         <div class="face back${steps ? ' pending' : ''}" inert>
           <div class="face-body">
             ${answerHTML(c, steps, !/^[ce]-/.test(session.scope))}
           </div>
+          <span class="more-cue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
       </div>
       <span class="stamp st-know" aria-hidden="true">Knew it</span>
@@ -662,6 +695,15 @@ function renderCard() {
   $('#b-undo').disabled = !undo;
   setProgress(false);
   controls();
+  document.querySelectorAll('#card .face-body').forEach(b => b.addEventListener('scroll', moreCue, {passive: true}));
+  moreCue();
+}
+/* Show the arrow on a face whose text runs on below the edge (not while steps are still hidden: those scroll themselves). */
+function moreCue() {
+  document.querySelectorAll('#card .face').forEach(f => {
+    const b = $('.face-body', f);
+    f.classList.toggle('cut', !f.classList.contains('pending') && b.scrollHeight - b.scrollTop - b.clientHeight > 16);
+  });
 }
 
 /* The bar counts cards known. When it grows it bounces, and a few scraps of paper fly up from its tip. */
@@ -715,8 +757,8 @@ function revealStep() {
   const lis = card.querySelectorAll('.back .steps li'), li = lis[revealed];
   if (li) { li.classList.remove('hid', 'next'); li.classList.add('show'); li.scrollIntoView({block: 'nearest', behavior: reduced ? 'auto' : 'smooth'}); }
   revealed++;
-  if (lis[revealed]) lis[revealed].classList.add('next'); else $('.back', card).classList.remove('pending');
-  controls();
+  if (lis[revealed]) lis[revealed].classList.add('next'); else { $('.back', card).classList.remove('pending'); gradeFrom = Date.now() + 500; }   // one tap too many on "Show step" must not mark the card
+  controls(); setTimeout(moreCue, 350);
 }
 /* The space bar: turn over, then walk through the steps, then turn freely. */
 function primary() {
@@ -727,7 +769,7 @@ function primary() {
 }
 
 function grade(known, fromDrag) {
-  if (busy || !gradable()) return;
+  if (busy || !gradable() || (!fromDrag && Date.now() < gradeFrom)) return;
   busy = true;
   const id = session.queue[0];
   undo = {session: JSON.stringify(session), id, prev: progress[id]};
@@ -777,7 +819,7 @@ function endSession() {
   store.set(KEY.l, {scope: session.scope, title: session.title, home: session.home || 'menu', ch: session.ch || null, total: session.total, missed});
   store.set(KEY.s, null); session = null; undo = null;
   fresh = true;
-  go('summary');
+  nav('summary', true);
 }
 
 $('#b-step').addEventListener('click', revealStep);
@@ -817,7 +859,7 @@ function endDrag(e, cancelled) {
     const s = d.card.style; s.transform = ''; s.setProperty('--pull-r', 0); s.setProperty('--pull-l', 0);
     d.card.classList.remove('lean-r', 'lean-l');
   } else if (!cancelled && Math.abs(dx) < 8 && Math.abs(dy) < 8 && !String(window.getSelection && window.getSelection()).trim()) {
-    if (side === 'a' && stepsPending() && d.t.closest && d.t.closest('.steps')) revealStep(); else turn();
+    if (side === 'a' && stepsPending()) revealStep(); else turn();
   }
 }
 stage.addEventListener('pointerup', e => endDrag(e, false));
@@ -828,7 +870,7 @@ document.addEventListener('keydown', e => {
   const k = e.key;
   if ((k === 'z' || k === 'Z') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); undoLast(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (k === 'Escape') { go((session && session.home) || 'menu'); return; }
+  if (k === 'Escape') { back((session && session.home) || 'menu'); return; }
   if (k === ' ' || k === 'Enter') {
     if (e.target.closest && e.target.closest('button,a')) return;
     e.preventDefault(); primary();
@@ -868,27 +910,26 @@ function openSummary() {
     <h1 class="score" aria-label="${known} of ${l.total} first time"><span class="score-n">${known}<i>/${l.total}</i></span><span class="score-l">first time</span></h1>
     ${bar(known, l.total)}
   </header><div class="go">`;
-  /* Missed cards from earlier rounds lead once enough are ready; otherwise the next chapter leads, and the cards
-     missed just now can be run again straight away (that practice does not turn them green: see grade). */
+  /* Missed cards lead once enough of them are ready; otherwise the next chapter leads. The cards missed just now
+     are listed below with their answers, and come back as "Repeat N missed" ten minutes on (see grade). */
   const more = ch && !unseen(ch.core).length ? unseen(ch.extra).length : 0;
-  if (lead) h += `<a class="btn primary big" href="#study-missed">Repeat ${ready} missed</a>`;
-  if (nx) h += upButton(nx, lead ? 'line' : 'primary', true);
-  if (!lead && missed.length) h += `<a class="btn again" href="#study-again">Repeat ${missed.length} missed</a>`;
-  else if (!lead && ready) h += `<a class="btn again" href="#study-missed">Repeat ${ready} missed</a>`;
-  if (more) h += `<a class="btn line" href="#study-e-${esc(ch.id)}">More on this chapter · ${more}</a>`;
-  h += `<a class="btn quiet" href="#${esc(l.home || 'menu')}">Back to menu</a></div>`;
-  if (missed.length) h += `<h2 class="sec">Missed</h2><ol class="items">${missed.map(id => itemHTML(D.cards[id])).join('')}</ol>`;
+  if (lead) h += `<a class="btn primary big" href="#study-missed" data-nav="replace">Repeat ${roundSize(ready)} missed</a>`;
+  if (nx) h += upButton(nx, lead ? 'line' : 'primary', true, ' data-nav="replace"');
+  if (!lead && ready) h += `<a class="btn again" href="#study-missed" data-nav="replace">Repeat ${roundSize(ready)} missed</a>`;
+  if (more) h += `<a class="btn line" href="#study-e-${esc(ch.id)}" data-nav="replace">More on this chapter · ${more}</a>`;
+  h += `<a class="btn quiet" href="#menu" data-nav="home">Back to menu</a></div>`;
   if (ch) h += `<a class="textbtn more" href="#notes-${esc(ch.id)}">See all ${ch.cards.length} cards in this chapter</a>`;
+  if (missed.length) h += `<h2 class="sec">Missed</h2><ol class="items">${missed.map(id => itemHTML(D.cards[id])).join('')}</ol>`;
   $('#summary-body').innerHTML = h;
   show('summary');
   if (fresh) { fresh = false; confetti($('#v-summary'), missed.length ? 14 : 44); }
 }
 
-/* ---------- last look: everything still missed, or missed in two rounds or more ---------- */
+/* ---------- missed cards to read through: everything still missed, or missed in two rounds or more ---------- */
 function openWeak() {
   const ready = D.order.filter(due).length;
-  let h = `<header class="sheet-head"><a class="crumb" href="#menu">← Menu</a><h1>Last look</h1></header>
-  ${ready ? `<div class="go"><a class="btn again" href="#study-missed">Repeat ${ready} missed</a></div>` : ''}`;
+  let h = `<header class="sheet-head"><a class="crumb" href="#menu" data-nav="home">← Menu</a><h1>Missed cards</h1></header>
+  ${ready ? `<div class="go"><a class="btn again" href="#study-missed">Repeat ${roundSize(ready)} missed</a></div>` : ''}`;
   D.subjects.forEach(sub => {
     const ids = subAll(sub).filter(isWeak);
     if (ids.length) h += `<h2 class="sec">${esc(sub.title)} · ${ids.length}</h2><ol class="items">${ids.map(id => itemHTML(D.cards[id])).join('')}</ol>`;
@@ -906,17 +947,20 @@ function openNotes(ch) {
     return head + itemHTML(c);
   }).join('');
   $('#notes-body').innerHTML = `<header class="sheet-head">
-    <a class="crumb" href="#sub-${esc(ch.sub.id)}">← ${esc(ch.sub.title)}</a>
+    <a class="crumb" href="#sub-${esc(ch.sub.id)}" data-nav="back">← Back</a>
     ${ch.n ? `<p class="eyebrow">Chapter ${esc(ch.n)}</p>` : ''}
     <h1>${esc(ch.title)}</h1>
   </header>
-  <div class="go"><a class="btn primary" href="#study-c-${esc(ch.id)}">Study</a></div>
+  <div class="go"><a class="btn primary" href="#study-c-${esc(ch.id)}" data-nav="replace">Study</a></div>
   <ol class="items">${list}</ol>`;
   show('notes');
 }
 
 /* ---------- start ---------- */
-window.addEventListener('hashchange', route);
+/* Back, forward and a hand-typed hash all arrive here; `drawn` stops one move from drawing its screen twice. */
+const onHistory = () => { if (here() !== drawn) route(); };
+window.addEventListener('popstate', onHistory);
+window.addEventListener('hashchange', onHistory);
 load().then(route).catch(err => {
   $('#menu-body').innerHTML = `<p class="state">The cards did not load. Reload the page.</p>`;
   console.error(err);

@@ -1,6 +1,44 @@
 {
-  "subjects": [
-    {"id": "crim-practice", "title": "Criminal Practice", "file": "crim-practice.json", "sample": true},
-    {"id": "sol-accounts", "title": "Solicitors Accounts", "file": "sol-accounts.json", "sample": true}
-  ]
+ "subjects": [
+  {
+   "id": "land",
+   "title": "Land Law",
+   "file": "land.json"
+  },
+  {
+   "id": "pp",
+   "title": "Property Practice",
+   "file": "pp.json"
+  },
+  {
+   "id": "trusts",
+   "title": "Trusts",
+   "file": "trusts.json"
+  },
+  {
+   "id": "wills",
+   "title": "Wills and Administration of Estates",
+   "file": "wills.json"
+  },
+  {
+   "id": "sacc",
+   "title": "Solicitors Accounts",
+   "file": "sacc.json"
+  },
+  {
+   "id": "crl",
+   "title": "Criminal Law",
+   "file": "crl.json"
+  },
+  {
+   "id": "crp",
+   "title": "Criminal Practice",
+   "file": "crp.json"
+  },
+  {
+   "id": "epc",
+   "title": "Ethics and Professional Conduct",
+   "file": "epc.json"
+  }
+ ]
 }
