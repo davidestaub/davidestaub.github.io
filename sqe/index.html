@@ -5,48 +5,36 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FLK2 revision cards</title>
-<meta name="claude:search" content="Revision flashcards for the SQE1 FLK2 solicitors' exam in England and Wales, arranged by subject and chapter like a bundle index. Pick a chapter, tap a card to turn it over and back, reveal step lists one step at a time, and mark it known or to repeat; missed cards come back until they stick. White sheets with a pink legal-pad margin on a cool grey page, navy ink. Flashcards, flip cards, law revision.">
-<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1320" media="(prefers-color-scheme: dark)">
+<meta name="claude:search" content="Revision flashcards for the SQE1 FLK2 solicitors' exam in England and Wales, arranged by subject and chapter like a bundle index. Pick a chapter, tap a card to turn it over and back, reveal step lists one step at a time, and mark it known or to repeat; missed cards come back until they stick. Yellow legal-pad question sheets that turn over to pale blue answer sheets, on a deep navy desk. Flashcards, flip cards, law revision.">
+<meta name="theme-color" content="#0f1830">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FLK2 cards">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131b2e'/%3E%3Crect x='6' y='8' width='20' height='16' rx='2' fill='%23fff'/%3E%3Crect x='11' y='8' width='1.6' height='16' fill='%23d4477c'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1830'/%3E%3Crect x='6' y='8' width='20' height='16' rx='2' fill='%23fcecab'/%3E%3Crect x='11' y='8' width='1.6' height='16' fill='%23d4477c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 :root{
-  /* Plan: a brief tied in pink tape. Cool foolscap page, white sheets with a legal-pad margin rule, navy ink;
-     tape pink is the only accent. The index reads like a bundle index (numbered rows, tallies); the study view
-     is one sheet on a pile, turned over in 3D and stamped as it leaves. Green and amber are status colours only. */
-  --paper:#eef1f6; --sheet:#ffffff; --sheet-back:#f7f8fc; --ink:#131b2e; --ink-2:#4d5873; --rule:#d3d9e5;
-  --tape:#d4477c; --tape-ink:#ae2a60;
-  --good:#1b7553; --good-soft:#8fcfb4; --on-good:#ffffff; --again:#b45309;
-  --shadow:0 1px 2px rgba(19,27,46,.08),0 14px 32px -14px rgba(19,27,46,.32);
-  --display:"Libre Caslon Text","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#0d1320; --sheet:#182135; --sheet-back:#1c2740; --ink:#e8ecf4; --ink-2:#9ca8c2; --rule:#2c3853;
-    --tape:#ee79a5; --tape-ink:#f39bbc;
-    --good:#49c08d; --good-soft:#2c7459; --on-good:#06281a; --again:#eea04b;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 36px -14px rgba(0,0,0,.75);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#0d1320; --sheet:#182135; --sheet-back:#1c2740; --ink:#e8ecf4; --ink-2:#9ca8c2; --rule:#2c3853;
+  /* Plan: a desk at night. Deep navy desk, pale ink text, tape pink as the only accent on it. The cards are paper
+     under a lamp: a yellow legal-pad sheet with its double red margin rule for the question, turning over to a
+     pale blue sheet for the answer. The index reads like a bundle index. Green and amber are status colours only.
+     One theme by choice: the paper colours are the point, so the page does not follow light and dark mode. */
+  --desk:#0f1830; --glow:#1e2e5c; --panel:#18233f; --ink:#e9edf6; --ink-2:#a0acc7; --rule:#2a3757;
   --tape:#ee79a5; --tape-ink:#f39bbc;
   --good:#49c08d; --good-soft:#2c7459; --on-good:#06281a; --again:#eea04b;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 36px -14px rgba(0,0,0,.75);
+  --sheet-q:#fcecab; --sheet-a:#e4edff; --card-ink:#141c30; --card-ink-2:#535e79; --card-rule:rgba(20,28,48,.17);
+  --card-tape:#d4477c; --card-tape-ink:#a8275b; --card-good:#1b7553; --card-again:#b45309;
+  --shadow:0 2px 4px rgba(0,0,0,.35),0 24px 46px -18px rgba(0,0,0,.85);
+  /* text roles: light on the desk here, re-pointed to dark ink on the paper faces */
+  --t:var(--ink); --t2:var(--ink-2); --acc:var(--tape-ink); --line:var(--rule); --wash:var(--panel);
+  --display:"Libre Caslon Text","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:dark;
 }
 
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--body);overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{background:var(--desk) radial-gradient(1100px 640px at 50% 32%,var(--glow) 0%,var(--desk) 72%) no-repeat;color:var(--ink);font:400 17px/1.5 var(--body);overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 button{font:inherit;color:inherit;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--tape-ink);outline-offset:2px}
@@ -58,6 +46,7 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px 72px}
 .tape{height:8px;background:var(--tape)}
 @keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}}
 
 /* ---------- index ---------- */
 .mast{padding:34px 0 6px;display:grid;gap:12px}
@@ -74,21 +63,21 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .legend b{color:var(--ink)}
 
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:4px;border:1.5px solid transparent;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;text-align:center;transition:transform .09s ease,filter .15s ease}
-.btn:hover{filter:brightness(1.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:5px;border:1.5px solid transparent;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;text-align:center;transition:transform .09s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.08)}
 .btn:active{transform:scale(.97)}
-.btn.primary{background:var(--ink);color:var(--paper)}
-.btn.line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn.primary{background:var(--ink);color:var(--desk)}
+.btn.line{border-color:var(--ink-2);color:var(--ink);background:transparent}
 .btn.good{background:var(--good);color:var(--on-good)}
 .btn.again{border-color:var(--again);color:var(--again);background:transparent}
 .btn small{font-weight:400;font-size:13px;opacity:.8}
 
 .prefs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:22px;font-size:14px;color:var(--ink-2)}
-.seg{display:inline-flex;border:1px solid var(--ink-2);border-radius:4px;overflow:hidden}
+.seg{display:inline-flex;border:1px solid var(--ink-2);border-radius:5px;overflow:hidden}
 .seg button{border:0;background:transparent;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--ink-2)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--desk);font-weight:700}
 
-.sample-note{margin:22px 0 0;padding:12px 14px;border-left:3px solid var(--again);background:var(--sheet);font-size:15px;color:var(--ink)}
+.sample-note{margin:22px 0 0;padding:12px 14px;border-left:3px solid var(--again);background:var(--panel);font-size:15px;color:var(--ink)}
 
 .subject{margin-top:38px}
 .sub-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-bottom:9px;border-bottom:2px solid var(--ink)}
@@ -97,7 +86,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .link{font-weight:700;font-size:15px;color:var(--tape-ink);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .chs{list-style:none;margin:0;padding:0}
 .ch{display:grid;grid-template-columns:2rem minmax(0,1fr) 110px 5.2rem auto;grid-template-areas:"n t bar c r";align-items:center;gap:4px 14px;margin:0 -10px;padding:6px 10px;border-bottom:1px solid var(--rule);transition:background .15s ease}
-.ch:hover{background:var(--sheet)}
+.ch:hover{background:var(--panel)}
 .ch-n{grid-area:n;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .ch-t{grid-area:t;font-weight:700;text-decoration:none;padding:10px 0}
 .ch-t:hover{color:var(--tape-ink)}
@@ -119,7 +108,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .s-head{display:flex;align-items:center;gap:12px;padding:8px 16px 6px;min-height:52px;width:100%;max-width:640px;margin:0 auto}
 .s-back{font-size:15px;font-weight:700;text-decoration:none;padding:10px 6px 10px 0;white-space:nowrap}
 .s-title{flex:1;min-width:0;margin:0;font-size:14px;color:var(--ink-2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s-undo{border:1px solid var(--ink-2);border-radius:4px;background:transparent;font-size:13px;font-weight:700;padding:8px 10px;cursor:pointer;color:var(--ink-2);white-space:nowrap;transition:opacity .2s ease}
+.s-undo{border:1px solid var(--ink-2);border-radius:5px;background:transparent;font-size:13px;font-weight:700;padding:8px 10px;cursor:pointer;color:var(--ink-2);white-space:nowrap;transition:opacity .2s ease}
 .s-undo[disabled]{opacity:0;pointer-events:none}
 .s-prog{width:100%;max-width:640px;margin:0 auto;padding:0 16px}
 .s-line{height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
@@ -127,14 +116,14 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .s-meta{display:flex;justify-content:space-between;gap:12px;padding-top:6px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .s-meta .rep{color:var(--again);font-weight:700}
 
-.stage{flex:1;min-height:0;display:grid;place-items:center;padding:16px 16px 22px}
+.stage{flex:1;min-height:0;display:grid;place-items:center;padding:18px 16px 24px}
 .pile{position:relative;width:min(100%,608px);height:min(100%,560px)}
-.pile::before,.pile::after{content:"";position:absolute;inset:0;background:var(--sheet);border:1px solid var(--rule);border-radius:7px}
-.pile::before{transform:translateY(12px) scale(.94)}
-.pile::after{transform:translateY(6px) scale(.97)}
+.pile::before,.pile::after{content:"";position:absolute;inset:0;background:var(--sheet-q);border-radius:9px;transform-origin:50% 100%}
+.pile::before{transform:translateY(14px) scale(.93);filter:brightness(.6)}
+.pile::after{transform:translateY(7px) scale(.965);filter:brightness(.8)}
 .pile[data-left="1"]::before,.pile[data-left="1"]::after,.pile[data-left="2"]::before{display:none}
 
-/* The card: .card carries the drag, .card-inner the turn. */
+/* The card: .card carries the drag, .card-inner the turn. Question sheet is yellow, answer sheet pale blue. */
 .card{position:absolute;inset:0;z-index:1;perspective:1600px;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;transition:transform .3s cubic-bezier(.2,.9,.3,1.25),opacity .24s ease}
 @media (hover:hover) and (pointer:fine){.card{-webkit-user-select:text;user-select:text}}
 .card.enter{animation:deal .34s cubic-bezier(.2,.8,.3,1)}
@@ -147,39 +136,37 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .card.flipped .card-inner{transform:rotateY(180deg)}
 .card-inner.lift{animation:lift .62s ease}
 @keyframes lift{45%{scale:1.035}}
-.face{--face-bg:var(--sheet);position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--face-bg);border:1px solid var(--rule);border-radius:7px;box-shadow:var(--shadow);transform:rotateY(0deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:visibility 0s linear .3s,border-color .15s ease,box-shadow .15s ease}
-.face.back{--face-bg:var(--sheet-back);transform:rotateY(180deg)}
+.face{--face-bg:var(--sheet-q);--t:var(--card-ink);--t2:var(--card-ink-2);--acc:var(--card-tape-ink);--line:var(--card-rule);--wash:rgba(20,28,48,.07);
+  position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;color:var(--t);background:var(--face-bg);border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--shadow);transform:rotateY(0deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:visibility 0s linear .3s,box-shadow .15s ease}
+.face.back{--face-bg:var(--sheet-a);transform:rotateY(180deg)}
 /* Belt and braces for the turn: the face pointing away is also hidden once it is past edge-on. */
 .card:not(.flipped) .back,.card.flipped .front{visibility:hidden}
 .card:not(.flipped) .front,.card.flipped .back{visibility:visible;transition-delay:0s}
-.face::before{content:"";position:absolute;top:0;bottom:0;left:46px;width:1.5px;background:var(--tape);opacity:.55}
-.face::after{content:"";position:absolute;left:1px;right:1px;bottom:1px;height:30px;border-radius:0 0 6px 6px;background:linear-gradient(to bottom,transparent,var(--face-bg));pointer-events:none}
-.card.lean-r .face{border-color:var(--good);box-shadow:0 0 0 2px var(--good),var(--shadow)}
-.card.lean-l .face{border-color:var(--again);box-shadow:0 0 0 2px var(--again),var(--shadow)}
-.margin{position:absolute;left:0;top:22px;width:46px;text-align:center;font:italic 400 22px/1 var(--display);color:var(--tape-ink)}
-.turn-ic{position:absolute;right:12px;bottom:10px;z-index:1;width:20px;height:20px;color:var(--ink-2);opacity:.55;transition:opacity .15s ease,transform .3s ease}
-.card:hover .turn-ic{opacity:1;transform:rotate(-40deg)}
-.face-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:22px 22px 36px 64px}
-.where{margin:0;font-size:13px;color:var(--ink-2);letter-spacing:.02em}
+/* the double red margin rule of a legal pad */
+.face::before{content:"";position:absolute;top:0;bottom:0;left:26px;width:5px;border-left:1.5px solid var(--card-tape);border-right:1.5px solid var(--card-tape);opacity:.5}
+.face::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;border-radius:0 0 9px 9px;background:linear-gradient(to bottom,transparent,var(--face-bg));pointer-events:none}
+.card.lean-r .face{box-shadow:0 0 0 3px var(--good),var(--shadow)}
+.card.lean-l .face{box-shadow:0 0 0 3px var(--again),var(--shadow)}
+.face-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:24px 22px 36px 50px}
+.where{margin:0;font-size:13px;color:var(--t2);letter-spacing:.02em}
 .q{margin:auto 0;font:400 clamp(21px,3.6vw,26px)/1.34 var(--display);text-wrap:balance}
-.kind{margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tape-ink)}
-.q-again{margin:0;padding-bottom:12px;border-bottom:1px solid var(--rule);font:italic 400 15px/1.45 var(--display);color:var(--ink-2)}
+.kind{margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.q-again{margin:0;padding-bottom:12px;border-bottom:1px solid var(--line);font:italic 400 15px/1.45 var(--display);color:var(--t2)}
 .a{font-size:18px;line-height:1.5}
 .pts{margin:0;padding-left:1.15em;display:grid;gap:9px;list-style:disc}
-.pts li::marker{color:var(--tape-ink)}
+.pts li::marker{color:var(--acc)}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:11px}
 .steps li{position:relative;counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);gap:6px}
-.steps li::before{content:counter(s);font-weight:700;color:var(--tape-ink);font-variant-numeric:tabular-nums}
+.steps li::before{content:counter(s);font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
 .steps.alpha li::before{content:"(" counter(s,lower-alpha) ")"}
-.steps li.hid{border-bottom:1px dashed var(--rule)}
+.steps li.hid{border-bottom:1px dashed var(--line)}
 .steps li.hid .tx{visibility:hidden}
 .steps .ph{display:none}
-.steps li.hid.next{border-bottom-color:var(--tape)}
-.steps li.hid.next .ph{display:block;position:absolute;left:calc(2em + 6px);top:0;font-size:15px;color:var(--ink-2)}
+.steps li.hid.next{border-bottom-color:var(--acc)}
+.steps li.hid.next .ph{display:block;position:absolute;left:calc(2em + 6px);top:0;font-size:15px;color:var(--t2)}
 .steps li.show .tx{animation:rise .34s cubic-bezier(.2,.8,.3,1)}
-@keyframes rise{from{opacity:0;transform:translateY(7px)}}
-.note{margin:0;padding:10px 12px;background:var(--paper);border-radius:4px;font-size:16px}
-.ref{margin:0;font-size:13px;letter-spacing:.03em;color:var(--ink-2)}
+.note{margin:0;padding:10px 12px;background:var(--wash);border-radius:4px;font-size:16px}
+.ref{margin:0;font-size:13px;letter-spacing:.03em;color:var(--t2)}
 .back.pending .note,.back.pending .ref{visibility:hidden}
 /* First look at an answer: the lines arrive one after another as the card comes round. */
 .back.first .face-body>*{animation:rise .42s cubic-bezier(.2,.8,.3,1) .2s both}
@@ -188,12 +175,13 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .back.first .face-body>:nth-child(4){animation-delay:.41s}
 .back.first .face-body>:nth-child(n+5){animation-delay:.48s}
 
-.stamp{position:absolute;top:20px;z-index:3;padding:7px 12px 6px;border:2.5px solid currentColor;border-radius:4px;background:var(--sheet);font:700 19px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
-.st-know{left:16px;color:var(--good);transform:rotate(-9deg);opacity:var(--pull-r,0)}
-.st-again{right:16px;color:var(--again);transform:rotate(9deg);opacity:var(--pull-l,0)}
+.stamp{position:absolute;top:20px;z-index:3;padding:7px 12px 6px;border:2.5px solid currentColor;border-radius:4px;background:#fffdf4;font:700 19px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.st-know{left:16px;color:var(--card-good);transform:rotate(-9deg);opacity:var(--pull-r,0)}
+.st-again{right:16px;color:var(--card-again);transform:rotate(9deg);opacity:var(--pull-l,0)}
 
-.s-ctrl{display:flex;justify-content:center;gap:12px;padding:0 16px;width:100%;max-width:640px;margin:0 auto}
-.s-ctrl .btn{flex:1;min-height:54px}
+/* The marking buttons only appear once the answer has been seen; their row keeps its height throughout. */
+.s-ctrl{display:flex;justify-content:center;gap:12px;padding:0 16px;width:100%;max-width:640px;min-height:54px;margin:0 auto}
+.s-ctrl .btn{flex:1;min-height:54px;animation:rise .28s cubic-bezier(.2,.8,.3,1)}
 .s-ctrl kbd{font:400 12px/1 var(--body);opacity:.7;border:1px solid currentColor;border-radius:3px;padding:3px 5px}
 .s-hint{margin:0;padding:10px 16px 16px;text-align:center;font-size:13px;color:var(--ink-2);min-height:46px}
 .s-hint .k{display:none}
@@ -236,11 +224,11 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
   </div>
   <div class="stage" id="stage"></div>
   <div class="s-ctrl">
-    <button class="btn primary" id="b-turn" type="button"><span id="b-turn-label">Turn over</span> <kbd>space</kbd></button>
+    <button class="btn primary" id="b-step" type="button" hidden><span id="b-step-label"></span> <kbd>space</kbd></button>
     <button class="btn again" id="b-again" type="button" hidden><kbd>←</kbd> Again</button>
     <button class="btn good" id="b-know" type="button" hidden>Knew it <kbd>→</kbd></button>
   </div>
-  <p class="s-hint"><span class="t" id="hint-t">Tap the card to turn it.</span><span class="k">Space or a click turns the card · ← again · → knew it · U undo</span></p>
+  <p class="s-hint"><span class="t" id="hint-t"></span><span class="k">Space turns the card · ← again · → knew it · U undo</span></p>
 </section>
 
 <section id="v-summary" class="view" aria-label="Round finished">
@@ -263,7 +251,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
 const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-const TURN_ICON = '<svg class="turn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /* ---------- storage (this browser only) ---------- */
 const KEY = {p: 'sqe-flk2:progress:v1', f: 'sqe-flk2:prefs:v1', s: 'sqe-flk2:session:v1', l: 'sqe-flk2:last:v1'};
@@ -346,7 +333,7 @@ function renderIndex() {
   let h = `<header class="mast">
     <p class="eyebrow">SQE1 · FLK2</p>
     <h1>Revision cards</h1>
-    <p class="lede">${plural(total, 'card', 'cards')} in book order. Tap a card to turn it, say whether you knew it, and the ones you missed come back until they stick.</p>
+    <p class="lede">${plural(total, 'card', 'cards')} in book order. Say whether you knew each one, and the ones you missed come back until they stick.</p>
     ${bar(t)}
     <ul class="legend">
       <li><i class="b3"></i><span><b>${t[3]}</b> solid</span></li>
@@ -448,21 +435,17 @@ function renderCard() {
     <div class="card enter" id="card">
       <div class="card-inner">
         <div class="face front">
-          <span class="margin" aria-hidden="true">Q</span>
           <div class="face-body">
             <p class="where">${esc(c.ch.sub.title)} · ${esc(c.ch.n)} ${esc(c.ch.title)}</p>
             <div class="q">${fmt(c.q)}</div>
             ${steps ? `<p class="kind">${c.marker === 'alpha' ? plural(c.steps.length, 'item', 'items') : plural(c.steps.length, 'step', 'steps')} to recall</p>` : ''}
           </div>
-          ${TURN_ICON}
         </div>
         <div class="face back${steps ? ' pending' : ''}" inert>
-          <span class="margin" aria-hidden="true">A</span>
           <div class="face-body">
             <p class="q-again">${fmt(c.q)}</p>
             ${answerHTML(c, steps)}
           </div>
-          ${TURN_ICON}
         </div>
       </div>
       <span class="stamp st-know" aria-hidden="true">Knew it</span>
@@ -481,9 +464,10 @@ function renderCard() {
 function controls() {
   const c = cur(); if (!c) return;
   const g = gradable();
-  $('#b-turn').hidden = g; $('#b-again').hidden = !g; $('#b-know').hidden = !g;
-  if (!g) $('#b-turn-label').textContent = side === 'q' ? 'Turn over' : `Show ${c.marker === 'alpha' ? 'item' : 'step'} ${revealed + 1} of ${c.steps.length}`;
-  $('#hint-t').textContent = !seen ? 'Tap the card to turn it.' : stepsPending() ? 'Tap the list to show the next one. Tap elsewhere to turn back.' : 'Swipe right if you knew it, left to see it again.';
+  const stepBtn = side === 'a' && stepsPending();
+  $('#b-step').hidden = !stepBtn; $('#b-again').hidden = !g; $('#b-know').hidden = !g;
+  if (stepBtn) $('#b-step-label').textContent = `Show ${c.marker === 'alpha' ? 'item' : 'step'} ${revealed + 1} of ${c.steps.length}`;
+  $('#hint-t').textContent = g ? 'Swipe right if you knew it, left to see it again.' : stepBtn ? 'Tap the list to show the next one.' : '';
 }
 
 /* Turning works both ways, at any time. */
@@ -505,7 +489,7 @@ function revealStep() {
   if (lis[revealed]) lis[revealed].classList.add('next'); else $('.back', card).classList.remove('pending');
   controls();
 }
-/* The main button and the space bar: turn over, then walk through the steps, then turn freely. */
+/* The space bar: turn over, then walk through the steps, then turn freely. */
 function primary() {
   if (busy || !cur()) return;
   if (side === 'q') return setSide('a');
@@ -553,7 +537,7 @@ function endSession() {
   go('summary');
 }
 
-$('#b-turn').addEventListener('click', primary);
+$('#b-step').addEventListener('click', revealStep);
 $('#b-again').addEventListener('click', () => grade(false));
 $('#b-know').addEventListener('click', () => grade(true));
 $('#b-undo').addEventListener('click', undoLast);
