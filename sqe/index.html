@@ -361,15 +361,23 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 
 /* finish screen: a cross and a tick, each a button that runs those cards again */
 .marks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-.mark{display:flex;align-items:center;justify-content:center;gap:10px;min-height:84px;border-radius:16px;border:1.5px solid;text-decoration:none;font:700 30px/1 var(--body);font-variant-numeric:tabular-nums;transition:transform .09s ease}
-.mark svg{width:30px;height:30px}
-.mark.bad{color:var(--again);border-color:rgba(255,107,107,.55);background:rgba(255,107,107,.1)}
-.mark.good{color:var(--good);border-color:rgba(63,207,142,.55);background:rgba(63,207,142,.1)}
-.mark:active{transform:scale(.97)}
-.mark.none{opacity:.35}
-.marks+.go,.won+.go{margin-top:12px}
-.won{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.won li{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:99px;background:#fff8dc;color:var(--card-ink);font:700 15px/1.2 var(--display);animation:toast-in .45s cubic-bezier(.2,1.3,.4,1) both}
+.mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;padding:14px 8px 12px;border-radius:16px;border:2px solid;text-decoration:none;cursor:pointer;font:700 32px/1 var(--body);font-variant-numeric:tabular-nums;transition:transform .09s ease,box-shadow .09s ease}
+.mark-n{display:flex;align-items:center;gap:10px}
+.mark-n svg{width:30px;height:30px}
+.mark-go{display:inline-flex;align-items:center;gap:6px;padding:7px 16px 7px 12px;border-radius:99px;font-size:15px;line-height:1}
+.mark-go svg{width:15px;height:15px}
+.mark.bad{color:var(--again);border-color:var(--again);background:rgba(255,107,107,.14);box-shadow:0 5px 0 rgba(160,40,40,.75)}
+.mark.good{color:var(--good);border-color:var(--good);background:rgba(63,207,142,.14);box-shadow:0 5px 0 rgba(20,110,70,.8)}
+.mark.bad .mark-go{background:var(--again);color:#3d0a0a}
+.mark.good .mark-go{background:var(--good);color:var(--on-good)}
+a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.mark.none{opacity:.35;box-shadow:none;border-width:1.5px;cursor:default;min-height:112px}
+.marks+.go,.won+.go{margin-top:18px}
+.won{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.won li{animation:toast-in .45s cubic-bezier(.2,1.3,.4,1) both}
+.chip{display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--sheet-q);color:var(--card-ink);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.4),0 0 18px rgba(252,236,171,.3);transition:transform .09s ease,box-shadow .09s ease}
+.chip svg{width:26px;height:26px}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
 .won .badge{width:32px;height:32px;border:0;background:var(--card-ink);color:var(--sheet-q)}
 .won .badge svg{width:18px;height:18px}
 
@@ -394,13 +402,28 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .best svg{width:18px;height:18px;color:#ffb04a}
 .best b{color:var(--ink)}
 .achs{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.ach{display:grid;justify-items:center;align-content:start;gap:6px;padding:16px 10px 14px;border-radius:14px;border:1px solid var(--rule);text-align:center;color:var(--ink-2);font-size:13px;line-height:1.35}
+.achs li{display:grid}
+.ach{display:grid;justify-items:center;align-content:start;gap:6px;width:100%;padding:16px 10px 14px;border-radius:14px;border:1px solid var(--rule);background:transparent;text-align:center;color:var(--ink-2);font:400 13px/1.35 var(--body);cursor:pointer;transition:transform .09s ease}
+.ach:active{transform:scale(.97)}
 .ach b{font:700 15px/1.25 var(--display);color:var(--ink-2)}
 .ach .badge{width:52px;height:52px;margin-bottom:2px}
 .ach.got{background:var(--panel);border-color:#3c4c77;color:var(--ink-2)}
 .ach.got b{color:var(--ink)}
 .ach.got .badge{border:0;background:var(--sheet-q);color:var(--card-ink);box-shadow:0 0 18px rgba(252,236,171,.35)}
 .ach:not(.got){opacity:.55}
+
+/* one achievement, close up */
+.modal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:rgba(6,10,22,.72);animation:fade .18s ease}
+.modal-card{width:min(100%,340px);display:grid;justify-items:center;gap:8px;padding:28px 22px 20px;border-radius:20px;background:var(--panel);border:1px solid #3c4c77;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.9);animation:toast-in .3s cubic-bezier(.2,1.3,.4,1)}
+.modal .badge{width:84px;height:84px;margin-bottom:6px}
+.modal .badge svg{width:40px;height:40px}
+.modal.got .badge{border:0;background:var(--sheet-q);color:var(--card-ink);box-shadow:0 0 34px rgba(252,236,171,.45)}
+.pop-k{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.modal.got .pop-k{color:var(--tape-ink)}
+.modal h2{margin:0;font:700 26px/1.15 var(--display);text-wrap:balance}
+.pop-d{margin:0 0 10px;color:var(--ink-2);font-size:17px}
+.modal .btn{width:100%}
+@keyframes fade{from{opacity:0}}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -456,6 +479,16 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 </section>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="modal" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t" hidden>
+  <div class="modal-card">
+    <span class="badge" id="pop-i"></span>
+    <p class="pop-k" id="pop-k"></p>
+    <h2 id="pop-t"></h2>
+    <p class="pop-d" id="pop-d"></p>
+    <button class="btn primary" id="pop-x" type="button">OK</button>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -932,7 +965,7 @@ function endSession() {
   const missed = ids.filter(id => !session.first[id]), right = ids.filter(id => session.first[id]);
   roundWon = [];
   awardRound({scope: session.scope, total: session.total, missed: missed.length, skips: session.skips || 0, more: / · more detail$/.test(session.title)});
-  store.set(KEY.l, {scope: session.scope, title: session.title, home: session.home || 'menu', ch: session.ch || null, total: session.total, missed, right, won: roundWon});
+  store.set(KEY.l, {scope: session.scope, title: session.title, home: session.home || 'menu', ch: session.ch || null, total: session.total, missed, right, won: (session.won || []).concat(roundWon)});
   roundWon = null;
   store.set(KEY.s, null); session = null; undo = null;
   fresh = true;
@@ -1017,8 +1050,8 @@ function openSummary() {
   const missed = l.missed.filter(id => D.cards[id]), right = (l.right || []).filter(id => D.cards[id]), known = l.total - missed.length;
   const ch = D.chapters[l.ch], nx = nextUp(), all = D.order.filter(due).length, lead = all && (all >= ROUND / 2 || !nx);
   const mark = (cls, scope, n, icon, label) => n
-    ? `<a class="mark ${cls}" href="#study-${scope}" data-nav="replace" aria-label="${label}: ${n}. Go through them again">${icon}<b>${n}</b></a>`
-    : `<span class="mark ${cls} none" aria-label="${label}: 0">${icon}<b>0</b></span>`;
+    ? `<a class="mark ${cls}" href="#study-${scope}" data-nav="replace" aria-label="${label}: ${n}. Go through them again"><span class="mark-n">${icon}<b>${n}</b></span><span class="mark-go">${ROTATE}Again</span></a>`
+    : `<span class="mark ${cls} none" aria-label="${label}: 0"><span class="mark-n">${icon}<b>0</b></span></span>`;
   let h = `<header class="sheet-head fin${missed.length ? '' : ' clean'}">
     ${trophyLink()}
     <p class="fin-where">${esc(l.title)}</p>
@@ -1026,13 +1059,13 @@ function openSummary() {
     ${bar(known, l.total)}
   </header>
   <div class="marks">${mark('bad', 'again', missed.length, CROSS, 'Missed')}${mark('good', 'right', right.length, TICK, 'Right')}</div>
-  ${fresh && l.won && l.won.length ? `<ul class="won" aria-label="Achievements won">${l.won.filter(id => ACHS[id]).map((id, i) => `<li style="animation-delay:${.35 + i * .14}s"><span class="badge">${ICON[ACHS[id].icon]}</span>${esc(ACHS[id].t)}</li>`).join('')}</ul>` : ''}
+  ${fresh && l.won && l.won.length ? `<ul class="won" aria-label="Achievements won">${l.won.filter(id => ACHS[id]).map((id, i) => `<li style="animation-delay:${.35 + i * .12}s"><button class="chip" type="button" data-ach="${esc(id)}" aria-label="${esc(ACHS[id].t)}">${ICON[ACHS[id].icon]}</button></li>`).join('')}</ul>` : ''}
   <div class="go">`;
   /* Once half a round of missed cards has built up across the deck they lead; otherwise the next chapter does. */
   const more = ch && !unseen(ch.core).length ? unseen(ch.extra).length : 0;
   if (lead) h += `<a class="btn primary big" href="#study-missed" data-nav="replace">Repeat ${roundSize(all)} missed</a>`;
   if (nx) h += upButton(nx, lead ? 'line' : 'primary', true, ' data-nav="replace"');
-  if (more) h += `<a class="btn line" href="#study-e-${esc(ch.id)}" data-nav="replace">More on this chapter · ${more}</a>`;
+  if (more) h += `<a class="btn line cta" href="#study-e-${esc(ch.id)}" data-nav="replace"><span>Go deeper</span><small>${more} extra cards on this chapter</small></a>`;
   h += `<a class="btn quiet" href="#menu" data-nav="home">Back to menu</a></div>`;
   $('#summary-body').innerHTML = h;
   show('summary');
@@ -1106,7 +1139,7 @@ const won = () => ACH.filter(a => game.ach[a.id]).length;
 const trophyLink = () => `<a class="trophy" href="#trophies" aria-label="Achievements: ${won()} of ${ACH.length}">${ICON.trophy}<b>${won()}</b></a>`;
 
 /* A banner drops in for an achievement won mid-round, one at a time. Those won by finishing a round are held
-   back (roundWon) and shown on the finish screen instead. */
+   back (roundWon). Both kinds are listed on the round's finish screen, where they can be tapped. */
 const toasts = []; let toasting = false, roundWon = null;
 function toast(a) {
   if (a) toasts.push(a);
@@ -1119,10 +1152,28 @@ function toast(a) {
   setTimeout(() => el.classList.add('out'), 2100);
   setTimeout(() => { el.remove(); toasting = false; toast(); }, 2500);
 }
+/* Tap an achievement on the finish screen or the trophy page to see what it is and when it was won. */
+function showAch(id) {
+  const a = ACHS[id]; if (!a) return;
+  const at = game.ach[id], pop = $('#pop');
+  pop.classList.toggle('got', !!at);
+  $('#pop-i').innerHTML = ICON[a.icon];
+  $('#pop-k').textContent = at ? 'Won ' + new Date(at).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : 'Not won yet';
+  $('#pop-t').textContent = a.t; $('#pop-d').textContent = a.d;
+  pop.hidden = false; $('#pop-x').focus();
+}
+const hideAch = () => { $('#pop').hidden = true; };
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-ach]');
+  if (t) return showAch(t.dataset.ach);
+  if (!$('#pop').hidden && (e.target === $('#pop') || e.target.closest('#pop-x'))) hideAch();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#pop').hidden) { e.stopImmediatePropagation(); hideAch(); } }, true);
 function unlock(id) {
   if (game.ach[id] || !ACHS[id]) return;
   game.ach[id] = Date.now(); saveGame();
-  if (roundWon) roundWon.push(id); else toast(ACHS[id]);
+  if (roundWon) roundWon.push(id);
+  else { toast(ACHS[id]); if (session) (session.won = session.won || []).push(id); }
 }
 const finished = ch => !unseen(ch.core).length;
 /* After every mark: runs, tallies, and how much of the deck is known. */
@@ -1155,7 +1206,7 @@ function openTrophies() {
     <div class="total">${bar(won(), ACH.length)}<span class="total-n">${won()}/${ACH.length}</span></div>
     <p class="best">${ICON.flame}<b>${game.best}</b> in a row at best</p>
   </header>
-  <ul class="achs">${ACH.map(a => `<li class="ach${game.ach[a.id] ? ' got' : ''}"><span class="badge">${ICON[a.icon]}</span><b>${esc(a.t)}</b><span>${esc(a.d)}</span></li>`).join('')}</ul>`;
+  <ul class="achs">${ACH.map(a => `<li><button class="ach${game.ach[a.id] ? ' got' : ''}" type="button" data-ach="${a.id}"><span class="badge">${ICON[a.icon]}</span><b>${esc(a.t)}</b><span>${esc(a.d)}</span></button></li>`).join('')}</ul>`;
   show('ach');
 }
 
@@ -1196,7 +1247,8 @@ const fire = (() => {
   const ember = glow(['rgba(255,150,50,.34)', 'rgba(240,80,15,.24)', 'rgba(200,40,5,.1)', 'rgba(120,10,0,0)']);
   let W = 0, H = 0, flames = [], sparks = [], smoke = [], raf = 0, streak = 0, last = 0, R = null;
   const due = {}, rnd = (a, b) => a + Math.random() * (b - a);
-  const count = (key, perSecond, dt) => { due[key] = (due[key] || 0) + perSecond * dt; const n = Math.floor(due[key]); due[key] -= n; return n; };
+  /* How many dots a source owes this frame. Never negative, and never more than a frame could sensibly need. */
+  const count = (key, perSecond, dt) => { due[key] = Math.max(0, (due[key] || 0) + perSecond * dt); const n = Math.min(60, Math.floor(due[key]) || 0); due[key] -= n; return n; };
   const add = (list, x, y, size, rise, life, drift) => list.push({x, y, s: size, vy: rise, vx: drift === undefined ? rnd(-8, 8) : drift, life, max: life, w: Math.random() * 6.3});
   function measure() {
     const v = back.getBoundingClientRect();
@@ -1206,19 +1258,19 @@ const fire = (() => {
   }
   function feed(dt) {
     const s = streak, I = Math.min(1, (s - 1) / 19), b = R.bar, c = R.card;
-    for (let i = count('tip', 26 + 60 * I, dt); i--;) add(flames, b.x + b.w - rnd(0, 8), b.y, 18 + 22 * I, 30 + 60 * I, rnd(.3, .55));
-    if (s >= 4) for (let i = count('bar', b.w * (.22 + .7 * I), dt); i--;) add(flames, b.x + rnd(0, b.w), b.y, 16 + 20 * I, 26 + 50 * I, rnd(.25, .5));
+    for (let i = count('tip', 26 + 60 * I, dt); i-- > 0;) add(flames, b.x + b.w - rnd(0, 8), b.y, 18 + 22 * I, 30 + 60 * I, rnd(.3, .55));
+    if (s >= 4) for (let i = count('bar', b.w * (.22 + .7 * I), dt); i-- > 0;) add(flames, b.x + rnd(0, b.w), b.y, 16 + 20 * I, 26 + 50 * I, rnd(.25, .5));
     if (!c) return;
     const lit = Math.min(1, (s - 1) / 4);   // how much of the card's top edge has caught, from its right corner
-    for (let i = count('top', 10 + c.w * lit * (.22 + 1.1 * I), dt); i--;) add(flames, c.x + c.w - rnd(0, Math.max(26, c.w * lit)), c.y + 10, 30 + 70 * I, 44 + 170 * I, rnd(.45, .6 + .7 * I));
-    if (s >= 5) for (let k = 0; k < 2; k++) for (let i = count('side' + k, c.h * (.08 + .5 * I), dt); i--;) add(flames, (k ? c.x + c.w - 6 : c.x + 6) + rnd(-4, 4), c.y + c.h * Math.pow(Math.random(), 1.6), 26 + 50 * I, 50 + 130 * I, rnd(.35, .5 + .5 * I), k ? rnd(0, 26) : rnd(-26, 0));
-    if (s >= 10) for (let i = count('foot', c.w * (.12 + .4 * I), dt); i--;) add(flames, c.x + rnd(0, c.w), c.y + c.h + 2, 30 + 40 * I, 20 + 40 * I, rnd(.3, .6));
-    if (s >= 15) { const J = Math.min(1, (s - 14) / 8); for (let i = count('floor', W * (.2 + .7 * J), dt); i--;) add(flames, rnd(0, W), H + 20, 90 + 90 * J, 150 + 260 * J, rnd(.8, 1.2 + .8 * J)); }
-    if (s >= 8) for (let i = count('spark', 4 + 34 * I, dt); i--;) add(sparks, c.x + rnd(0, c.w), c.y + rnd(0, c.h * .3), rnd(1.5, 3.2), rnd(70, 230), rnd(.9, 1.9), rnd(-30, 30));
+    for (let i = count('top', 10 + c.w * lit * (.22 + 1.1 * I), dt); i-- > 0;) add(flames, c.x + c.w - rnd(0, Math.max(26, c.w * lit)), c.y + 10, 30 + 70 * I, 44 + 170 * I, rnd(.45, .6 + .7 * I));
+    if (s >= 5) for (let k = 0; k < 2; k++) for (let i = count('side' + k, c.h * (.08 + .5 * I), dt); i-- > 0;) add(flames, (k ? c.x + c.w - 6 : c.x + 6) + rnd(-4, 4), c.y + c.h * Math.pow(Math.random(), 1.6), 26 + 50 * I, 50 + 130 * I, rnd(.35, .5 + .5 * I), k ? rnd(0, 26) : rnd(-26, 0));
+    if (s >= 10) for (let i = count('foot', c.w * (.12 + .4 * I), dt); i-- > 0;) add(flames, c.x + rnd(0, c.w), c.y + c.h + 2, 30 + 40 * I, 20 + 40 * I, rnd(.3, .6));
+    if (s >= 15) { const J = Math.min(1, (s - 14) / 8); for (let i = count('floor', W * (.2 + .7 * J), dt); i-- > 0;) add(flames, rnd(0, W), H + 20, 90 + 90 * J, 150 + 260 * J, rnd(.8, 1.2 + .8 * J)); }
+    if (s >= 8) for (let i = count('spark', 4 + 34 * I, dt); i-- > 0;) add(sparks, c.x + rnd(0, c.w), c.y + rnd(0, c.h * .3), rnd(1.5, 3.2), rnd(70, 230), rnd(.9, 1.9), rnd(-30, 30));
   }
   function frame(t) {
     raf = 0;
-    const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+    const dt = Math.max(0, Math.min(.05, (t - last) / 1000)) || .016; last = t;   // the first frame's time can lie before `last`
     if (!$('#v-study').classList.contains('on') || document.hidden) { flames = []; sparks = []; smoke = []; if (W) { bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H); } return; }
     measure();
     if (streak >= 2) feed(dt);
