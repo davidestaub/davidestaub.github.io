@@ -81,6 +81,8 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .tile-go{width:18px;height:18px;color:var(--ink-2)}
 .tile .bar{grid-column:1 / -1;height:8px}
 .tile.done .tile-n{color:var(--good)}
+.tile-n{text-align:right}
+.tile-x{display:block;font-size:13px;color:var(--again)}
 .tile.ch{grid-template-columns:2rem minmax(0,1fr) auto;gap:8px 10px;padding:14px 16px;border-radius:12px}
 .tile.ch .tile-t{font:700 17px/1.3 var(--body)}
 .tile.ch .bar{grid-column:2 / -1;height:6px}
@@ -168,7 +170,12 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .steps li.show .tx{animation:rise .34s cubic-bezier(.2,.8,.3,1)}
 .note{margin:0;padding:10px 12px;background:var(--wash);border-radius:4px;font-size:16px}
 .ref{margin:0;font-size:13px;letter-spacing:.03em;color:var(--t2)}
-.back.pending .note,.back.pending .ref{visibility:hidden}
+.rows{display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
+.row b{font-weight:400;white-space:nowrap}
+.row.tot{border-top:1.5px solid var(--t);padding-top:6px;font-weight:700}
+.row.tot b{font-weight:700}
+.back.pending .note,.back.pending .ref,.back.pending .rows{visibility:hidden}
 /* First look at an answer: the lines arrive one after another as the card comes round. */
 .back.first .face-body>*{animation:rise .42s cubic-bezier(.2,.8,.3,1) .2s both}
 .back.first .face-body>:nth-child(2){animation-delay:.27s}
@@ -200,6 +207,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;transform:translateY(-1px)}
 .d0{background:var(--rule)} .d1{background:var(--again)} .d2{background:var(--good)}
 .item .a{font-size:17px}
+.topic{padding:22px 0 8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tape-ink);border-bottom:1px solid var(--rule)}
 .state{margin:60px 0;color:var(--ink-2)}
 
 @media (prefers-reduced-motion:reduce){
@@ -234,7 +242,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
   <div class="s-ctrl">
     <button class="btn primary" id="b-step" type="button" hidden><span id="b-step-label"></span></button>
     <button class="btn again" id="b-again" type="button" title="Left arrow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 5 15.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Again</button>
-    <button class="btn good" id="b-know" type="button" title="Right arrow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Knew it</button>
+    <button class="btn good" id="b-know" type="button" title="Right arrow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="b-know-label">Knew it</span></button>
   </div>
 </section>
 
@@ -260,18 +268,31 @@ const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- storage (this browser only) ---------- */
-const KEY = {p: 'sqe-flk2:progress:v1', s: 'sqe-flk2:session:v1', l: 'sqe-flk2:last:v1'};
+const KEY = {p: 'sqe-flk2:progress:v1', s: 'sqe-flk2:session:v1', l: 'sqe-flk2:last:v1', c: 'sqe-flk2:chapter:v1'};
 const mem = {};
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : (k in mem ? mem[k] : d); } catch (e) { return k in mem ? mem[k] : d; } },
   set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-/* progress[id]: 1 = to repeat, 2 = known once, 3 = solid. Absent = not seen. */
+/* progress[id] = [status, missed, minute]. status: 1 = missed, 2 = known, 3 = known on two occasions; absent = not seen.
+   missed: the number of rounds in which the first try was Again. minute: when the status was last set.
+   ROUND: cards in a round. GAP: minutes before a missed card can be tried again for real. RECHECK: minutes before
+   a known card is worth a second look in a shuffled round. */
+const ROUND = 20, GAP = 10, RECHECK = 120;
 let progress = store.get(KEY.p, {}) || {};
-const st = id => progress[id] || 0;
+const rec = id => { const p = progress[id]; return Array.isArray(p) ? p : p ? [p, p === 1 ? 1 : 0, 0] : [0, 0, 0]; };
+const st = id => rec(id)[0];
+const minute = () => Math.floor(Date.now() / 60000);
+const age = id => minute() - rec(id)[2];
+const due = id => st(id) === 1 && age(id) >= GAP;
+const unseen = ids => ids.filter(id => !st(id));
+const oldest = ids => ids.slice().sort((a, b) => rec(a)[2] - rec(b)[2]);
+const cap = ids => ids.length <= ROUND + 5 ? ids : ids.slice(0, ROUND);
 
 /* ---------- data ---------- */
-const D = {subjects: [], subs: {}, chapters: {}, cards: {}, order: [], pos: {}};
+/* order: every card in book order. core: the cards counted in the bars and served first (p 1); a chapter's extra
+   cards (p 2) are further detail, offered once its core cards have been seen. */
+const D = {subjects: [], subs: {}, chapters: {}, cards: {}, order: [], core: [], pos: {}};
 const getJSON = async p => { const r = await fetch(p, {cache: 'no-cache'}); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
 
 async function load() {
@@ -280,20 +301,25 @@ async function load() {
   idx.subjects.forEach((meta, i) => {
     const sub = {id: meta.id, title: meta.title || files[i].title, sample: !!meta.sample, chapters: []};
     (files[i].chapters || []).forEach((raw, j) => {
-      const ch = {id: raw.id, n: raw.n != null ? raw.n : j + 1, title: raw.title, sub, cards: []};
+      const ch = {id: raw.id, n: raw.n != null ? raw.n : j + 1, title: raw.title, sub, cards: [], core: [], extra: []};
       (raw.cards || []).forEach(c => {
         if (!c || !c.id || !c.q || D.cards[c.id]) return;
         const card = Object.assign({}, c, {ch});
         if (card.type === 'steps' && !(card.steps && card.steps.length)) card.type = 'qa';
         ch.cards.push(card); D.cards[card.id] = card; D.pos[card.id] = D.order.length; D.order.push(card.id);
+        (card.p === 2 ? ch.extra : ch.core).push(card.id);
       });
+      if (!ch.core.length) { ch.core = ch.extra; ch.extra = []; }
+      D.core.push(...ch.core);
       if (ch.cards.length) { sub.chapters.push(ch); D.chapters[ch.id] = ch; }
     });
     if (sub.chapters.length) { D.subjects.push(sub); D.subs[sub.id] = sub; }
   });
 }
 
-const subIds = sub => sub.chapters.flatMap(ch => ch.cards.map(c => c.id));
+const subIds = sub => sub.chapters.flatMap(ch => ch.core);
+const subAll = sub => sub.chapters.flatMap(ch => ch.cards.map(c => c.id));
+const chName = ch => (ch.n || ch.n === 0 ? ch.n + ' ' : '') + ch.title;
 const knownIn = ids => ids.filter(id => st(id) >= 2).length;
 /* Crimson at nothing known, through orange, yellow and lime, to green at everything known. */
 const hue = p => `hsl(${Math.round((350 + 150 * Math.max(0, Math.min(1, p))) % 360)} 78% 54%)`;
@@ -307,16 +333,39 @@ function bar(known, total) {
    m-<subject>  that subject's missed cards       mix          every card, shuffled
    missed       every missed card                 again        the cards missed in the round just finished
    home is where "back" leads; ch is the chapter a "next chapter" button counts from. */
-const chIds = ch => ch.cards.map(c => c.id);
+const chIds = ch => ch.core;
+const chAll = ch => ch.cards.map(c => c.id);
 const allChapters = () => D.subjects.flatMap(s => s.chapters);
+const bookOrder = ids => ids.sort((a, b) => D.pos[a] - D.pos[b]);
+/* A chapter round, 20 at a time: its core cards not seen yet; then its missed cards that are ready; then its extra
+   detail; then whatever is still missed; then the whole chapter again, longest unseen first. */
+function chapterRound(ch) {
+  const all = chAll(ch), fresh = unseen(ch.core), ready = all.filter(due), more = unseen(ch.extra), weak = all.filter(id => st(id) === 1);
+  if (fresh.length) return {ids: cap(fresh)};
+  if (ready.length) return {ids: cap(oldest(ready))};
+  if (more.length) return {ids: cap(more), more: true};
+  return {ids: weak.length ? cap(oldest(weak)) : bookOrder(cap(oldest(all)))};
+}
+const extraRound = ch => { const more = unseen(ch.extra); return more.length ? cap(more) : bookOrder(cap(oldest(ch.extra))); };
+/* The cards a shuffled round may draw on: core cards, and extra ones she has already met. */
+const inPlay = ids => ids.filter(id => D.cards[id].p !== 2 || st(id));
+/* A shuffled round: known cards not looked at for a while (ones missed before come first), topped up with unseen ones. */
+function mixedRound(all) {
+  const ids = inPlay(all);
+  const back = oldest(ids.filter(id => st(id) === 2 && age(id) >= RECHECK)).sort((a, b) => (rec(b)[1] > 0) - (rec(a)[1] > 0));
+  const pool = back.concat(shuffle(unseen(ids)));
+  return pool.length ? pool.slice(0, ROUND) : shuffle(ids.slice()).slice(0, ROUND);
+}
+const missedRound = ids => cap(oldest(ids.filter(due)));
 function scopeInfo(scope) {
-  if (scope === 'mix') return {ids: D.order.slice(), title: 'Everything, shuffled', shuffle: true, home: 'menu'};
-  if (scope === 'missed') return {ids: D.order.filter(id => st(id) === 1), title: 'Missed cards', home: 'menu'};
+  if (scope === 'mix') return {ids: mixedRound(D.order), title: 'Shuffled', shuffle: true, home: 'menu'};
+  if (scope === 'missed') return {ids: missedRound(D.order), title: 'Missed cards', shuffle: true, home: 'menu'};
   if (scope === 'again') { const l = store.get(KEY.l, null) || {}; return {ids: (l.missed || []).filter(id => D.cards[id]), title: l.title || 'Missed cards', home: l.home || 'menu', ch: D.chapters[l.ch]}; }
   const kind = scope.slice(0, 2), id = scope.slice(2);
-  if (kind === 'c-' && D.chapters[id]) { const ch = D.chapters[id]; return {ids: chIds(ch), title: `${ch.sub.title} · ${ch.n} ${ch.title}`, ch, home: 'sub-' + ch.sub.id}; }
-  if (kind === 'x-' && D.subs[id]) return {ids: subIds(D.subs[id]), title: `${D.subs[id].title}, shuffled`, shuffle: true, home: 'sub-' + id};
-  if (kind === 'm-' && D.subs[id]) return {ids: subIds(D.subs[id]).filter(x => st(x) === 1), title: `${D.subs[id].title} · missed`, home: 'sub-' + id};
+  if (kind === 'c-' && D.chapters[id]) { const ch = D.chapters[id], r = chapterRound(ch); return {ids: r.ids, title: `${ch.sub.title} · ${chName(ch)}${r.more ? ' · more detail' : ''}`, ch, home: 'sub-' + ch.sub.id}; }
+  if (kind === 'e-' && D.chapters[id] && D.chapters[id].extra.length) { const ch = D.chapters[id]; return {ids: extraRound(ch), title: `${ch.sub.title} · ${chName(ch)} · more detail`, ch, home: 'sub-' + ch.sub.id}; }
+  if (kind === 'x-' && D.subs[id]) return {ids: mixedRound(subAll(D.subs[id])), title: `${D.subs[id].title}, shuffled`, shuffle: true, home: 'sub-' + id};
+  if (kind === 'm-' && D.subs[id]) return {ids: missedRound(subAll(D.subs[id])), title: `${D.subs[id].title} · missed`, shuffle: true, home: 'sub-' + id};
   return null;
 }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -333,6 +382,7 @@ function route() {
   if (h.startsWith('sub-') && D.subs[h.slice(4)]) return openSubject(D.subs[h.slice(4)]);
   if (h.startsWith('notes-') && D.chapters[h.slice(6)]) return openNotes(D.chapters[h.slice(6)]);
   if (h === 'summary' && store.get(KEY.l, null)) return openSummary();
+  if (h === 'weak') return openWeak();
   renderMenu(); show('menu');
 }
 
@@ -344,28 +394,44 @@ function resumable() {
   return s && s.queue && s.queue.length && Object.keys(s.first || {}).length && scopeInfo(s.scope) ? s : null;
 }
 let confirmReset = false;
+/* The chapter the main button leads to: the one last studied while it has unseen cards, else the next that has. */
+function nextUp() {
+  const all = allChapters(), i = Math.max(0, all.findIndex(ch => ch.id === store.get(KEY.c, null)));
+  for (let k = 0; k < all.length; k++) { const ch = all[(i + k) % all.length]; if (unseen(chIds(ch)).length) return ch; }
+  return null;
+}
+function upButton(ch, cls, started) {
+  const left = unseen(chIds(ch)).length, part = left < ch.core.length;
+  return `<a class="btn ${cls} cta" href="#study-c-${esc(ch.id)}"><span>${!started ? 'Start' : part ? 'Carry on' : 'Next chapter'}</span><small>${esc(ch.sub.title)} · ${esc(chName(ch))}${part || left > ROUND + 5 ? ` · ${left} left` : ''}</small></a>`;
+}
+const isWeak = id => st(id) === 1 || rec(id)[1] >= 2;
+const missedTag = ids => { const x = ids.filter(id => st(id) === 1).length; return x ? `<b class="tile-x">${x} missed</b>` : ''; };
 function renderMenu() {
-  const total = D.order.length, known = knownIn(D.order), missed = D.order.filter(id => st(id) === 1).length;
-  const resume = resumable(), nextCh = allChapters().find(ch => knownIn(chIds(ch)) < ch.cards.length);
+  const total = D.core.length, known = knownIn(D.core), missed = D.order.filter(due).length;
+  const resume = resumable(), nextCh = nextUp(), weak = D.order.filter(isWeak).length;
   const started = D.order.some(id => st(id));
+  /* Missed cards that are ready lead once there is half a round of them, or nothing new is left. */
+  const lead = !resume && missed && (missed >= ROUND / 2 || !nextCh);
   let h = `<header class="mast">
     <p class="eyebrow">SQE1 · FLK2</p>
     <h1>Revision cards</h1>
     <div class="total">${bar(known, total)}<span class="total-n">${known}/${total}</span></div>
   </header>
   <div class="go">`;
+  if (lead) h += `<a class="btn primary cta" href="#study-missed">Repeat ${missed} missed</a>`;
   if (resume) h += `<a class="btn primary cta" href="#study-${esc(resume.scope)}"><span>Carry on</span><small>${esc(resume.title)} · ${resume.done}/${resume.total}</small></a>`;
-  else if (nextCh) h += `<a class="btn primary cta" href="#study-c-${esc(nextCh.id)}"><span>${started ? 'Next chapter' : 'Start'}</span><small>${esc(nextCh.sub.title)} · ${esc(nextCh.n)} ${esc(nextCh.title)}</small></a>`;
+  else if (nextCh) h += upButton(nextCh, lead ? 'line' : 'primary', started);
   h += `<div class="go-2">
-      ${missed ? `<a class="btn again" href="#study-missed">Repeat ${missed} missed</a>` : ''}
-      <a class="btn line" href="#study-mix">${SHUFFLE}Shuffle all ${total}</a>
+      ${missed && !lead ? `<a class="btn again" href="#study-missed">Repeat ${missed} missed</a>` : ''}
+      <a class="btn ${!resume && !nextCh && !lead ? 'primary' : 'line'}" href="#study-mix">${SHUFFLE}Shuffle ${ROUND}</a>
     </div>
+    ${weak ? `<a class="btn line" href="#weak">Last look · ${weak}</a>` : ''}
   </div>
   <ul class="tiles">` + D.subjects.map(sub => {
     const ids = subIds(sub), k = knownIn(ids), done = k === ids.length;
     return `<li><a class="tile${done ? ' done' : ''}" href="#sub-${esc(sub.id)}">
       <span class="tile-t">${esc(sub.title)}${sub.sample ? ' <span class="pill">Sample</span>' : ''}</span>
-      <span class="tile-n">${done ? '✓ ' : ''}${k}/${ids.length}</span>${CHEVRON}
+      <span class="tile-n">${missedTag(subAll(sub))}${done ? '✓ ' : ''}${k}/${ids.length}</span>${CHEVRON}
       ${bar(k, ids.length)}
     </a></li>`;
   }).join('') + `</ul>
@@ -380,14 +446,14 @@ $('#menu-body').addEventListener('click', e => {
   const r = e.target.closest('[data-reset]');
   if (!r) return;
   if (r.dataset.reset === 'ask') confirmReset = true;
-  else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); } confirmReset = false; }
+  else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); store.set(KEY.c, null); } confirmReset = false; }
   renderMenu();
 });
 
 /* ---------- one subject: its chapters ---------- */
 function openSubject(sub) {
-  const ids = subIds(sub), known = knownIn(ids), missed = ids.filter(id => st(id) === 1).length;
-  const up = sub.chapters.find(ch => knownIn(chIds(ch)) < ch.cards.length);
+  const ids = subIds(sub), known = knownIn(ids), missed = subAll(sub).filter(due).length;
+  const up = sub.chapters.find(ch => unseen(chIds(ch)).length);
   $('#sub-body').innerHTML = `<header class="sheet-head">
     <a class="crumb" href="#menu">← Menu</a>
     <h1>${esc(sub.title)}</h1>
@@ -395,14 +461,14 @@ function openSubject(sub) {
   </header>
   <div class="go"><div class="go-2">
     ${missed ? `<a class="btn again" href="#study-m-${esc(sub.id)}">Repeat ${missed} missed</a>` : ''}
-    <a class="btn line" href="#study-x-${esc(sub.id)}">${SHUFFLE}Shuffle all ${ids.length}</a>
+    <a class="btn line" href="#study-x-${esc(sub.id)}">${SHUFFLE}Shuffle ${ROUND}</a>
   </div></div>
   <ol class="tiles">` + sub.chapters.map(ch => {
-    const n = ch.cards.length, k = knownIn(chIds(ch)), done = k === n;
+    const n = ch.core.length, k = knownIn(chIds(ch)), done = k === n;
     return `<li><a class="tile ch${done ? ' done' : ''}${ch === up ? ' up' : ''}" href="#study-c-${esc(ch.id)}">
-      <span class="ch-n">${esc(ch.n)}</span>
+      <span class="ch-n">${ch.n ? esc(ch.n) : ''}</span>
       <span class="tile-t">${esc(ch.title)}</span>
-      <span class="tile-n">${done ? '✓ ' : ''}${k}/${n}</span>
+      <span class="tile-n">${missedTag(chAll(ch))}${done ? '✓ ' : ''}${k}/${n}</span>
       ${bar(k, n)}
     </a></li>`;
   }).join('') + `</ol>`;
@@ -419,29 +485,32 @@ const stepsPending = () => { const c = cur(); return !!c && c.type === 'steps' &
 const gradable = () => !!cur() && seen && !stepsPending();
 
 function openStudy(scope) {
-  const info = scopeInfo(scope);
-  if (!info || !info.ids.length) { location.replace('#menu'); return; }
   const saved = store.get(KEY.s, null);
   if (saved && saved.scope === scope && saved.queue && saved.queue.length && saved.queue.every(id => D.cards[id])) session = saved;
   else {
+    const info = scopeInfo(scope);
+    if (!info || !info.ids.length) { location.replace('#menu'); return; }
     const ids = info.ids.slice();
     if (info.shuffle) shuffle(ids);
     session = {scope, title: info.title, home: info.home, ch: info.ch ? info.ch.id : null, queue: ids, total: ids.length, done: 0, first: {}};
     saveSession();
   }
+  if (session.ch) store.set(KEY.c, session.ch);
   busy = false; undo = null;
   $('#s-title').textContent = session.title;
   $('#s-back').href = '#' + (session.home || 'menu');
   show('study'); renderCard();
 }
 
-function answerHTML(c, hideSteps) {
+function answerHTML(c, hideSteps, where) {
   let h = '';
   if (c.a) h += `<div class="a">${fmt(c.a)}</div>`;
   if (c.points && c.points.length) h += `<ul class="pts">${c.points.map(p => `<li>${fmt(p)}</li>`).join('')}</ul>`;
   if (c.steps && c.steps.length) h += `<ol class="steps${c.marker === 'alpha' ? ' alpha' : ''}">${c.steps.map((s, i) => `<li${hideSteps ? ` class="hid${i ? '' : ' next'}"` : ''}><span class="tx">${fmt(s)}</span>${hideSteps ? '<span class="ph">Tap to show</span>' : ''}</li>`).join('')}</ol>`;
+  if (c.rows && c.rows.length) h += `<div class="rows">${c.rows.map(r => { const tot = String(r[0]).charAt(0) === '='; return `<div class="row${tot ? ' tot' : ''}"><span>${fmt(tot ? String(r[0]).slice(1) : r[0])}</span><b>${fmt(r[1])}</b></div>`; }).join('')}</div>`;
   if (c.note) h += `<p class="note">${fmt(c.note)}</p>`;
-  if (c.ref) h += `<p class="ref">${fmt(c.ref)}</p>`;
+  const foot = [where ? `${c.ch.sub.title} · ${chName(c.ch)}` : '', c.sec ? '§ ' + c.sec : '', c.ref || ''].filter(Boolean);
+  if (foot.length) h += `<p class="ref">${foot.map(fmt).join(' · ')}</p>`;
   return h;
 }
 
@@ -454,14 +523,13 @@ function renderCard() {
       <div class="card-inner">
         <div class="face front">
           <div class="face-body">
-            ${session.scope.startsWith('c-') ? '' : `<p class="where">${esc(c.ch.sub.title)} · ${esc(c.ch.n)} ${esc(c.ch.title)}</p>`}
             <div class="q">${fmt(c.q)}</div>
             ${steps ? `<p class="kind">${c.marker === 'alpha' ? plural(c.steps.length, 'item', 'items') : plural(c.steps.length, 'step', 'steps')}</p>` : ''}
           </div>
         </div>
         <div class="face back${steps ? ' pending' : ''}" inert>
           <div class="face-body">
-            ${answerHTML(c, steps)}
+            ${answerHTML(c, steps, !/^[ce]-/.test(session.scope))}
           </div>
         </div>
       </div>
@@ -504,7 +572,7 @@ function controls() {
   const stepBtn = side === 'a' && stepsPending();
   $('#b-step').hidden = !stepBtn; $('#b-again').hidden = !g; $('#b-know').hidden = !g;
   if (stepBtn) $('#b-step-label').textContent = `Show ${c.marker === 'alpha' ? 'item' : 'step'} ${revealed + 1} of ${c.steps.length}`;
-
+  $('#b-know-label').textContent = c.type === 'steps' ? `Knew all ${c.steps.length}` : 'Knew it';
 }
 
 /* Turning works both ways, at any time. */
@@ -540,14 +608,17 @@ function grade(known, fromDrag) {
   const id = session.queue[0];
   undo = {session: JSON.stringify(session), id, prev: progress[id]};
   session.queue.shift();
-  if (!(id in session.first)) session.first[id] = known;
-  if (known) {
-    session.done++;
-    progress[id] = session.first[id] ? (st(id) >= 2 ? 3 : 2) : 1;
-  } else {
-    progress[id] = 1;
-    session.queue.splice(Math.min(3, session.queue.length), 0, id);
-  }
+  /* Only the first try in a round is recorded. A missed card turns known on a first-time "Knew it" at least GAP
+     minutes after the miss, not before: right two minutes after reading the answer proves nothing. */
+  if (!(id in session.first)) {
+    session.first[id] = known;
+    const [s, m, t] = rec(id), now = minute(), waited = now - t;
+    if (!known) progress[id] = [1, m + 1, now];
+    else if (!s || (s === 1 && waited >= GAP)) progress[id] = [2, m, now];
+    else if (s === 2 && waited >= RECHECK) progress[id] = [3, m, now];
+  } else if (st(id) === 1) progress[id] = [1, rec(id)[1], minute()];   // the wait runs from the last look at the answer
+  if (known) session.done++;
+  else session.queue.splice(Math.min(3, session.queue.length), 0, id);
   store.set(KEY.p, progress);
   try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
   setProgress(known);
@@ -648,14 +719,20 @@ function nextChapter(ch) {
 function openSummary() {
   const l = store.get(KEY.l, null);
   const missed = l.missed.filter(id => D.cards[id]), known = l.total - missed.length;
-  const ch = D.chapters[l.ch], nx = ch ? nextChapter(ch) : null;
+  const ch = D.chapters[l.ch], nx = nextUp(), ready = D.order.filter(due).length, lead = ready && (ready >= ROUND / 2 || !nx);
   let h = `<header class="sheet-head">
     <p class="eyebrow">${esc(l.title)}</p>
     <h1>${known} of ${l.total} first time</h1>
     ${bar(known, l.total)}
   </header><div class="go">`;
-  if (missed.length) h += `<a class="btn primary" href="#study-again">Repeat ${missed.length} missed</a>`;
-  if (nx) h += `<a class="btn ${missed.length ? 'line' : 'primary'} cta" href="#study-c-${esc(nx.id)}"><span>Next chapter</span><small>${nx.sub !== ch.sub ? esc(nx.sub.title) + ' · ' : ''}${esc(nx.n)} ${esc(nx.title)}</small></a>`;
+  /* Missed cards from earlier rounds lead once enough are ready; otherwise the next chapter leads, and the cards
+     missed just now can be run again straight away (that practice does not turn them green: see grade). */
+  const more = ch && !unseen(ch.core).length ? unseen(ch.extra).length : 0;
+  if (lead) h += `<a class="btn primary" href="#study-missed">Repeat ${ready} missed</a>`;
+  if (nx) h += upButton(nx, lead ? 'line' : 'primary', true);
+  if (!lead && missed.length) h += `<a class="btn again" href="#study-again">Repeat ${missed.length} missed</a>`;
+  else if (!lead && ready) h += `<a class="btn again" href="#study-missed">Repeat ${ready} missed</a>`;
+  if (more) h += `<a class="btn line" href="#study-e-${esc(ch.id)}">More on this chapter · ${more}</a>`;
   h += `<a class="btn line" href="#${esc(l.home || 'menu')}">Back to menu</a></div>`;
   if (missed.length) h += `<h2 class="sec">Missed</h2><ol class="items">${missed.map(id => itemHTML(D.cards[id])).join('')}</ol>`;
   if (ch) h += `<a class="textbtn more" href="#notes-${esc(ch.id)}">See all ${ch.cards.length} cards in this chapter</a>`;
@@ -663,15 +740,34 @@ function openSummary() {
   show('summary');
 }
 
+/* ---------- last look: everything still missed, or missed in two rounds or more ---------- */
+function openWeak() {
+  const ready = D.order.filter(due).length;
+  let h = `<header class="sheet-head"><a class="crumb" href="#menu">← Menu</a><h1>Last look</h1></header>
+  ${ready ? `<div class="go"><a class="btn again" href="#study-missed">Repeat ${ready} missed</a></div>` : ''}`;
+  D.subjects.forEach(sub => {
+    const ids = subAll(sub).filter(isWeak);
+    if (ids.length) h += `<h2 class="sec">${esc(sub.title)} · ${ids.length}</h2><ol class="items">${ids.map(id => itemHTML(D.cards[id])).join('')}</ol>`;
+  });
+  $('#notes-body').innerHTML = h;
+  show('notes');
+}
+
 /* ---------- chapter as notes ---------- */
 function openNotes(ch) {
+  let last = null;
+  const list = ch.cards.map(c => {
+    const head = c.t && c.t !== last ? `<li class="topic">${esc(c.t)}</li>` : '';
+    last = c.t || last;
+    return head + itemHTML(c);
+  }).join('');
   $('#notes-body').innerHTML = `<header class="sheet-head">
     <a class="crumb" href="#sub-${esc(ch.sub.id)}">← ${esc(ch.sub.title)}</a>
-    <p class="eyebrow">Chapter ${esc(ch.n)}</p>
+    ${ch.n ? `<p class="eyebrow">Chapter ${esc(ch.n)}</p>` : ''}
     <h1>${esc(ch.title)}</h1>
   </header>
-  <div class="go"><a class="btn primary" href="#study-c-${esc(ch.id)}">Study ${ch.cards.length}</a></div>
-  <ol class="items">${ch.cards.map(itemHTML).join('')}</ol>`;
+  <div class="go"><a class="btn primary" href="#study-c-${esc(ch.id)}">Study</a></div>
+  <ol class="items">${list}</ol>`;
   show('notes');
 }
 
