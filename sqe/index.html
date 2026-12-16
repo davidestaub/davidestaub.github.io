@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FLK2 revision cards</title>
 <meta name="claude:search" content="Revision flashcards for the SQE1 FLK2 solicitors' exam in England and Wales: Land Law, Property Practice, Trusts, Wills and Administration of Estates, Solicitors Accounts, Criminal Law, Criminal Practice, and Ethics. Pick a subject and chapter, tap a card to turn it over, and mark it known or again; rounds of twenty, missed cards come back later, and a progress bar shifts from red to green. Yellow legal-pad question sheets that turn over to pale blue answer sheets, on a deep navy desk. Flip cards, law revision.">
 <meta name="theme-color" content="#0f1830">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="FLK2 cards">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1830'/%3E%3Crect x='6' y='8' width='20' height='16' rx='2' fill='%23fcecab'/%3E%3Crect x='11' y='8' width='1.6' height='16' fill='%23d4477c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,10 +44,10 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--tape-ink);outline-offset:2px}
 [hidden]{display:none!important}
 
-.view{position:absolute;inset:0;overflow-y:auto;display:none}
+.view{position:absolute;inset:0;overflow-y:auto;display:none;padding-top:env(safe-area-inset-top)}
 .view.on{display:block;animation:viewin .28s ease}
 @keyframes viewin{from{opacity:0;transform:translateY(8px)}}
-.wrap{max-width:620px;margin:0 auto;padding:0 20px 72px}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px calc(72px + env(safe-area-inset-bottom))}
 .tape{height:8px;background:var(--tape)}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes rise{from{opacity:0;transform:translateY(7px)}}
@@ -190,7 +194,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 /* The marking buttons only appear once the answer has been seen; their row keeps its height throughout. */
 .s-ctrl{display:flex;justify-content:center;gap:12px;padding:0 16px;width:100%;max-width:640px;min-height:54px;margin:0 auto}
 .s-ctrl .btn{flex:1;min-height:54px;animation:rise .28s cubic-bezier(.2,.8,.3,1)}
-.s-ctrl{padding-bottom:22px}
+.s-ctrl{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 
 /* ---------- summary and notes ---------- */
 #v-summary.on .tape{transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.3,1) both}
@@ -198,17 +202,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .sheet-head h1{font-size:clamp(28px,6vw,38px)}
 .sheet-head .bar{height:12px;margin-top:4px}
 .crumb{font-size:15px;font-weight:700;text-decoration:none;padding:10px 12px 10px 0;justify-self:start;color:var(--ink-2)}
-.sec{margin:34px 0 0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-.sec+.items{margin-top:10px}
-.more{display:inline-block;margin-top:22px}
-.items{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid var(--ink)}
-.item{display:grid;gap:10px;padding:18px 0;border-bottom:1px solid var(--rule)}
-.item h3{margin:0;font:700 18px/1.38 var(--display);display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block;transform:translateY(-1px)}
-.d0{background:var(--rule)} .d1{background:var(--again)} .d2{background:var(--good)}
-.item .a{font-size:17px}
-.topic{padding:22px 0 8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tape-ink);border-bottom:1px solid var(--rule)}
-.state{margin:60px 0;color:var(--ink-2)}
+.sec+.state{margin:60px 0;color:var(--ink-2)}
 
 /* ---------- refinements ---------- */
 /* menu CTA no longer pushes the grid wider than the screen */
@@ -282,7 +276,6 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .score{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;font-size:inherit}
 .score-n{font:400 clamp(64px,19vw,84px)/.95 var(--display);letter-spacing:-.03em;font-variant-numeric:lining-nums}
 .score-n i{font-style:normal;color:var(--ink-2);font-size:.55em;letter-spacing:0;margin-left:.06em}
-.score-l{font:400 22px/1.2 var(--display);color:var(--ink-2)}
 .fin.clean .score-n{color:var(--good)}
 #v-summary.on .score-n{display:inline-block;transform-origin:0 80%;animation:scorepop .5s cubic-bezier(.3,1.5,.5,1) .12s both}
 @keyframes scorepop{from{opacity:0;transform:scale(.8)}}
@@ -300,7 +293,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .s-ctrl{margin-bottom:auto}
 
 /* press and hover states */
-.s-back,.crumb,.textbtn,.s-undo,.more{transition:opacity .12s ease}
+.s-back,.crumb,.textbtn,.s-undo{transition:opacity .12s ease}
 .s-back:active,.crumb:active,.textbtn:active,.s-undo:active{opacity:.55}
 @media (hover:hover){
   .s-undo:hover,.crumb:hover,.textbtn:hover{color:var(--ink);border-color:var(--ink)}
@@ -320,14 +313,99 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .q.big{font-size:clamp(25px,6.7vw,32px);line-height:1.24;letter-spacing:-.005em}
 .prog-fill{transition:width .75s cubic-bezier(.3,1.45,.45,1),background-color .75s ease,color .75s ease,opacity .2s ease}
 
-/* questions in the lists use the same regular Caslon as on the cards */
-.item h3{font-weight:400;font-size:19px;line-height:1.34}
-.item h3 strong{font-weight:700}
+
+/* ---------- the game: marks, streak, fire, achievements ---------- */
+.btn.bad{background:var(--again);color:#3d0a0a}
+.s-ctrl #b-again svg,.s-ctrl #b-know svg{width:32px;height:32px}
+.s-ctrl #b-skip{flex:0 0 auto;margin:0 auto;min-height:46px;padding:0 24px;border-radius:99px;border-color:var(--rule);background:rgba(15,24,48,.72);font-size:15px;color:var(--ink)}
+.s-ctrl #b-skip svg{width:17px;height:17px}
+.card.go-skip{animation:go-skip .3s ease-in forwards}
+@keyframes go-skip{to{transform:translateY(-54px) rotate(3deg) scale(.94);opacity:0}}
+.stamp{padding:5px 8px 3px;line-height:0}
+.stamp svg{width:20px;height:20px}
+.tile-x{display:flex;align-items:center;justify-content:flex-end;gap:3px;font-variant-numeric:tabular-nums}
+.tile-x svg{width:11px;height:11px}
+.s-head,.s-rep{position:relative;z-index:1}
+.s-rep{display:flex;align-items:center;justify-content:space-between}
+#s-rep{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
+#s-rep:not(:empty){padding:1px 8px;border-radius:99px;background:rgba(15,24,48,.78)}
+#v-study[data-heat] .s-title,#v-study[data-heat] .prog-n,#v-study[data-heat] .s-back{text-shadow:0 1px 3px rgba(8,12,26,.95),0 0 10px rgba(8,12,26,.9)}
+#v-study[data-heat] .s-undo{background:rgba(15,24,48,.72)}
+#s-rep svg{width:13px;height:13px}
+.streak{display:inline-flex;align-items:center;gap:3px;padding:1px 9px 1px 6px;border-radius:99px;background:rgba(15,24,48,.78);color:#ffb04a;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;opacity:0;transform:scale(.6);transform-origin:left center;transition:opacity .2s ease,transform .25s cubic-bezier(.3,1.5,.5,1)}
+.streak.on{opacity:1;transform:none}
+.streak svg{width:16px;height:16px;fill:rgba(255,150,40,.35)}
+.streak.pop b{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+#v-study[data-heat="3"] .streak,#v-study[data-heat="4"] .streak{font-size:17px;color:#ffc061}
+#v-study[data-heat="5"] .streak{font-size:19px;color:#ffe08a;text-shadow:0 0 12px #ff7a1a}
+.fire{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.fire.front{z-index:5}
+/* the room warms as the run grows */
+#v-study::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease;background:radial-gradient(130% 75% at 50% 110%,rgba(255,110,20,.6),rgba(255,60,0,.2) 45%,transparent 72%)}
+#v-study[data-heat="2"]::before{opacity:.2}
+#v-study[data-heat="3"]::before{opacity:.5}
+#v-study[data-heat="4"]::before{opacity:.8}
+#v-study[data-heat="5"]::before{opacity:.9;animation:glow 1.1s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.6}}
+#v-study[data-heat="1"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 18px rgba(255,150,40,.22)}
+#v-study[data-heat="2"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 30px rgba(255,140,30,.42)}
+#v-study[data-heat="3"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 48px 2px rgba(255,130,20,.6)}
+#v-study[data-heat="4"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 74px 6px rgba(255,120,10,.75)}
+#v-study[data-heat="5"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 110px 12px rgba(255,105,0,.9)}
+#v-study[data-heat="3"] .prog-track,#v-study[data-heat="4"] .prog-track,#v-study[data-heat="5"] .prog-track{box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 0 16px rgba(255,130,20,.6)}
+.stage.shake{animation:shake .28s ease}
+@keyframes shake{25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,2px)}}
+.combo{position:absolute;left:50%;top:38%;z-index:6;display:flex;align-items:center;gap:6px;color:#ffe08a;font:700 64px/1 var(--display);text-shadow:0 0 24px #ff7a1a,0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:combo 1s cubic-bezier(.2,.9,.3,1) forwards}
+.combo svg{width:54px;height:54px;fill:rgba(255,150,40,.5)}
+@keyframes combo{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}32%{transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1.05)}}
+
+/* finish screen: a cross and a tick, each a button that runs those cards again */
+.marks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.mark{display:flex;align-items:center;justify-content:center;gap:10px;min-height:84px;border-radius:16px;border:1.5px solid;text-decoration:none;font:700 30px/1 var(--body);font-variant-numeric:tabular-nums;transition:transform .09s ease}
+.mark svg{width:30px;height:30px}
+.mark.bad{color:var(--again);border-color:rgba(255,107,107,.55);background:rgba(255,107,107,.1)}
+.mark.good{color:var(--good);border-color:rgba(63,207,142,.55);background:rgba(63,207,142,.1)}
+.mark:active{transform:scale(.97)}
+.mark.none{opacity:.35}
+.marks+.go,.won+.go{margin-top:12px}
+.won{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.won li{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:99px;background:#fff8dc;color:var(--card-ink);font:700 15px/1.2 var(--display);animation:toast-in .45s cubic-bezier(.2,1.3,.4,1) both}
+.won .badge{width:32px;height:32px;border:0;background:var(--card-ink);color:var(--sheet-q)}
+.won .badge svg{width:18px;height:18px}
+
+/* achievements */
+.mast,.fin{position:relative}
+.trophy{position:absolute;right:0;top:22px;z-index:1;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:99px;border:1px solid var(--rule);background:var(--panel);color:var(--sheet-q);text-decoration:none;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.trophy svg{width:20px;height:20px}
+.fin .trophy{top:14px}
+.badge{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--rule);color:var(--ink-2)}
+.badge svg{width:24px;height:24px}
+.toasts{position:fixed;left:0;right:0;top:calc(10px + env(safe-area-inset-top));z-index:30;display:grid;justify-items:center;gap:8px;pointer-events:none;padding:0 12px}
+.toast{display:flex;align-items:center;gap:12px;max-width:100%;padding:9px 18px 9px 9px;border-radius:99px;background:#fff8dc;color:var(--card-ink);box-shadow:0 10px 30px -8px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.08);animation:toast-in .45s cubic-bezier(.2,1.3,.4,1) both}
+.toast.out{animation:toast-out .4s ease-in forwards}
+.toast .badge{width:40px;height:40px;border:0;background:var(--card-ink);color:var(--sheet-q)}
+.toast .badge svg{width:22px;height:22px}
+.toast-t{display:grid;min-width:0}
+.toast small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--card-tape-ink)}
+.toast b{font:700 17px/1.2 var(--display)}
+@keyframes toast-in{from{opacity:0;transform:translateY(-30px) scale(.9)}}
+@keyframes toast-out{to{opacity:0;transform:translateY(-20px)}}
+.best{margin:6px 0 0;display:flex;align-items:center;gap:6px;color:var(--ink-2);font-size:15px}
+.best svg{width:18px;height:18px;color:#ffb04a}
+.best b{color:var(--ink)}
+.achs{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ach{display:grid;justify-items:center;align-content:start;gap:6px;padding:16px 10px 14px;border-radius:14px;border:1px solid var(--rule);text-align:center;color:var(--ink-2);font-size:13px;line-height:1.35}
+.ach b{font:700 15px/1.25 var(--display);color:var(--ink-2)}
+.ach .badge{width:52px;height:52px;margin-bottom:2px}
+.ach.got{background:var(--panel);border-color:#3c4c77;color:var(--ink-2)}
+.ach.got b{color:var(--ink)}
+.ach.got .badge{border:0;background:var(--sheet-q);color:var(--card-ink);box-shadow:0 0 18px rgba(252,236,171,.35)}
+.ach:not(.got){opacity:.55}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
-/* More of this side lies below the edge: a small arrow, gone once she has scrolled to the end. (.cut, not .more: that class is taken.) */
+/* More of this side lies below the edge: a small arrow, gone once she has scrolled to the end. */
 .more-cue{position:absolute;right:12px;bottom:8px;z-index:2;width:30px;height:30px;border-radius:50%;background:var(--card-ink);color:var(--face-bg);display:grid;place-items:center;opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
 .more-cue svg{width:16px;height:16px}
 .face.cut .more-cue{opacity:.92;transform:none}
@@ -346,6 +424,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 </section>
 
 <section id="v-study" class="view" aria-label="Study">
+  <canvas class="fire" id="fire" aria-hidden="true"></canvas>
   <header class="s-head">
     <a class="s-back" id="s-back" href="#menu" data-nav="back" aria-label="Back">←</a>
     <p class="s-title" id="s-title"></p>
@@ -355,13 +434,15 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
     <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
     <span class="prog-n" id="prog-n"></span>
   </div>
-  <p class="s-rep" id="s-rep"></p>
+  <p class="s-rep"><span class="streak" id="streak"></span><span id="s-rep"></span></p>
   <div class="stage" id="stage"></div>
   <div class="s-ctrl">
     <button class="btn primary" id="b-step" type="button" hidden><span id="b-step-label"></span></button>
-    <button class="btn again" id="b-again" type="button" title="Left arrow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 5 15.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Again</button>
-    <button class="btn good" id="b-know" type="button" title="Right arrow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="b-know-label">Knew it</span></button>
+    <button class="btn quiet" id="b-skip" type="button" title="S" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l8 6-8 6V6zM18 6v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Skip</button>
+    <button class="btn bad" id="b-again" type="button" aria-label="Missed it" title="Left arrow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <button class="btn good" id="b-know" type="button" aria-label="Knew it" title="Right arrow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
+  <canvas class="fire front" id="embers" aria-hidden="true"></canvas>
 </section>
 
 <section id="v-summary" class="view" aria-label="Round finished">
@@ -369,10 +450,12 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
   <div class="wrap" id="summary-body"></div>
 </section>
 
-<section id="v-notes" class="view" aria-label="Chapter notes">
+<section id="v-ach" class="view" aria-label="Achievements">
   <div class="tape"></div>
-  <div class="wrap" id="notes-body"></div>
+  <div class="wrap" id="ach-body"></div>
 </section>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>
 (() => {
@@ -386,7 +469,7 @@ const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- storage (this browser only) ---------- */
-const KEY = {p: 'sqe-flk2:progress:v1', s: 'sqe-flk2:session:v1', l: 'sqe-flk2:last:v1', c: 'sqe-flk2:chapter:v1'};
+const KEY = {p: 'sqe-flk2:progress:v1', s: 'sqe-flk2:session:v1', l: 'sqe-flk2:last:v1', c: 'sqe-flk2:chapter:v1', g: 'sqe-flk2:game:v1'};
 const mem = {};
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : (k in mem ? mem[k] : d); } catch (e) { return k in mem ? mem[k] : d; } },
@@ -394,15 +477,18 @@ const store = {
 };
 /* progress[id] = [status, missed, minute]. status: 1 = missed, 2 = known, 3 = known on two occasions; absent = not seen.
    missed: the number of rounds in which the first try was Again. minute: when the status was last set.
-   ROUND: cards in a round. GAP: minutes before a missed card can be tried again for real. RECHECK: minutes before
-   a known card is worth a second look in a shuffled round. */
-const ROUND = 20, GAP = 10, RECHECK = 120;
+   ROUND: cards in a round. RECHECK: minutes before a known card is worth a second look in a shuffled round. */
+const ROUND = 20, RECHECK = 120;
 let progress = store.get(KEY.p, {}) || {};
+/* The game record: the current run of right answers, the best run, a few tallies, and when each achievement was won. */
+const newGame = () => ({streak: 0, best: 0, bad: 0, fixed: 0, undone: 0, ach: {}});
+let game = Object.assign(newGame(), store.get(KEY.g, null) || {});
+const saveGame = () => store.set(KEY.g, game);
 const rec = id => { const p = progress[id]; return Array.isArray(p) ? p : p ? [p, p === 1 ? 1 : 0, 0] : [0, 0, 0]; };
 const st = id => rec(id)[0];
 const minute = () => Math.floor(Date.now() / 60000);
 const age = id => minute() - rec(id)[2];
-const due = id => st(id) === 1 && age(id) >= GAP;
+const due = id => st(id) === 1;
 const unseen = ids => ids.filter(id => !st(id));
 const oldest = ids => ids.slice().sort((a, b) => rec(a)[2] - rec(b)[2]);
 const cap = ids => ids.length <= ROUND + 5 ? ids : ids.slice(0, ROUND);
@@ -462,14 +548,14 @@ const chIds = ch => ch.core;
 const chAll = ch => ch.cards.map(c => c.id);
 const allChapters = () => D.subjects.flatMap(s => s.chapters);
 const bookOrder = ids => ids.sort((a, b) => D.pos[a] - D.pos[b]);
-/* A chapter round, 20 at a time: its core cards not seen yet; then its missed cards that are ready; then its extra
-   detail; then whatever is still missed; then the whole chapter again, longest unseen first. */
+/* A chapter round, 20 at a time: its core cards not seen yet; then its missed cards; then its extra detail; then
+   the whole chapter again, longest unseen first. */
 function chapterRound(ch) {
-  const all = chAll(ch), fresh = unseen(ch.core), ready = all.filter(due), more = unseen(ch.extra), weak = all.filter(id => st(id) === 1);
+  const all = chAll(ch), fresh = unseen(ch.core), weak = all.filter(due), more = unseen(ch.extra);
   if (fresh.length) return {ids: cap(fresh)};
-  if (ready.length) return {ids: cap(oldest(ready))};
+  if (weak.length) return {ids: cap(oldest(weak))};
   if (more.length) return {ids: cap(more), more: true};
-  return {ids: weak.length ? cap(oldest(weak)) : bookOrder(cap(oldest(all)))};
+  return {ids: bookOrder(cap(oldest(all)))};
 }
 const extraRound = ch => { const more = unseen(ch.extra); return more.length ? cap(more) : bookOrder(cap(oldest(ch.extra))); };
 /* The cards a shuffled round may draw on: core cards, and extra ones she has already met. */
@@ -485,6 +571,10 @@ const missedRound = ids => cap(oldest(ids.filter(due)));
 function scopeInfo(scope) {
   if (scope === 'mix') return {ids: mixedRound(D.order), title: 'Shuffled', shuffle: true, home: 'menu'};
   if (scope === 'missed') return {ids: missedRound(D.order), title: 'Missed cards', shuffle: true, home: 'menu'};
+  if (scope === 'again' || scope === 'right') {   // the cards missed, or got right, in the round just finished
+    const l = store.get(KEY.l, null) || {};
+    return {ids: bookOrder(((scope === 'again' ? l.missed : l.right) || []).filter(id => D.cards[id])), title: l.title || 'Cards', home: l.home || 'menu', ch: D.chapters[l.ch]};
+  }
   const kind = scope.slice(0, 2), id = scope.slice(2);
   if (kind === 'c-' && D.chapters[id]) { const ch = D.chapters[id], r = chapterRound(ch); return {ids: r.ids, title: `${ch.sub.title} · ${chName(ch)}${r.more ? ' · more detail' : ''}`, ch, home: 'sub-' + ch.sub.id}; }
   if (kind === 'e-' && D.chapters[id] && D.chapters[id].extra.length) { const ch = D.chapters[id]; return {ids: extraRound(ch), title: `${ch.sub.title} · ${chName(ch)} · more detail`, ch, home: 'sub-' + ch.sub.id}; }
@@ -528,15 +618,16 @@ function route() {
   if (h !== 'menu') confirmReset = false;
   if (h.startsWith('study-')) return openStudy(h.slice(6));
   if (h.startsWith('sub-') && D.subs[h.slice(4)]) return openSubject(D.subs[h.slice(4)]);
-  if (h.startsWith('notes-') && D.chapters[h.slice(6)]) return openNotes(D.chapters[h.slice(6)]);
   if (h === 'summary' && store.get(KEY.l, null)) return openSummary();
-  if (h === 'weak') return openWeak();
+  if (h === 'trophies') return openTrophies();
   renderMenu(); show('menu');
 }
 
 /* ---------- menu ---------- */
 const CHEVRON = '<svg class="tile-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const LIST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>';
+const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ROTATE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 5 15.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SHUFFLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.6 0 2.8-1 3.9-2.4M21 7h-3.5c-1.6 0-2.8 1-3.9 2.4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function resumable() {
   const s = store.get(KEY.s, null);
@@ -553,15 +644,15 @@ function upButton(ch, cls, started, attr) {
   const left = unseen(chIds(ch)).length, part = left < ch.core.length;
   return `<a class="btn ${cls} cta" href="#study-c-${esc(ch.id)}"${attr || ''}><span>${!started ? 'Start' : part ? 'Carry on' : 'Next chapter'}</span><small>${esc(ch.sub.title)}${part || left > ROUND + 5 ? ` · ${left} left` : ''}</small><small>${esc(chName(ch))}</small></a>`;
 }
-const isWeak = id => st(id) === 1 || rec(id)[1] >= 2;
-const missedTag = ids => { const x = ids.filter(id => st(id) === 1).length; return x ? `<b class="tile-x">${x} missed</b>` : ''; };
+const missedTag = ids => { const x = ids.filter(due).length; return x ? `<b class="tile-x" aria-label="${x} missed">${CROSS}${x}</b>` : ''; };
 function renderMenu() {
   const total = D.core.length, known = knownIn(D.core), missed = D.order.filter(due).length;
-  const resume = resumable(), nextCh = nextUp(), weak = D.order.filter(isWeak).length;
+  const resume = resumable(), nextCh = nextUp();
   const started = D.order.some(id => st(id));
   /* Missed cards that are ready lead once there is half a round of them, or nothing new is left. */
   const lead = !resume && missed && (missed >= ROUND / 2 || !nextCh);
   let h = `<header class="mast">
+    ${trophyLink()}
     <p class="eyebrow">SQE1 · FLK2</p>
     <h1>Revision cards</h1>
     <div class="total">${bar(known, total)}<span class="total-n">${known}/${total}</span></div>
@@ -574,7 +665,6 @@ function renderMenu() {
       ${missed && !lead ? `<a class="btn again" href="#study-missed">Repeat ${roundSize(missed)} missed</a>` : ''}
       <a class="btn ${!resume && !nextCh && !lead ? 'primary' : 'line'}" href="#study-mix" data-fresh>${SHUFFLE}Shuffle ${Math.min(ROUND, inPlay(D.order).length)}</a>
     </div>
-    ${weak ? `<a class="btn quiet" href="#weak">${LIST}Read missed cards · ${weak}</a>` : ''}
   </div>
   <ul class="tiles">` + D.subjects.map(sub => {
     const ids = subIds(sub), k = knownIn(ids), done = k === ids.length;
@@ -595,7 +685,7 @@ $('#menu-body').addEventListener('click', e => {
   const r = e.target.closest('[data-reset]');
   if (!r) return;
   if (r.dataset.reset === 'ask') confirmReset = true;
-  else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); store.set(KEY.c, null); } confirmReset = false; }
+  else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); store.set(KEY.c, null); game = newGame(); saveGame(); } confirmReset = false; }
   renderMenu();
 });
 
@@ -650,7 +740,7 @@ function openStudy(scope) {
   busy = false; undo = null;
   $('#s-title').textContent = session.ch && session.title.includes(' · ') ? session.title.split(' · ').slice(1).join(' · ') : session.title;
   $('#s-back').href = '#' + (session.home || 'menu');
-  show('study'); renderCard();
+  show('study'); renderCard(); heat(false);
 }
 
 function answerHTML(c, hideSteps, where) {
@@ -689,8 +779,8 @@ function renderCard() {
           <span class="more-cue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
       </div>
-      <span class="stamp st-know" aria-hidden="true">Knew it</span>
-      <span class="stamp st-again" aria-hidden="true">Again</span>
+      <span class="stamp st-know" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="stamp st-again" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></span>
     </div>`);
   $('#b-undo').disabled = !undo;
   setProgress(false);
@@ -715,7 +805,8 @@ function setProgress(celebrate) {
   $('#prog-n').textContent = `${session.done}/${session.total}`;
   prog.setAttribute('aria-valuemax', session.total); prog.setAttribute('aria-valuenow', session.done);
   const again = session.queue.filter(id => session.first[id] === false).length;
-  $('#s-rep').textContent = again ? `${again} to repeat` : '';
+  $('#s-rep').innerHTML = again ? `${ROTATE}${again}` : '';
+  $('#s-rep').setAttribute('aria-label', again ? `${again} to come back` : '');
   if (!celebrate || reduced) return;
   prog.classList.remove('bump'); void prog.offsetWidth; prog.classList.add('bump');
   const finished = session.done >= session.total;
@@ -737,8 +828,9 @@ function controls() {
   const g = gradable();
   const stepBtn = side === 'a' && stepsPending();
   $('#b-step').hidden = !stepBtn; $('#b-again').hidden = !g; $('#b-know').hidden = !g;
+  $('#b-skip').hidden = !(side === 'q' && !seen && session.queue.length > 1);   // "not now": only before the answer has been seen
   if (stepBtn) $('#b-step-label').textContent = `Show ${c.marker === 'alpha' ? 'item' : 'step'} ${revealed + 1} of ${c.steps.length}`;
-  $('#b-know-label').textContent = c.type === 'steps' ? `Knew all ${c.steps.length}` : 'Knew it';
+  $('#b-know').setAttribute('aria-label', c.type === 'steps' ? `Knew all ${c.steps.length}` : 'Knew it');
 }
 
 /* Turning works both ways, at any time. */
@@ -772,22 +864,25 @@ function grade(known, fromDrag) {
   if (busy || !gradable() || (!fromDrag && Date.now() < gradeFrom)) return;
   busy = true;
   const id = session.queue[0];
-  undo = {session: JSON.stringify(session), id, prev: progress[id]};
+  undo = {session: JSON.stringify(session), id, prev: progress[id], streak: game.streak};
   session.queue.shift();
-  /* Only the first try in a round is recorded. A missed card turns known on a first-time "Knew it" at least GAP
-     minutes after the miss, not before: right two minutes after reading the answer proves nothing. */
+  /* Only the first try in a round is recorded: a missed card that comes back later in the same round stays missed
+     however it goes, and clears when it is known first try in a later round. */
   if (!(id in session.first)) {
     session.first[id] = known;
     const [s, m, t] = rec(id), now = minute(), waited = now - t;
     if (!known) progress[id] = [1, m + 1, now];
-    else if (!s || (s === 1 && waited >= GAP)) progress[id] = [2, m, now];
+    else if (!s || s === 1) { progress[id] = [2, m, now]; if (s === 1) game.fixed++; }
     else if (s === 2 && waited >= RECHECK) progress[id] = [3, m, now];
-  } else if (st(id) === 1) progress[id] = [1, rec(id)[1], minute()];   // the wait runs from the last look at the answer
+  } else if (st(id) === 1) progress[id] = [1, rec(id)[1], minute()];
+  if (known) { game.streak++; game.best = Math.max(game.best, game.streak); } else { game.bad++; breakStreak(); }
+  saveGame();
   if (known) session.done++;
   else session.queue.splice(Math.min(3, session.queue.length), 0, id);
   store.set(KEY.p, progress);
   try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
   setProgress(known);
+  heat(known); award();
   $('#b-again').hidden = $('#b-know').hidden = $('#b-step').hidden = true;
   const card = $('#card'), last = !session.queue.length;
   if (!last) saveSession();
@@ -810,19 +905,42 @@ function undoLast() {
   if (!undo || busy || !session) return;
   session = JSON.parse(undo.session);
   if (undo.prev === undefined) delete progress[undo.id]; else progress[undo.id] = undo.prev;
+  game.streak = undo.streak; game.undone++; saveGame();
   store.set(KEY.p, progress); saveSession();
-  undo = null; renderCard();
+  undo = null; renderCard(); heat(false); award();
+}
+
+/* Skip: not now. The card goes to the back of the round unmarked, and the run of right answers ends. */
+function skip() {
+  if (busy || !cur() || seen || session.queue.length < 2) return;
+  busy = true;
+  const id = session.queue[0];
+  undo = {session: JSON.stringify(session), id, prev: progress[id], streak: game.streak};
+  session.queue.push(session.queue.shift());
+  session.skips = (session.skips || 0) + 1;
+  breakStreak(); saveGame(); heat(false);
+  if (Object.keys(session.first).length) saveSession();
+  $('#b-skip').hidden = true;
+  const card = $('#card'), next = () => { busy = false; renderCard(); };
+  if (reduced || !card) return next();
+  card.classList.remove('enter'); card.removeAttribute('id'); card.classList.add('leaving', 'go-skip');
+  setTimeout(() => card.remove(), 320); setTimeout(next, 110);
 }
 
 function endSession() {
-  const missed = Object.keys(session.first).filter(id => !session.first[id]).sort((a, b) => D.pos[a] - D.pos[b]);
-  store.set(KEY.l, {scope: session.scope, title: session.title, home: session.home || 'menu', ch: session.ch || null, total: session.total, missed});
+  const ids = Object.keys(session.first).sort((a, b) => D.pos[a] - D.pos[b]);
+  const missed = ids.filter(id => !session.first[id]), right = ids.filter(id => session.first[id]);
+  roundWon = [];
+  awardRound({scope: session.scope, total: session.total, missed: missed.length, skips: session.skips || 0, more: / · more detail$/.test(session.title)});
+  store.set(KEY.l, {scope: session.scope, title: session.title, home: session.home || 'menu', ch: session.ch || null, total: session.total, missed, right, won: roundWon});
+  roundWon = null;
   store.set(KEY.s, null); session = null; undo = null;
   fresh = true;
   nav('summary', true);
 }
 
 $('#b-step').addEventListener('click', revealStep);
+$('#b-skip').addEventListener('click', skip);
 $('#b-again').addEventListener('click', () => grade(false));
 $('#b-know').addEventListener('click', () => grade(true));
 $('#b-undo').addEventListener('click', undoLast);
@@ -877,18 +995,11 @@ document.addEventListener('keydown', e => {
   } else if (k === 'ArrowUp' || k === 'ArrowDown' || k === 'f' || k === 'F') { e.preventDefault(); turn(); }
   else if (k === 'ArrowLeft' || k === '1') { if (gradable()) { e.preventDefault(); grade(false); } }
   else if (k === 'ArrowRight' || k === '2') { if (gradable()) { e.preventDefault(); grade(true); } }
+  else if (k === 's' || k === 'S') { e.preventDefault(); skip(); }
   else if (k === 'u' || k === 'U' || k === 'Backspace') { e.preventDefault(); undoLast(); }
 });
 
 /* ---------- summary ---------- */
-const DOT = ['d0', 'd1', 'd2', 'd2'], DOT_LABEL = ['Not seen', 'To repeat', 'Known', 'Known'];
-function itemHTML(c) {
-  return `<li class="item"><h3><span class="dot ${DOT[st(c.id)]}" role="img" aria-label="${DOT_LABEL[st(c.id)]}"></span><span>${fmt(c.q)}</span></h3>${answerHTML(c, false)}</li>`;
-}
-function nextChapter(ch) {
-  const all = allChapters(), i = all.indexOf(ch);
-  return i >= 0 && all[i + 1] ? all[i + 1] : null;
-}
 /* Paper confetti in the app's own colours, once, when a round has just been finished. */
 let fresh = false;
 function confetti(host, n) {
@@ -903,65 +1014,257 @@ function confetti(host, n) {
 }
 function openSummary() {
   const l = store.get(KEY.l, null);
-  const missed = l.missed.filter(id => D.cards[id]), known = l.total - missed.length;
-  const ch = D.chapters[l.ch], nx = nextUp(), ready = D.order.filter(due).length, lead = ready && (ready >= ROUND / 2 || !nx);
+  const missed = l.missed.filter(id => D.cards[id]), right = (l.right || []).filter(id => D.cards[id]), known = l.total - missed.length;
+  const ch = D.chapters[l.ch], nx = nextUp(), all = D.order.filter(due).length, lead = all && (all >= ROUND / 2 || !nx);
+  const mark = (cls, scope, n, icon, label) => n
+    ? `<a class="mark ${cls}" href="#study-${scope}" data-nav="replace" aria-label="${label}: ${n}. Go through them again">${icon}<b>${n}</b></a>`
+    : `<span class="mark ${cls} none" aria-label="${label}: 0">${icon}<b>0</b></span>`;
   let h = `<header class="sheet-head fin${missed.length ? '' : ' clean'}">
+    ${trophyLink()}
     <p class="fin-where">${esc(l.title)}</p>
-    <h1 class="score" aria-label="${known} of ${l.total} first time"><span class="score-n">${known}<i>/${l.total}</i></span><span class="score-l">first time</span></h1>
+    <h1 class="score" aria-label="${known} of ${l.total} right first time"><span class="score-n">${known}<i>/${l.total}</i></span></h1>
     ${bar(known, l.total)}
-  </header><div class="go">`;
-  /* Missed cards lead once enough of them are ready; otherwise the next chapter leads. The cards missed just now
-     are listed below with their answers, and come back as "Repeat N missed" ten minutes on (see grade). */
+  </header>
+  <div class="marks">${mark('bad', 'again', missed.length, CROSS, 'Missed')}${mark('good', 'right', right.length, TICK, 'Right')}</div>
+  ${fresh && l.won && l.won.length ? `<ul class="won" aria-label="Achievements won">${l.won.filter(id => ACHS[id]).map((id, i) => `<li style="animation-delay:${.35 + i * .14}s"><span class="badge">${ICON[ACHS[id].icon]}</span>${esc(ACHS[id].t)}</li>`).join('')}</ul>` : ''}
+  <div class="go">`;
+  /* Once half a round of missed cards has built up across the deck they lead; otherwise the next chapter does. */
   const more = ch && !unseen(ch.core).length ? unseen(ch.extra).length : 0;
-  if (lead) h += `<a class="btn primary big" href="#study-missed" data-nav="replace">Repeat ${roundSize(ready)} missed</a>`;
+  if (lead) h += `<a class="btn primary big" href="#study-missed" data-nav="replace">Repeat ${roundSize(all)} missed</a>`;
   if (nx) h += upButton(nx, lead ? 'line' : 'primary', true, ' data-nav="replace"');
-  if (!lead && ready) h += `<a class="btn again" href="#study-missed" data-nav="replace">Repeat ${roundSize(ready)} missed</a>`;
   if (more) h += `<a class="btn line" href="#study-e-${esc(ch.id)}" data-nav="replace">More on this chapter · ${more}</a>`;
   h += `<a class="btn quiet" href="#menu" data-nav="home">Back to menu</a></div>`;
-  if (ch) h += `<a class="textbtn more" href="#notes-${esc(ch.id)}">See all ${ch.cards.length} cards in this chapter</a>`;
-  if (missed.length) h += `<h2 class="sec">Missed</h2><ol class="items">${missed.map(id => itemHTML(D.cards[id])).join('')}</ol>`;
   $('#summary-body').innerHTML = h;
   show('summary');
   if (fresh) { fresh = false; confetti($('#v-summary'), missed.length ? 14 : 44); }
 }
 
-/* ---------- missed cards to read through: everything still missed, or missed in two rounds or more ---------- */
-function openWeak() {
-  const ready = D.order.filter(due).length;
-  let h = `<header class="sheet-head"><a class="crumb" href="#menu" data-nav="home">← Menu</a><h1>Missed cards</h1></header>
-  ${ready ? `<div class="go"><a class="btn again" href="#study-missed">Repeat ${roundSize(ready)} missed</a></div>` : ''}`;
-  D.subjects.forEach(sub => {
-    const ids = subAll(sub).filter(isWeak);
-    if (ids.length) h += `<h2 class="sec">${esc(sub.title)} · ${ids.length}</h2><ol class="items">${ids.map(id => itemHTML(D.cards[id])).join('')}</ol>`;
-  });
-  $('#notes-body').innerHTML = h;
-  show('notes');
+/* ---------- the game: a run of right answers sets things alight, and achievements are won ---------- */
+const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON = {
+  flame: svg('M12 2.5c.6 3.2 5.5 5.2 5.5 10.8a5.5 5.5 0 0 1-11 0c0-2.2 1-3.9 2.2-5 .2 1.6.9 2.6 1.8 3 .1-3.2.3-6 1.5-8.8z'),
+  trophy: svg('M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4v3h-4z'),
+  crown: svg('M4 18h16M4.5 18L3 8l5 4 4-7 4 7 5-4-1.5 10'),
+  book: svg('M12 6c-2-1.3-4.5-1.6-8-1.5v13c3.5-.1 6 .2 8 1.5 2-1.3 4.5-1.6 8-1.5v-13c-3.5-.1-6 .2-8 1.5zM12 6v13'),
+  star: svg('M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8L12 3.5z'),
+  speech: svg('M4 5h16v11H10l-5 4v-4H4z'),
+  check: svg('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.3l2.7 2.7L16 9.5'),
+  stack: svg('M12 4l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4'),
+  medal: svg('M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM9 13.2L7.5 21l4.5-2.5 4.5 2.5L15 13.2'),
+  bolt: svg('M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z'),
+  up: svg('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16V8M8.5 11.5L12 8l3.5 3.5'),
+  eye: svg('M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'),
+  shuffle: svg('M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.6 0 2.8-1 3.9-2.4M21 7h-3.5c-1.6 0-2.8 1-3.9 2.4M18 4l3 3-3 3M18 14l3 3-3 3'),
+  search: svg('M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21'),
+  undo: svg('M4 9h10a5 5 0 0 1 0 10H9M4 9l4-4M4 9l4 4'),
+  grid: svg('M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'),
+  house: svg('M4 11l8-7 8 7M6 10v9h12v-9M10 19v-5h4v5'),
+  key: svg('M8 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 13l9-9M16 8l2.5 2.5M18.5 5.5l2 2'),
+  shield: svg('M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3zM9 12l2.2 2.2L15.5 10'),
+  scroll: svg('M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V4zM7 4a2 2 0 0 0-2 2v2h2M10 9h6M10 12.5h6M10 16h4'),
+  coins: svg('M7 8c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2-2.2-2.2-5-2.2-5 1-5 2.2zM7 8v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2V8M7 12v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-4'),
+  bars: svg('M5 4h14v16H5zM9 4v16M12 4v16M15 4v16'),
+  gavel: svg('M13.5 3.5l7 7-2.5 2.5-7-7zM14.5 9.5L4 20M3 21h8'),
+  scales: svg('M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0L5 7zM19 7l-2.5 6a3 3 0 0 0 5 0L19 7z')
+};
+const ACH = [
+  {id: 's2', icon: 'flame', t: 'Corroborated', d: '2 right in a row'},
+  {id: 's5', icon: 'flame', t: 'Beyond reasonable doubt', d: '5 right in a row'},
+  {id: 's10', icon: 'flame', t: 'Unanimous verdict', d: '10 right in a row'},
+  {id: 's20', icon: 'bolt', t: 'Arson, s 1(3)', d: '20 right in a row'},
+  {id: 's30', icon: 'crown', t: 'Res ipsa loquitur', d: '30 right in a row'},
+  {id: 'r1', icon: 'book', t: 'Opening submissions', d: 'Finish your first round'},
+  {id: 'perfect', icon: 'star', t: 'Clean hands', d: 'Every card right first time in a round of 10 or more'},
+  {id: 'noskip', icon: 'speech', t: "No 'no comment'", d: 'Finish a round of 10 or more without skipping'},
+  {id: 'ch1', icon: 'check', t: 'Chapter closed', d: 'Finish a chapter'},
+  {id: 'ch5', icon: 'stack', t: 'Bundle of five', d: 'Finish 5 chapters'},
+  {id: 'ch20', icon: 'stack', t: 'Trial bundle', d: 'Finish 20 chapters'},
+  {id: 'k50', icon: 'medal', t: 'Trainee', d: '50 cards known'},
+  {id: 'k100', icon: 'medal', t: 'Newly qualified', d: '100 cards known'},
+  {id: 'k250', icon: 'medal', t: 'Senior associate', d: '250 cards known'},
+  {id: 'k500', icon: 'medal', t: 'Partner', d: '500 cards known'},
+  {id: 'k1000', icon: 'crown', t: "King's Counsel", d: '1,000 cards known'},
+  {id: 'fix1', icon: 'up', t: 'Appeal allowed', d: 'Get a missed card right'},
+  {id: 'fix10', icon: 'up', t: 'Court of Appeal', d: 'Get 10 missed cards right'},
+  {id: 'honest', icon: 'eye', t: 'Honest witness', d: 'Own up to 10 cards you did not know'},
+  {id: 'mix', icon: 'shuffle', t: 'Cab rank rule', d: 'Finish a shuffled round'},
+  {id: 'more', icon: 'search', t: 'Further and better particulars', d: 'Finish a round of extra detail'},
+  {id: 'undo', icon: 'undo', t: 'Slip rule', d: 'Take back a mark with Undo'},
+  {id: 'allsub', icon: 'grid', t: 'General practice', d: 'Mark a card in every subject'},
+  {id: 'sub-land', icon: 'house', t: 'Fee simple absolute', d: 'Finish Land Law'},
+  {id: 'sub-pp', icon: 'key', t: 'Completion day', d: 'Finish Property Practice'},
+  {id: 'sub-trusts', icon: 'shield', t: 'Three certainties', d: 'Finish Trusts'},
+  {id: 'sub-wills', icon: 'scroll', t: 'Grant of probate', d: 'Finish Wills'},
+  {id: 'sub-sacc', icon: 'coins', t: 'Books balanced', d: 'Finish Solicitors Accounts'},
+  {id: 'sub-crl', icon: 'bars', t: 'Mens rea', d: 'Finish Criminal Law'},
+  {id: 'sub-crp', icon: 'gavel', t: 'Case closed', d: 'Finish Criminal Practice'},
+  {id: 'sub-epc', icon: 'scales', t: 'Fit and proper', d: 'Finish Ethics'},
+  {id: 'all', icon: 'trophy', t: 'Admitted to the roll', d: 'Finish every subject'}
+];
+const ACHS = {}; ACH.forEach(a => { ACHS[a.id] = a; });
+const won = () => ACH.filter(a => game.ach[a.id]).length;
+const trophyLink = () => `<a class="trophy" href="#trophies" aria-label="Achievements: ${won()} of ${ACH.length}">${ICON.trophy}<b>${won()}</b></a>`;
+
+/* A banner drops in for an achievement won mid-round, one at a time. Those won by finishing a round are held
+   back (roundWon) and shown on the finish screen instead. */
+const toasts = []; let toasting = false, roundWon = null;
+function toast(a) {
+  if (a) toasts.push(a);
+  if (toasting || !toasts.length) return;
+  toasting = true;
+  const el = document.createElement('div'), t = toasts.shift();
+  el.className = 'toast';
+  el.innerHTML = `<span class="badge">${ICON[t.icon]}</span><span class="toast-t"><small>Achievement</small><b>${esc(t.t)}</b></span>`;
+  $('#toasts').appendChild(el);
+  setTimeout(() => el.classList.add('out'), 2100);
+  setTimeout(() => { el.remove(); toasting = false; toast(); }, 2500);
+}
+function unlock(id) {
+  if (game.ach[id] || !ACHS[id]) return;
+  game.ach[id] = Date.now(); saveGame();
+  if (roundWon) roundWon.push(id); else toast(ACHS[id]);
+}
+const finished = ch => !unseen(ch.core).length;
+/* After every mark: runs, tallies, and how much of the deck is known. */
+function award() {
+  [[2, 's2'], [5, 's5'], [10, 's10'], [20, 's20'], [30, 's30']].forEach(([n, id]) => { if (game.best >= n) unlock(id); });
+  if (game.bad >= 10) unlock('honest');
+  if (game.fixed >= 1) unlock('fix1');
+  if (game.fixed >= 10) unlock('fix10');
+  if (game.undone) unlock('undo');
+  const known = knownIn(D.order);
+  [[50, 'k50'], [100, 'k100'], [250, 'k250'], [500, 'k500'], [1000, 'k1000']].forEach(([n, id]) => { if (known >= n) unlock(id); });
+  if (D.subjects.every(sub => subAll(sub).some(id => st(id)))) unlock('allsub');
+}
+/* At the end of a round: what kind of round it was, and which chapters and subjects are now finished. */
+function awardRound(r) {
+  unlock('r1');
+  if (r.total >= 10 && !r.missed) unlock('perfect');
+  if (r.total >= 10 && !r.skips) unlock('noskip');
+  if (r.scope === 'mix' || r.scope.slice(0, 2) === 'x-') unlock('mix');
+  if (r.more) unlock('more');
+  const done = allChapters().filter(finished).length;
+  [[1, 'ch1'], [5, 'ch5'], [20, 'ch20']].forEach(([n, id]) => { if (done >= n) unlock(id); });
+  D.subjects.forEach(sub => { if (sub.chapters.every(finished)) unlock('sub-' + sub.id); });
+  if (D.subjects.every(sub => sub.chapters.every(finished))) unlock('all');
+}
+function openTrophies() {
+  $('#ach-body').innerHTML = `<header class="sheet-head">
+    <a class="crumb" href="#menu" data-nav="back">← Back</a>
+    <h1>Achievements</h1>
+    <div class="total">${bar(won(), ACH.length)}<span class="total-n">${won()}/${ACH.length}</span></div>
+    <p class="best">${ICON.flame}<b>${game.best}</b> in a row at best</p>
+  </header>
+  <ul class="achs">${ACH.map(a => `<li class="ach${game.ach[a.id] ? ' got' : ''}"><span class="badge">${ICON[a.icon]}</span><b>${esc(a.t)}</b><span>${esc(a.d)}</span></li>`).join('')}</ul>`;
+  show('ach');
 }
 
-/* ---------- chapter as notes ---------- */
-function openNotes(ch) {
-  let last = null;
-  const list = ch.cards.map(c => {
-    const head = c.t && c.t !== last ? `<li class="topic">${esc(c.t)}</li>` : '';
-    last = c.t || last;
-    return head + itemHTML(c);
-  }).join('');
-  $('#notes-body').innerHTML = `<header class="sheet-head">
-    <a class="crumb" href="#sub-${esc(ch.sub.id)}" data-nav="back">← Back</a>
-    ${ch.n ? `<p class="eyebrow">Chapter ${esc(ch.n)}</p>` : ''}
-    <h1>${esc(ch.title)}</h1>
-  </header>
-  <div class="go"><a class="btn primary" href="#study-c-${esc(ch.id)}" data-nav="replace">Study</a></div>
-  <ol class="items">${list}</ol>`;
-  show('notes');
+/* The run of right answers, and the fire it feeds. heat() sets how hot the study screen looks: 0 below two in a
+   row, then 1 to 5 at 2, 5, 10, 15 and 20. */
+const HEAT = [2, 5, 10, 15, 20];
+function breakStreak() { if (game.streak >= 2) fire.puff(); game.streak = 0; }
+function heat(grew) {
+  const n = game.streak, v = $('#v-study'), chip = $('#streak');
+  v.dataset.heat = HEAT.filter(x => n >= x).length;
+  chip.innerHTML = n >= 2 ? `${ICON.flame}<b>${n}</b>` : '';
+  chip.setAttribute('aria-label', n >= 2 ? `${n} right in a row` : '');
+  chip.classList.toggle('on', n >= 2);
+  fire.set(n);
+  if (!grew || reduced || n < 2) return;
+  chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop');
+  if (n % 5 === 0) {   // every fifth in a row: the count bursts across the screen
+    const el = document.createElement('div');
+    el.className = 'combo'; el.innerHTML = `${ICON.flame}<b>${n}</b>`;
+    v.appendChild(el); setTimeout(() => el.remove(), 1100);
+  }
+  if (n >= 20) { stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); }
 }
+/* Fire is drawn on two canvases over the study screen: flames behind the card and the bar, sparks in front. Soft
+   glowing dots rise from the tip of the bar, then along it, then from the card's top edge, its sides and, far
+   into a run, from the foot of the screen. Added together they read as flame. */
+const fire = (() => {
+  const back = $('#fire'), front = $('#embers');
+  if (!back.getContext) return {set() {}, puff() {}};
+  const bx = back.getContext('2d'), fx = front.getContext('2d');
+  const glow = stops => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'), grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    stops.forEach((col, i) => grad.addColorStop(i / (stops.length - 1), col));
+    g.fillStyle = grad; g.fillRect(0, 0, 64, 64); return c;
+  };
+  const dot = glow(['rgba(255,226,150,.62)', 'rgba(255,160,45,.42)', 'rgba(235,70,10,.16)', 'rgba(160,20,0,0)']);
+  const ember = glow(['rgba(255,150,50,.34)', 'rgba(240,80,15,.24)', 'rgba(200,40,5,.1)', 'rgba(120,10,0,0)']);
+  let W = 0, H = 0, flames = [], sparks = [], smoke = [], raf = 0, streak = 0, last = 0, R = null;
+  const due = {}, rnd = (a, b) => a + Math.random() * (b - a);
+  const count = (key, perSecond, dt) => { due[key] = (due[key] || 0) + perSecond * dt; const n = Math.floor(due[key]); due[key] -= n; return n; };
+  const add = (list, x, y, size, rise, life, drift) => list.push({x, y, s: size, vy: rise, vx: drift === undefined ? rnd(-8, 8) : drift, life, max: life, w: Math.random() * 6.3});
+  function measure() {
+    const v = back.getBoundingClientRect();
+    if (Math.round(v.width) !== W || Math.round(v.height) !== H) { W = back.width = front.width = Math.round(v.width); H = back.height = front.height = Math.round(v.height); }
+    const pile = $('.pile', stage), t = $('.prog-track').getBoundingClientRect(), f = $('#prog-fill').getBoundingClientRect(), p = pile && pile.getBoundingClientRect();
+    R = {bar: {x: t.left - v.left, y: t.top - v.top + t.height / 2, w: Math.max(14, f.width)}, card: p && p.width ? {x: p.left - v.left, y: p.top - v.top, w: p.width, h: p.height} : null};
+  }
+  function feed(dt) {
+    const s = streak, I = Math.min(1, (s - 1) / 19), b = R.bar, c = R.card;
+    for (let i = count('tip', 26 + 60 * I, dt); i--;) add(flames, b.x + b.w - rnd(0, 8), b.y, 18 + 22 * I, 30 + 60 * I, rnd(.3, .55));
+    if (s >= 4) for (let i = count('bar', b.w * (.22 + .7 * I), dt); i--;) add(flames, b.x + rnd(0, b.w), b.y, 16 + 20 * I, 26 + 50 * I, rnd(.25, .5));
+    if (!c) return;
+    const lit = Math.min(1, (s - 1) / 4);   // how much of the card's top edge has caught, from its right corner
+    for (let i = count('top', 10 + c.w * lit * (.22 + 1.1 * I), dt); i--;) add(flames, c.x + c.w - rnd(0, Math.max(26, c.w * lit)), c.y + 10, 30 + 70 * I, 44 + 170 * I, rnd(.45, .6 + .7 * I));
+    if (s >= 5) for (let k = 0; k < 2; k++) for (let i = count('side' + k, c.h * (.08 + .5 * I), dt); i--;) add(flames, (k ? c.x + c.w - 6 : c.x + 6) + rnd(-4, 4), c.y + c.h * Math.pow(Math.random(), 1.6), 26 + 50 * I, 50 + 130 * I, rnd(.35, .5 + .5 * I), k ? rnd(0, 26) : rnd(-26, 0));
+    if (s >= 10) for (let i = count('foot', c.w * (.12 + .4 * I), dt); i--;) add(flames, c.x + rnd(0, c.w), c.y + c.h + 2, 30 + 40 * I, 20 + 40 * I, rnd(.3, .6));
+    if (s >= 15) { const J = Math.min(1, (s - 14) / 8); for (let i = count('floor', W * (.2 + .7 * J), dt); i--;) add(flames, rnd(0, W), H + 20, 90 + 90 * J, 150 + 260 * J, rnd(.8, 1.2 + .8 * J)); }
+    if (s >= 8) for (let i = count('spark', 4 + 34 * I, dt); i--;) add(sparks, c.x + rnd(0, c.w), c.y + rnd(0, c.h * .3), rnd(1.5, 3.2), rnd(70, 230), rnd(.9, 1.9), rnd(-30, 30));
+  }
+  function frame(t) {
+    raf = 0;
+    const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+    if (!$('#v-study').classList.contains('on') || document.hidden) { flames = []; sparks = []; smoke = []; if (W) { bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H); } return; }
+    measure();
+    if (streak >= 2) feed(dt);
+    bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H);
+    bx.globalCompositeOperation = 'source-over'; bx.fillStyle = '#9aa3b8';
+    smoke = smoke.filter(p => (p.life -= dt) > 0);
+    for (const p of smoke) { p.y -= p.vy * dt; p.x += p.vx * dt; const a = p.life / p.max; bx.globalAlpha = a * .32; bx.beginPath(); bx.arc(p.x, p.y, p.s * (1.7 - a * .7), 0, 6.3); bx.fill(); }
+    bx.globalCompositeOperation = 'lighter';
+    if (flames.length > 640) flames.splice(0, flames.length - 640);
+    flames = flames.filter(p => (p.life -= dt) > 0);
+    /* each dot is drawn taller than wide and shrinks as it rises: a tongue of flame */
+    for (const p of flames) { p.y -= p.vy * dt; p.w += dt * 9; p.x += (p.vx + Math.sin(p.w) * 14) * dt; const a = p.life / p.max, z = p.s * (.3 + .7 * a); bx.globalAlpha = Math.min(1, a * 1.4); bx.drawImage(p.s > 80 ? ember : dot, p.x - z / 2, p.y - z * .8, z, z * 1.5); }
+    bx.globalAlpha = 1;
+    fx.globalCompositeOperation = 'lighter';
+    sparks = sparks.filter(p => (p.life -= dt) > 0);
+    for (const p of sparks) { p.y -= p.vy * dt; p.w += dt * 6; p.x += (p.vx + Math.sin(p.w) * 22) * dt; const a = p.life / p.max; fx.globalAlpha = a; fx.fillStyle = a > .5 ? '#ffd27a' : '#ff8a3c'; fx.fillRect(p.x, p.y, p.s, p.s); }
+    fx.globalAlpha = 1;
+    if (streak >= 2 || flames.length || sparks.length || smoke.length) raf = requestAnimationFrame(frame);
+  }
+  const run = () => { if (!raf && !reduced) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  return {
+    set(n) { streak = n; if (n >= 2) run(); },
+    /* The run has ended: the fire goes out in a puff of smoke. */
+    puff() {
+      if (reduced || !R) return;
+      const c = R.card, b = R.bar;
+      for (let i = 0; i < 10; i++) add(smoke, b.x + b.w - rnd(0, 20), b.y - 4, rnd(5, 9), rnd(18, 40), rnd(.6, 1.1));
+      if (c) for (let i = 0; i < 26; i++) add(smoke, c.x + rnd(0, c.w), c.y + rnd(-4, 10), rnd(8, 18), rnd(20, 60), rnd(.7, 1.4));
+      run();
+    }
+  };
+})();
 
 /* ---------- start ---------- */
 /* Back, forward and a hand-typed hash all arrive here; `drawn` stops one move from drawing its screen twice. */
 const onHistory = () => { if (here() !== drawn) route(); };
 window.addEventListener('popstate', onHistory);
 window.addEventListener('hashchange', onHistory);
-load().then(route).catch(err => {
+/* Saved for use with no signal: the page, its card files and its icon. */
+function keepOffline(files) {
+  if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+    .then(() => caches.open('flk2-cards-v1')).then(c => c.addAll(['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png'].concat(files)))
+    .catch(() => {});
+}
+load().then(() => { route(); keepOffline(['data/index.json'].concat(D.subjects.map(s => 'data/' + s.id + '.json'))); }).catch(err => {
   $('#menu-body').innerHTML = `<p class="state">The cards did not load. Reload the page.</p>`;
   console.error(err);
 });
