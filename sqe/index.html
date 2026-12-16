@@ -5,7 +5,12 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FLK2 revision cards</title>
-<meta name="claude:search" content="Revision flashcards for the SQE1 FLK2 solicitors' exam in England and Wales, arranged by subject and chapter like a bundle index. Pick a chapter, turn each card over, reveal step lists one step at a time, and mark it known or to repeat; missed cards come back until they stick. White sheets with a pink legal-pad margin on a cool grey page, navy ink. Flashcards, flip cards, law revision.">
+<meta name="claude:search" content="Revision flashcards for the SQE1 FLK2 solicitors' exam in England and Wales, arranged by subject and chapter like a bundle index. Pick a chapter, tap a card to turn it over and back, reveal step lists one step at a time, and mark it known or to repeat; missed cards come back until they stick. White sheets with a pink legal-pad margin on a cool grey page, navy ink. Flashcards, flip cards, law revision.">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1320" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FLK2 cards">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131b2e'/%3E%3Crect x='6' y='8' width='20' height='16' rx='2' fill='%23fff'/%3E%3Crect x='11' y='8' width='1.6' height='16' fill='%23d4477c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
@@ -13,11 +18,11 @@
 :root{
   /* Plan: a brief tied in pink tape. Cool foolscap page, white sheets with a legal-pad margin rule, navy ink;
      tape pink is the only accent. The index reads like a bundle index (numbered rows, tallies); the study view
-     is one sheet on a pile, turned over in 3D. Green and amber are status colours only. */
+     is one sheet on a pile, turned over in 3D and stamped as it leaves. Green and amber are status colours only. */
   --paper:#eef1f6; --sheet:#ffffff; --sheet-back:#f7f8fc; --ink:#131b2e; --ink-2:#4d5873; --rule:#d3d9e5;
   --tape:#d4477c; --tape-ink:#ae2a60;
   --good:#1b7553; --good-soft:#8fcfb4; --on-good:#ffffff; --again:#b45309;
-  --shadow:0 1px 2px rgba(19,27,46,.08),0 12px 30px -14px rgba(19,27,46,.3);
+  --shadow:0 1px 2px rgba(19,27,46,.08),0 14px 32px -14px rgba(19,27,46,.32);
   --display:"Libre Caslon Text","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
@@ -27,7 +32,7 @@
     --paper:#0d1320; --sheet:#182135; --sheet-back:#1c2740; --ink:#e8ecf4; --ink-2:#9ca8c2; --rule:#2c3853;
     --tape:#ee79a5; --tape-ink:#f39bbc;
     --good:#49c08d; --good-soft:#2c7459; --on-good:#06281a; --again:#eea04b;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.7);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 36px -14px rgba(0,0,0,.75);
     color-scheme:dark;
   }
 }
@@ -35,7 +40,7 @@
   --paper:#0d1320; --sheet:#182135; --sheet-back:#1c2740; --ink:#e8ecf4; --ink-2:#9ca8c2; --rule:#2c3853;
   --tape:#ee79a5; --tape-ink:#f39bbc;
   --good:#49c08d; --good-soft:#2c7459; --on-good:#06281a; --again:#eea04b;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.7);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 36px -14px rgba(0,0,0,.75);
   color-scheme:dark;
 }
 
@@ -43,14 +48,16 @@
 html,body{height:100%;margin:0}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--body);overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
-button{font:inherit;color:inherit}
+button{font:inherit;color:inherit;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--tape-ink);outline-offset:2px}
 [hidden]{display:none!important}
 
 .view{position:absolute;inset:0;overflow-y:auto;display:none}
-.view.on{display:block}
+.view.on{display:block;animation:viewin .28s ease}
+@keyframes viewin{from{opacity:0;transform:translateY(8px)}}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px 72px}
 .tape{height:8px;background:var(--tape)}
+@keyframes grow{from{transform:scaleX(0)}}
 
 /* ---------- index ---------- */
 .mast{padding:34px 0 6px;display:grid;gap:12px}
@@ -58,7 +65,7 @@ button{font:inherit;color:inherit}
 h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-.01em;text-wrap:balance}
 .lede{margin:0;color:var(--ink-2);max-width:60ch}
 .bar{display:flex;height:6px;background:var(--rule);border-radius:1px;overflow:hidden}
-.bar i{display:block;height:100%}
+.bar i{display:block;height:100%;transform-origin:left;animation:grow .7s cubic-bezier(.2,.8,.3,1) both}
 .b3{background:var(--good)} .b2{background:var(--good-soft)} .b1{background:var(--again)} .b0{background:var(--rule)}
 .mast .bar{height:10px;margin-top:6px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -67,7 +74,9 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .legend b{color:var(--ink)}
 
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:4px;border:1.5px solid transparent;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:4px;border:1.5px solid transparent;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;text-align:center;transition:transform .09s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:scale(.97)}
 .btn.primary{background:var(--ink);color:var(--paper)}
 .btn.line{border-color:var(--ink);color:var(--ink);background:transparent}
 .btn.good{background:var(--good);color:var(--on-good)}
@@ -87,15 +96,17 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .pill{font:700 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--again);border:1px solid currentColor;border-radius:2px;padding:4px 6px}
 .link{font-weight:700;font-size:15px;color:var(--tape-ink);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .chs{list-style:none;margin:0;padding:0}
-.ch{display:grid;grid-template-columns:2rem minmax(0,1fr) 110px 4.6rem auto;grid-template-areas:"n t bar c r";align-items:center;gap:4px 14px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.ch{display:grid;grid-template-columns:2rem minmax(0,1fr) 110px 5.2rem auto;grid-template-areas:"n t bar c r";align-items:center;gap:4px 14px;margin:0 -10px;padding:6px 10px;border-bottom:1px solid var(--rule);transition:background .15s ease}
+.ch:hover{background:var(--sheet)}
 .ch-n{grid-area:n;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .ch-t{grid-area:t;font-weight:700;text-decoration:none;padding:10px 0}
-.ch-t:hover{text-decoration:underline;text-underline-offset:3px}
+.ch-t:hover{color:var(--tape-ink)}
 .ch .bar{grid-area:bar}
 .ch-c{grid-area:c;font-size:13px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ch.done .ch-c{color:var(--good);font-weight:700}
 .ch-r{grid-area:r;font-size:14px;color:var(--ink-2);padding:10px 0 10px 4px}
 @media (max-width:600px){
-  .ch{grid-template-columns:1.7rem minmax(0,1fr) auto;grid-template-areas:"n t r" ". bar c";gap:0 12px;padding:4px 0 12px}
+  .ch{grid-template-columns:1.7rem minmax(0,1fr) auto;grid-template-areas:"n t r" ". bar c";gap:0 12px;padding:4px 10px 12px}
 }
 .foot{margin-top:44px;font-size:14px;color:var(--ink-2);display:grid;gap:10px}
 .foot p{margin:0}
@@ -108,67 +119,89 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .s-head{display:flex;align-items:center;gap:12px;padding:8px 16px 6px;min-height:52px;width:100%;max-width:640px;margin:0 auto}
 .s-back{font-size:15px;font-weight:700;text-decoration:none;padding:10px 6px 10px 0;white-space:nowrap}
 .s-title{flex:1;min-width:0;margin:0;font-size:14px;color:var(--ink-2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.toggle{border:1px solid var(--ink-2);border-radius:4px;background:transparent;font-size:13px;padding:8px 10px;cursor:pointer;color:var(--ink-2);white-space:nowrap}
-.toggle[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:700}
+.s-undo{border:1px solid var(--ink-2);border-radius:4px;background:transparent;font-size:13px;font-weight:700;padding:8px 10px;cursor:pointer;color:var(--ink-2);white-space:nowrap;transition:opacity .2s ease}
+.s-undo[disabled]{opacity:0;pointer-events:none}
 .s-prog{width:100%;max-width:640px;margin:0 auto;padding:0 16px}
-.s-line{height:3px;background:var(--rule)}
-.s-line i{display:block;height:100%;width:0;background:var(--tape);transition:width .3s ease}
+.s-line{height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
+.s-line i{display:block;height:100%;width:0;background:var(--tape);transition:width .45s cubic-bezier(.2,.8,.3,1)}
 .s-meta{display:flex;justify-content:space-between;gap:12px;padding-top:6px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .s-meta .rep{color:var(--again);font-weight:700}
 
 .stage{flex:1;min-height:0;display:grid;place-items:center;padding:16px 16px 22px}
 .pile{position:relative;width:min(100%,608px);height:min(100%,560px)}
-.pile::before,.pile::after{content:"";position:absolute;inset:0;background:var(--sheet);border:1px solid var(--rule);border-radius:6px}
+.pile::before,.pile::after{content:"";position:absolute;inset:0;background:var(--sheet);border:1px solid var(--rule);border-radius:7px}
 .pile::before{transform:translateY(12px) scale(.94)}
 .pile::after{transform:translateY(6px) scale(.97)}
 .pile[data-left="1"]::before,.pile[data-left="1"]::after,.pile[data-left="2"]::before{display:none}
-.card{position:absolute;inset:0;z-index:1;perspective:1500px;touch-action:pan-y;cursor:pointer;transition:transform .22s ease,opacity .22s ease}
-.card.enter{animation:deal .3s cubic-bezier(.2,.8,.3,1)}
-@keyframes deal{from{transform:translateY(8px) scale(.97);opacity:.5}to{transform:none;opacity:1}}
+
+/* The card: .card carries the drag, .card-inner the turn. */
+.card{position:absolute;inset:0;z-index:1;perspective:1600px;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;transition:transform .3s cubic-bezier(.2,.9,.3,1.25),opacity .24s ease}
+@media (hover:hover) and (pointer:fine){.card{-webkit-user-select:text;user-select:text}}
+.card.enter{animation:deal .34s cubic-bezier(.2,.8,.3,1)}
+@keyframes deal{from{transform:translateY(7px) scale(.97);opacity:.55}}
 .card.drag{transition:none}
-.card.out-r{transform:translateX(120%) rotate(13deg)!important;opacity:0}
-.card.out-l{transform:translateX(-120%) rotate(-13deg)!important;opacity:0}
-.card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.25,1)}
+.card.out-r,.card.out-l{opacity:0;transition:transform .27s cubic-bezier(.5,0,.85,.45),opacity .27s ease-in}
+.card.out-r{transform:translateX(125%) rotate(14deg)!important}
+.card.out-l{transform:translateX(-125%) rotate(-14deg)!important}
+.card-inner{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .62s cubic-bezier(.5,0,.2,1.25)}
 .card.flipped .card-inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.face.back{transform:rotateY(180deg);background:var(--sheet-back)}
+.card-inner.lift{animation:lift .62s ease}
+@keyframes lift{45%{scale:1.035}}
+.face{--face-bg:var(--sheet);position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--face-bg);border:1px solid var(--rule);border-radius:7px;box-shadow:var(--shadow);transform:rotateY(0deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:visibility 0s linear .3s,border-color .15s ease,box-shadow .15s ease}
+.face.back{--face-bg:var(--sheet-back);transform:rotateY(180deg)}
+/* Belt and braces for the turn: the face pointing away is also hidden once it is past edge-on. */
+.card:not(.flipped) .back,.card.flipped .front{visibility:hidden}
+.card:not(.flipped) .front,.card.flipped .back{visibility:visible;transition-delay:0s}
 .face::before{content:"";position:absolute;top:0;bottom:0;left:46px;width:1.5px;background:var(--tape);opacity:.55}
+.face::after{content:"";position:absolute;left:1px;right:1px;bottom:1px;height:30px;border-radius:0 0 6px 6px;background:linear-gradient(to bottom,transparent,var(--face-bg));pointer-events:none}
 .card.lean-r .face{border-color:var(--good);box-shadow:0 0 0 2px var(--good),var(--shadow)}
 .card.lean-l .face{border-color:var(--again);box-shadow:0 0 0 2px var(--again),var(--shadow)}
 .margin{position:absolute;left:0;top:22px;width:46px;text-align:center;font:italic 400 22px/1 var(--display);color:var(--tape-ink)}
-.face-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:22px 22px 34px 64px;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+.turn-ic{position:absolute;right:12px;bottom:10px;z-index:1;width:20px;height:20px;color:var(--ink-2);opacity:.55;transition:opacity .15s ease,transform .3s ease}
+.card:hover .turn-ic{opacity:1;transform:rotate(-40deg)}
+.face-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:22px 22px 36px 64px}
 .where{margin:0;font-size:13px;color:var(--ink-2);letter-spacing:.02em}
 .q{margin:auto 0;font:400 clamp(21px,3.6vw,26px)/1.34 var(--display);text-wrap:balance}
 .kind{margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tape-ink)}
-.scratch{width:100%;min-height:96px;resize:vertical;font:400 16px/1.45 var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:10px 12px}
 .q-again{margin:0;padding-bottom:12px;border-bottom:1px solid var(--rule);font:italic 400 15px/1.45 var(--display);color:var(--ink-2)}
 .a{font-size:18px;line-height:1.5}
 .pts{margin:0;padding-left:1.15em;display:grid;gap:9px;list-style:disc}
 .pts li::marker{color:var(--tape-ink)}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:11px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);gap:6px}
+.steps li{position:relative;counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);gap:6px}
 .steps li::before{content:counter(s);font-weight:700;color:var(--tape-ink);font-variant-numeric:tabular-nums}
 .steps.alpha li::before{content:"(" counter(s,lower-alpha) ")"}
 .steps li.hid{border-bottom:1px dashed var(--rule)}
 .steps li.hid .tx{visibility:hidden}
-.steps li.show .tx{animation:rise .32s ease}
-@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.steps .ph{display:none}
+.steps li.hid.next{border-bottom-color:var(--tape)}
+.steps li.hid.next .ph{display:block;position:absolute;left:calc(2em + 6px);top:0;font-size:15px;color:var(--ink-2)}
+.steps li.show .tx{animation:rise .34s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}}
 .note{margin:0;padding:10px 12px;background:var(--paper);border-radius:4px;font-size:16px}
 .ref{margin:0;font-size:13px;letter-spacing:.03em;color:var(--ink-2)}
 .back.pending .note,.back.pending .ref{visibility:hidden}
-.yours{border-bottom:1px solid var(--rule);padding-bottom:12px;display:grid;gap:4px}
-.yours span{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
-.yours p{margin:0;white-space:pre-wrap;color:var(--ink-2)}
+/* First look at an answer: the lines arrive one after another as the card comes round. */
+.back.first .face-body>*{animation:rise .42s cubic-bezier(.2,.8,.3,1) .2s both}
+.back.first .face-body>:nth-child(2){animation-delay:.27s}
+.back.first .face-body>:nth-child(3){animation-delay:.34s}
+.back.first .face-body>:nth-child(4){animation-delay:.41s}
+.back.first .face-body>:nth-child(n+5){animation-delay:.48s}
+
+.stamp{position:absolute;top:20px;z-index:3;padding:7px 12px 6px;border:2.5px solid currentColor;border-radius:4px;background:var(--sheet);font:700 19px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.st-know{left:16px;color:var(--good);transform:rotate(-9deg);opacity:var(--pull-r,0)}
+.st-again{right:16px;color:var(--again);transform:rotate(9deg);opacity:var(--pull-l,0)}
 
 .s-ctrl{display:flex;justify-content:center;gap:12px;padding:0 16px;width:100%;max-width:640px;margin:0 auto}
 .s-ctrl .btn{flex:1;min-height:54px}
 .s-ctrl kbd{font:400 12px/1 var(--body);opacity:.7;border:1px solid currentColor;border-radius:3px;padding:3px 5px}
-.s-hint{margin:0;padding:10px 16px 16px;text-align:center;font-size:13px;color:var(--ink-2)}
+.s-hint{margin:0;padding:10px 16px 16px;text-align:center;font-size:13px;color:var(--ink-2);min-height:46px}
 .s-hint .k{display:none}
 @media (hover:hover) and (pointer:fine){.s-hint .t{display:none}.s-hint .k{display:inline}}
 @media (hover:none),(pointer:coarse){.s-ctrl kbd{display:none}}
 
 /* ---------- summary and notes ---------- */
+#v-summary.on .tape{transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.3,1) both}
 .sheet-head{padding:30px 0 8px;display:grid;gap:12px}
 .sheet-head h1{font-size:clamp(28px,6vw,38px)}
 .crumb{font-size:15px;font-weight:700;text-decoration:none;padding:8px 0;justify-self:start}
@@ -195,7 +228,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
   <header class="s-head">
     <a class="s-back" href="#index">← Index</a>
     <p class="s-title" id="s-title"></p>
-    <button class="toggle" id="write-toggle" type="button" aria-pressed="false">Write first</button>
+    <button class="s-undo" id="b-undo" type="button" disabled>Undo</button>
   </header>
   <div class="s-prog">
     <div class="s-line"><i id="s-fill"></i></div>
@@ -207,7 +240,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
     <button class="btn again" id="b-again" type="button" hidden><kbd>←</kbd> Again</button>
     <button class="btn good" id="b-know" type="button" hidden>Knew it <kbd>→</kbd></button>
   </div>
-  <p class="s-hint"><span class="t">Tap the card to turn it. Swipe left for again, right for knew it.</span><span class="k">Space turns the card and shows the next step.</span></p>
+  <p class="s-hint"><span class="t" id="hint-t">Tap the card to turn it.</span><span class="k">Space or a click turns the card · ← again · → knew it · U undo</span></p>
 </section>
 
 <section id="v-summary" class="view" aria-label="Round finished">
@@ -230,6 +263,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
 const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TURN_ICON = '<svg class="turn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /* ---------- storage (this browser only) ---------- */
 const KEY = {p: 'sqe-flk2:progress:v1', f: 'sqe-flk2:prefs:v1', s: 'sqe-flk2:session:v1', l: 'sqe-flk2:last:v1'};
@@ -240,7 +274,7 @@ const store = {
 };
 /* progress[id]: 1 = to repeat, 2 = known once, 3 = solid. Absent = not seen. */
 let progress = store.get(KEY.p, {}) || {};
-const prefs = Object.assign({order: 'book', write: false}, store.get(KEY.f, {}) || {});
+const prefs = Object.assign({order: 'book'}, store.get(KEY.f, {}) || {});
 const st = id => progress[id] || 0;
 
 /* ---------- data ---------- */
@@ -312,7 +346,7 @@ function renderIndex() {
   let h = `<header class="mast">
     <p class="eyebrow">SQE1 · FLK2</p>
     <h1>Revision cards</h1>
-    <p class="lede">${plural(total, 'card', 'cards')} in book order. Turn each one over, say whether you knew it, and the ones you missed come back until they stick.</p>
+    <p class="lede">${plural(total, 'card', 'cards')} in book order. Tap a card to turn it, say whether you knew it, and the ones you missed come back until they stick.</p>
     ${bar(t)}
     <ul class="legend">
       <li><i class="b3"></i><span><b>${t[3]}</b> solid</span></li>
@@ -342,12 +376,12 @@ function renderIndex() {
         ${weak && weak < ids.length ? `<a class="link" href="#study-w-${esc(sub.id)}">New and weak (${weak})</a>` : ''}
       </div>
       <ol class="chs">` + sub.chapters.map(ch => {
-        const ct = tally(ch.cards.map(c => c.id));
-        return `<li class="ch">
+        const ct = tally(ch.cards.map(c => c.id)), known = ct[2] + ct[3], done = known === ch.cards.length;
+        return `<li class="ch${done ? ' done' : ''}">
           <span class="ch-n">${esc(ch.n)}</span>
           <a class="ch-t" href="#study-c-${esc(ch.id)}">${esc(ch.title)}</a>
           ${bar(ct)}
-          <span class="ch-c">${ct[2] + ct[3]} of ${ch.cards.length}</span>
+          <span class="ch-c">${done ? '✓ ' : ''}${known} of ${ch.cards.length}</span>
           <a class="ch-r" href="#notes-${esc(ch.id)}" aria-label="Read chapter ${esc(ch.n)} as notes">Notes</a>
         </li>`;
       }).join('') + `</ol></section>`;
@@ -372,11 +406,13 @@ $('#index-body').addEventListener('click', e => {
 });
 
 /* ---------- study ---------- */
-let session = null, flipped = false, revealed = 0, busy = false;
+/* side: which face is up. seen: the answer has been up at least once. revealed: steps shown so far. */
+let session = null, side = 'q', seen = false, revealed = 0, busy = false, undo = null;
 const stage = $('#stage');
 const cur = () => session && D.cards[session.queue[0]];
 const saveSession = () => store.set(KEY.s, session);
-const gradable = () => { const c = cur(); return !!c && flipped && (c.type !== 'steps' || revealed >= c.steps.length); };
+const stepsPending = () => { const c = cur(); return !!c && c.type === 'steps' && revealed < c.steps.length; };
+const gradable = () => !!cur() && seen && !stepsPending();
 
 function openStudy(scope) {
   const info = scopeInfo(scope);
@@ -389,9 +425,8 @@ function openStudy(scope) {
     session = {scope, title: info.title, queue: ids, total: ids.length, done: 0, first: {}};
     saveSession();
   }
-  busy = false;
+  busy = false; undo = null;
   $('#s-title').textContent = session.title;
-  $('#write-toggle').setAttribute('aria-pressed', String(!!prefs.write));
   show('study'); renderCard();
 }
 
@@ -399,7 +434,7 @@ function answerHTML(c, hideSteps) {
   let h = '';
   if (c.a) h += `<div class="a">${fmt(c.a)}</div>`;
   if (c.points && c.points.length) h += `<ul class="pts">${c.points.map(p => `<li>${fmt(p)}</li>`).join('')}</ul>`;
-  if (c.steps && c.steps.length) h += `<ol class="steps${c.marker === 'alpha' ? ' alpha' : ''}">${c.steps.map(s => `<li${hideSteps ? ' class="hid"' : ''}><span class="tx">${fmt(s)}</span></li>`).join('')}</ol>`;
+  if (c.steps && c.steps.length) h += `<ol class="steps${c.marker === 'alpha' ? ' alpha' : ''}">${c.steps.map((s, i) => `<li${hideSteps ? ` class="hid${i ? '' : ' next'}"` : ''}><span class="tx">${fmt(s)}</span>${hideSteps ? '<span class="ph">Tap to show</span>' : ''}</li>`).join('')}</ol>`;
   if (c.note) h += `<p class="note">${fmt(c.note)}</p>`;
   if (c.ref) h += `<p class="ref">${fmt(c.ref)}</p>`;
   return h;
@@ -407,7 +442,7 @@ function answerHTML(c, hideSteps) {
 
 function renderCard() {
   const c = cur(); if (!c) return;
-  flipped = false; revealed = 0;
+  side = 'q'; seen = false; revealed = 0;
   const steps = c.type === 'steps';
   stage.innerHTML = `<div class="pile" data-left="${Math.min(session.queue.length, 3)}">
     <div class="card enter" id="card">
@@ -418,18 +453,20 @@ function renderCard() {
             <p class="where">${esc(c.ch.sub.title)} · ${esc(c.ch.n)} ${esc(c.ch.title)}</p>
             <div class="q">${fmt(c.q)}</div>
             ${steps ? `<p class="kind">${c.marker === 'alpha' ? plural(c.steps.length, 'item', 'items') : plural(c.steps.length, 'step', 'steps')} to recall</p>` : ''}
-            ${prefs.write ? `<textarea class="scratch" id="scratch" aria-label="Your answer" placeholder="Write what you remember, then turn the card."></textarea>` : ''}
           </div>
+          ${TURN_ICON}
         </div>
         <div class="face back${steps ? ' pending' : ''}" inert>
           <span class="margin" aria-hidden="true">A</span>
           <div class="face-body">
             <p class="q-again">${fmt(c.q)}</p>
-            <div class="yours" id="yours" hidden><span>You wrote</span><p></p></div>
             ${answerHTML(c, steps)}
           </div>
+          ${TURN_ICON}
         </div>
       </div>
+      <span class="stamp st-know" aria-hidden="true">Knew it</span>
+      <span class="stamp st-again" aria-hidden="true">Again</span>
     </div>
   </div>`;
   const pct = session.total ? session.done / session.total * 100 : 0;
@@ -437,6 +474,7 @@ function renderCard() {
   $('#s-count').textContent = `Card ${Math.min(session.done + 1, session.total)} of ${session.total}`;
   const rep = session.queue.filter(id => session.first[id] === false).length;
   $('#s-rep').textContent = rep ? `${rep} to repeat` : '';
+  $('#b-undo').disabled = !undo;
   controls();
 }
 
@@ -444,31 +482,43 @@ function controls() {
   const c = cur(); if (!c) return;
   const g = gradable();
   $('#b-turn').hidden = g; $('#b-again').hidden = !g; $('#b-know').hidden = !g;
-  if (!g) $('#b-turn-label').textContent = !flipped ? 'Turn over' : `Show ${c.marker === 'alpha' ? 'item' : 'step'} ${revealed + 1} of ${c.steps.length}`;
+  if (!g) $('#b-turn-label').textContent = side === 'q' ? 'Turn over' : `Show ${c.marker === 'alpha' ? 'item' : 'step'} ${revealed + 1} of ${c.steps.length}`;
+  $('#hint-t').textContent = !seen ? 'Tap the card to turn it.' : stepsPending() ? 'Tap the list to show the next one. Tap elsewhere to turn back.' : 'Swipe right if you knew it, left to see it again.';
 }
 
-function advance() {
-  const c = cur(); if (!c || busy) return;
+/* Turning works both ways, at any time. */
+function setSide(s) {
   const card = $('#card'); if (!card) return;
-  if (!flipped) {
-    flipped = true;
-    card.classList.add('flipped');
-    $('.front', card).inert = true; $('.back', card).inert = false;
-    const ta = $('#scratch');
-    if (ta) { ta.blur(); if (ta.value.trim()) { $('#yours').hidden = false; $('#yours p').textContent = ta.value.trim(); } }
-  } else if (c.type === 'steps' && revealed < c.steps.length) {
-    const li = card.querySelectorAll('.back .steps li')[revealed];
-    if (li) { li.classList.remove('hid'); li.classList.add('show'); li.scrollIntoView({block: 'nearest', behavior: reduced ? 'auto' : 'smooth'}); }
-    revealed++;
-    if (revealed >= c.steps.length) { const b = $('.back', card); b.classList.remove('pending'); }
-  }
+  side = s;
+  card.classList.toggle('flipped', s === 'a');
+  $('.front', card).inert = s === 'a'; $('.back', card).inert = s !== 'a';
+  if (!reduced) { const inner = $('.card-inner', card); inner.classList.remove('lift'); void inner.offsetWidth; inner.classList.add('lift'); }
+  if (s === 'a' && !seen) { seen = true; $('.back', card).classList.add('first'); }
   controls();
+}
+function turn() { if (!busy && cur()) setSide(side === 'q' ? 'a' : 'q'); }
+function revealStep() {
+  const card = $('#card'); if (!card || busy || !stepsPending()) return;
+  const lis = card.querySelectorAll('.back .steps li'), li = lis[revealed];
+  if (li) { li.classList.remove('hid', 'next'); li.classList.add('show'); li.scrollIntoView({block: 'nearest', behavior: reduced ? 'auto' : 'smooth'}); }
+  revealed++;
+  if (lis[revealed]) lis[revealed].classList.add('next'); else $('.back', card).classList.remove('pending');
+  controls();
+}
+/* The main button and the space bar: turn over, then walk through the steps, then turn freely. */
+function primary() {
+  if (busy || !cur()) return;
+  if (side === 'q') return setSide('a');
+  if (stepsPending()) return revealStep();
+  setSide('q');
 }
 
 function grade(known) {
   if (busy || !gradable()) return;
   busy = true;
-  const id = session.queue.shift();
+  const id = session.queue[0];
+  undo = {session: JSON.stringify(session), id, prev: progress[id]};
+  session.queue.shift();
   if (!(id in session.first)) session.first[id] = known;
   if (known) {
     session.done++;
@@ -478,36 +528,43 @@ function grade(known) {
     session.queue.splice(Math.min(3, session.queue.length), 0, id);
   }
   store.set(KEY.p, progress);
+  try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
   const card = $('#card');
   const next = () => { busy = false; if (session.queue.length) { saveSession(); renderCard(); } else endSession(); };
   if (reduced || !card) return next();
-  card.classList.remove('drag');
+  card.classList.remove('drag', 'lean-r', 'lean-l');
+  card.style.setProperty(known ? '--pull-r' : '--pull-l', 1);
   card.classList.add(known ? 'out-r' : 'out-l');
-  setTimeout(next, 230);
+  setTimeout(next, 270);
+}
+
+function undoLast() {
+  if (!undo || busy || !session) return;
+  session = JSON.parse(undo.session);
+  if (undo.prev === undefined) delete progress[undo.id]; else progress[undo.id] = undo.prev;
+  store.set(KEY.p, progress); saveSession();
+  undo = null; renderCard();
 }
 
 function endSession() {
   const missed = Object.keys(session.first).filter(id => !session.first[id]).sort((a, b) => D.pos[a] - D.pos[b]);
   store.set(KEY.l, {scope: session.scope, title: session.title, total: session.total, missed});
-  store.set(KEY.s, null); session = null;
+  store.set(KEY.s, null); session = null; undo = null;
   go('summary');
 }
 
-$('#b-turn').addEventListener('click', advance);
+$('#b-turn').addEventListener('click', primary);
 $('#b-again').addEventListener('click', () => grade(false));
 $('#b-know').addEventListener('click', () => grade(true));
-$('#write-toggle').addEventListener('click', () => {
-  prefs.write = !prefs.write; store.set(KEY.f, prefs);
-  $('#write-toggle').setAttribute('aria-pressed', String(prefs.write));
-  if (!flipped && !busy) renderCard();
-});
+$('#b-undo').addEventListener('click', undoLast);
 
-/* Tap turns the card; once it can be marked, a sideways drag marks it. */
+/* A tap turns the card (on a pending step list it shows the next step). Once the answer has been seen,
+   a sideways drag marks the card. */
 let drag = null;
 stage.addEventListener('pointerdown', e => {
   const card = e.target.closest('.card');
-  if (!card || busy || e.button || e.target.closest('textarea,a,button')) return;
-  drag = {x: e.clientX, y: e.clientY, on: false, card, pid: e.pointerId};
+  if (!card || busy || e.button || e.target.closest('a,button')) return;
+  drag = {x: e.clientX, y: e.clientY, on: false, card, pid: e.pointerId, t: e.target};
 });
 stage.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.pid) return;
@@ -517,9 +574,11 @@ stage.addEventListener('pointermove', e => {
     drag.on = true; drag.card.classList.add('drag');
     try { drag.card.setPointerCapture(e.pointerId); } catch (err) {}
   }
-  drag.card.style.transform = `translateX(${dx}px) rotate(${dx / 26}deg)`;
-  drag.card.classList.toggle('lean-r', dx > 40);
-  drag.card.classList.toggle('lean-l', dx < -40);
+  const s = drag.card.style, pull = Math.min(1, Math.abs(dx) / 90);
+  s.transform = `translateX(${dx}px) rotate(${dx / 26}deg)`;
+  s.setProperty('--pull-r', dx > 0 ? pull : 0); s.setProperty('--pull-l', dx < 0 ? pull : 0);
+  drag.card.classList.toggle('lean-r', dx >= 90);
+  drag.card.classList.toggle('lean-l', dx <= -90);
 });
 function endDrag(e, cancelled) {
   if (!drag || e.pointerId !== drag.pid) return;
@@ -527,22 +586,29 @@ function endDrag(e, cancelled) {
   const dx = e.clientX - d.x, dy = e.clientY - d.y;
   if (d.on) {
     d.card.classList.remove('drag');
-    if (!cancelled && Math.abs(dx) > 90) return grade(dx > 0);
-    d.card.style.transform = ''; d.card.classList.remove('lean-r', 'lean-l');
-  } else if (!cancelled && Math.abs(dx) < 8 && Math.abs(dy) < 8 && !String(window.getSelection && window.getSelection()).trim()) advance();
+    if (!cancelled && Math.abs(dx) >= 90) return grade(dx > 0);
+    const s = d.card.style; s.transform = ''; s.setProperty('--pull-r', 0); s.setProperty('--pull-l', 0);
+    d.card.classList.remove('lean-r', 'lean-l');
+  } else if (!cancelled && Math.abs(dx) < 8 && Math.abs(dy) < 8 && !String(window.getSelection && window.getSelection()).trim()) {
+    if (side === 'a' && stepsPending() && d.t.closest && d.t.closest('.steps')) revealStep(); else turn();
+  }
 }
 stage.addEventListener('pointerup', e => endDrag(e, false));
 stage.addEventListener('pointercancel', e => endDrag(e, true));
 
 document.addEventListener('keydown', e => {
-  if (!$('#v-study').classList.contains('on') || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === 'Escape') { go('index'); return; }
-  if (e.target.closest && e.target.closest('textarea,input')) return;
-  if (e.key === ' ' || e.key === 'Enter') {
+  if (!$('#v-study').classList.contains('on')) return;
+  const k = e.key;
+  if ((k === 'z' || k === 'Z') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); undoLast(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (k === 'Escape') { go('index'); return; }
+  if (k === ' ' || k === 'Enter') {
     if (e.target.closest && e.target.closest('button,a')) return;
-    e.preventDefault(); advance();
-  } else if (e.key === 'ArrowLeft' || e.key === '1') { if (gradable()) { e.preventDefault(); grade(false); } }
-  else if (e.key === 'ArrowRight' || e.key === '2') { if (gradable()) { e.preventDefault(); grade(true); } }
+    e.preventDefault(); primary();
+  } else if (k === 'ArrowUp' || k === 'ArrowDown' || k === 'f' || k === 'F') { e.preventDefault(); turn(); }
+  else if (k === 'ArrowLeft' || k === '1') { if (gradable()) { e.preventDefault(); grade(false); } }
+  else if (k === 'ArrowRight' || k === '2') { if (gradable()) { e.preventDefault(); grade(true); } }
+  else if (k === 'u' || k === 'U' || k === 'Backspace') { e.preventDefault(); undoLast(); }
 });
 
 /* ---------- summary ---------- */
