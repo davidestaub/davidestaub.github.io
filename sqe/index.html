@@ -21,7 +21,7 @@
      One theme by choice: the paper colours are the point, so the page does not follow light and dark mode. */
   --desk:#0f1830; --glow:#1e2e5c; --panel:#18233f; --ink:#e9edf6; --ink-2:#a0acc7; --rule:#2a3757;
   --tape:#ee79a5; --tape-ink:#f39bbc;
-  --good:#3fcf8e; --on-good:#06281a; --again:#ff5d5d;
+  --good:#3fcf8e; --on-good:#06281a; --again:#ff6b6b;
   --sheet-q:#fcecab; --sheet-a:#e4edff; --card-ink:#141c30; --card-ink-2:#535e79; --card-rule:rgba(20,28,48,.17);
   --card-tape:#d4477c; --card-tape-ink:#a8275b; --card-good:#1b7553; --card-again:#c62828;
   --shadow:0 2px 4px rgba(0,0,0,.35),0 24px 46px -18px rgba(0,0,0,.85);
@@ -62,7 +62,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .go{display:grid;gap:10px;margin-top:22px}
 .go-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 18px;border-radius:12px;border:1.5px solid transparent;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;text-align:center;transition:transform .09s ease,filter .15s ease}
-.btn:hover{filter:brightness(1.08)}
+@media (hover:hover){.btn:hover{filter:brightness(1.08)}}
 .btn:active{transform:scale(.97)}
 .btn.primary{background:var(--ink);color:var(--desk)}
 .btn.line{border-color:var(--ink-2);color:var(--ink);background:transparent}
@@ -74,7 +74,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 
 .tiles{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
 .tile{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px 12px;padding:17px 16px 17px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--rule);text-decoration:none;color:inherit;cursor:pointer;transition:transform .09s ease,background .15s ease,border-color .15s ease}
-.tile:hover{background:#1d2a4c;border-color:#3c4c77}
+@media (hover:hover){.tile:hover{background:#1d2a4c;border-color:#3c4c77}}
 .tile:active{transform:scale(.985)}
 .tile-t{font:700 20px/1.25 var(--display);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .tile-n{font-size:14px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -105,7 +105,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 /* The progress bar: always in view, grows with each card known and shifts from crimson to green. */
 .prog{position:relative;z-index:4;display:flex;align-items:center;gap:12px;width:100%;max-width:640px;margin:0 auto;padding:6px 16px 0}
 .prog-track{position:relative;flex:1;height:14px;border-radius:99px;background:var(--rule);box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
-.prog-fill{height:100%;width:0;min-width:14px;border-radius:99px;background-color:hsl(350 78% 54%);color:hsl(350 78% 54%);background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,0) 58%);box-shadow:0 0 14px -2px currentColor;transition:width .75s cubic-bezier(.3,1.45,.45,1),background-color .75s ease,color .75s ease}
+.prog-fill{height:100%;width:0;min-width:14px;border-radius:99px;background-color:rgb(229 46 77);color:rgb(229 46 77);background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,0) 58%);box-shadow:0 0 14px -2px currentColor;transition:width .75s cubic-bezier(.3,1.45,.45,1),background-color .75s ease,color .75s ease}
 .prog-n{min-width:3.2em;text-align:right;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .prog.bump .prog-track{animation:bump .55s cubic-bezier(.3,1.6,.5,1)}
 .prog.bump .prog-n{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
@@ -210,12 +210,126 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .topic{padding:22px 0 8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tape-ink);border-bottom:1px solid var(--rule)}
 .state{margin:60px 0;color:var(--ink-2)}
 
+/* ---------- refinements ---------- */
+/* menu CTA no longer pushes the grid wider than the screen */
+.go{grid-template-columns:minmax(0,1fr)}
+.btn{min-width:0}
+.btn.cta>span{max-width:100%}
+.btn.cta{gap:2px;padding-top:11px;padding-bottom:12px}
+.btn.cta>span{margin-bottom:2px}
+.go-2 .btn{padding-inline:10px;gap:8px}
+@media (max-width:379px){.go-2 .btn{font-size:15px}}
+
+/* rows that used to change height while studying */
+.s-ctrl{min-height:76px}
+.s-rep{height:24px;min-height:0;line-height:20px;overflow:hidden}
+
+/* buttons sit above the card's shadow */
+.s-ctrl{position:relative;z-index:2}
+
+/* the pile is paper, not a khaki plinth: ambient shadow belongs to the pile, the top card only has a contact shadow */
+:root{--lift:0 2px 4px rgba(0,0,0,.3),0 22px 40px -16px rgba(0,0,0,.7);--rest:0 1px 2px rgba(0,0,0,.28),0 5px 10px -5px rgba(0,0,0,.4)}
+.pile{border-radius:9px;box-shadow:0 30px 46px -20px rgba(0,0,0,.85)}
+.pile::before,.pile::after{filter:none;box-shadow:inset 0 -1px 0 rgba(20,28,48,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+.pile::after{background:#f1e1a1;transform:translateY(6px) scale(.972)}
+.pile::before{background:#dfd092;transform:translateY(12px) scale(.944)}
+.face{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--rest)}
+.card.drag .face,.card.go-r .face,.card.go-l .face,.card.out-r .face,.card.out-l .face{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--lift)}
+.card.lean-r .face{box-shadow:0 0 0 3px var(--good),0 0 18px rgba(63,207,142,.55),var(--lift)}
+.card.lean-l .face{box-shadow:0 0 0 3px var(--again),0 0 18px rgba(255,93,93,.55),var(--lift)}
+
+/* a calmer turn that stays inside the stage on every width */
+.card{perspective:clamp(2200px,620vw,3800px)}
+@keyframes lift{45%{scale:1.02}}
+
+/* the card leaves solid; it only fades at the very end (matters on wide screens where it never leaves the window) */
+.card.go-r{animation:go-r .46s ease-in forwards,cardfade .09s linear .37s forwards}
+.card.go-l{animation:go-l .5s ease-in forwards,cardfade .09s linear .41s forwards}
+@keyframes go-r{0%{transform:none}24%{transform:translate(10px,-10px) rotate(1.5deg) scale(1.02);animation-timing-function:cubic-bezier(.5,0,.9,.5)}100%{transform:translateX(125%) rotate(14deg)}}
+@keyframes go-l{0%{transform:none}12%{transform:translateX(9px) rotate(1deg)}28%{transform:translateX(-13px) rotate(-2deg);animation-timing-function:cubic-bezier(.5,0,.9,.5)}100%{transform:translateX(-125%) rotate(-14deg)}}
+@keyframes cardfade{to{opacity:0}}
+
+/* stamps hang on the top edge like index tabs instead of covering the first line of the answer */
+.stamp{top:-15px;font-size:15px;padding:6px 10px 5px;border-width:2px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.st-know{left:18px;transform:rotate(-5deg)}
+.st-again{right:18px;transform:rotate(5deg)}
+
+/* answer sheet: soft edge top and bottom while scrolling, margin rule runs to the edge, source line sits at the foot */
+.face::before{z-index:1}
+.face::after{top:0;height:auto;border-radius:9px;background:linear-gradient(to bottom,var(--face-bg) 0,transparent 20px,transparent calc(100% - 30px),var(--face-bg) 100%)}
+.face-body{scroll-padding:24px 0 40px}
+.back .ref{margin-top:auto;padding-top:6px}
+
+/* next card is already under the one that leaves */
+.card.leaving{z-index:2;pointer-events:none}
+.card.enter{animation:deal .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes deal{from{transform:translateY(calc(6px + 1.4%)) scale(.972)}}
+.card.enter .front .face-body{animation:ink .24s ease .05s both}
+@keyframes ink{from{opacity:0}}
+.pile{transition:box-shadow .25s ease}
+.pile[data-left="0"]{box-shadow:none}
+.pile[data-left="0"]::before,.pile[data-left="0"]::after{display:none}
+
+/* confetti is paper */
+.spark.bit{border-radius:1.5px}
+@keyframes spark{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.3)}65%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 10px)) rotate(var(--rot,0deg)) scale(1)}}
+.bit-fall{position:absolute;top:8px;z-index:5;border-radius:1.5px;pointer-events:none;opacity:0;animation:fall 1.2s cubic-bezier(.25,.4,.55,1) forwards}
+@keyframes fall{0%{opacity:0;transform:translate(0,-6px) rotate(0)}8%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+
+/* finish screen */
+.fin{gap:6px}
+.fin-where{margin:0 0 4px;font-size:14px;color:var(--ink-2)}
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;font-size:inherit}
+.score-n{font:400 clamp(64px,19vw,84px)/.95 var(--display);letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.score-n i{font-style:normal;color:var(--ink-2);font-size:.55em;letter-spacing:0;margin-left:.06em}
+.score-l{font:400 22px/1.2 var(--display);color:var(--ink-2)}
+.fin.clean .score-n{color:var(--good)}
+#v-summary.on .score-n{display:inline-block;transform-origin:0 80%;animation:scorepop .5s cubic-bezier(.3,1.5,.5,1) .12s both}
+@keyframes scorepop{from{opacity:0;transform:scale(.8)}}
+.fin .bar{margin-top:12px}
+.btn.big{min-height:68px;font-size:19px}
+.btn.line.cta{min-height:60px;font-size:16px}
+.btn.quiet{background:transparent;color:var(--ink-2);min-height:48px}
+
+/* track you can see */
+.bar,.prog-track{background:#2f3d63}
+
+/* wide and tall screens: card and buttons stay together, spare room goes above and below the pair */
+.s-head,.prog,.s-rep,.s-ctrl{flex:none}
+.stage{flex:0 1 598px;margin-top:auto}
+.s-ctrl{margin-bottom:auto}
+
+/* press and hover states */
+.s-back,.crumb,.textbtn,.s-undo,.more{transition:opacity .12s ease}
+.s-back:active,.crumb:active,.textbtn:active,.s-undo:active{opacity:.55}
+@media (hover:hover){
+  .s-undo:hover,.crumb:hover,.textbtn:hover{color:var(--ink);border-color:var(--ink)}
+  .btn.line:hover{background:rgba(233,237,246,.06)}
+  .btn.again:hover{background:rgba(255,93,93,.08)}
+}
+
+/* hidden steps are one ruled line each, not a blank the size of the answer */
+.steps li.hid .tx{display:none}
+.steps li.hid{min-height:27px;border-bottom:0}
+.steps li.hid::after{content:"";grid-column:2;align-self:end;margin-bottom:7px;border-bottom:1px dashed var(--line)}
+.steps li.hid.next::after{border-bottom-color:transparent}
+.steps li.hid.next .ph{position:static;grid-column:2;grid-row:1;font-size:15px;line-height:27px}
+.steps li.hid.next::after{display:none}
+
+/* short questions get a bigger voice; nothing-known shows an empty track, not a red dot */
+.q.big{font-size:clamp(25px,6.7vw,32px);line-height:1.24;letter-spacing:-.005em}
+.prog-fill{transition:width .75s cubic-bezier(.3,1.45,.45,1),background-color .75s ease,color .75s ease,opacity .2s ease}
+
+/* questions in the lists use the same regular Caslon as on the cards */
+.item h3{font-weight:400;font-size:19px;line-height:1.34}
+.item h3 strong{font-weight:700}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
-<body>
+<body ontouchstart="">
 
 <main id="v-menu" class="view on">
   <div class="tape"></div>
@@ -321,8 +435,14 @@ const subIds = sub => sub.chapters.flatMap(ch => ch.core);
 const subAll = sub => sub.chapters.flatMap(ch => ch.cards.map(c => c.id));
 const chName = ch => (ch.n || ch.n === 0 ? ch.n + ' ' : '') + ch.title;
 const knownIn = ids => ids.filter(id => st(id) >= 2).length;
-/* Crimson at nothing known, through orange, yellow and lime, to green at everything known. */
-const hue = p => `hsl(${Math.round((350 + 150 * Math.max(0, Math.min(1, p))) % 360)} 78% 54%)`;
+/* Crimson at nothing known, through orange and yellow, to the green of the Knew it button at everything known. */
+const RAMP = [[0, 229, 46, 77], [.3, 240, 128, 52], [.58, 242, 198, 70], [.8, 150, 211, 110], [1, 63, 207, 142]];
+const hue = p => {
+  p = Math.max(0, Math.min(1, p));
+  let i = 1; while (i < RAMP.length - 1 && p > RAMP[i][0]) i++;
+  const a = RAMP[i - 1], b = RAMP[i], t = (p - a[0]) / (b[0] - a[0]);
+  return `rgb(${[1, 2, 3].map(k => Math.round(a[k] + (b[k] - a[k]) * t)).join(' ')})`;
+};
 function bar(known, total) {
   const p = total ? known / total : 0;
   return `<span class="bar" role="img" aria-label="${known} of ${total} known"><i style="width:${p * 100}%;background-color:${hue(p)}"></i></span>`;
@@ -402,7 +522,7 @@ function nextUp() {
 }
 function upButton(ch, cls, started) {
   const left = unseen(chIds(ch)).length, part = left < ch.core.length;
-  return `<a class="btn ${cls} cta" href="#study-c-${esc(ch.id)}"><span>${!started ? 'Start' : part ? 'Carry on' : 'Next chapter'}</span><small>${esc(ch.sub.title)} · ${esc(chName(ch))}${part || left > ROUND + 5 ? ` · ${left} left` : ''}</small></a>`;
+  return `<a class="btn ${cls} cta" href="#study-c-${esc(ch.id)}"><span>${!started ? 'Start' : part ? 'Carry on' : 'Next chapter'}</span><small>${esc(ch.sub.title)}${part || left > ROUND + 5 ? ` · ${left} left` : ''}</small><small>${esc(chName(ch))}</small></a>`;
 }
 const isWeak = id => st(id) === 1 || rec(id)[1] >= 2;
 const missedTag = ids => { const x = ids.filter(id => st(id) === 1).length; return x ? `<b class="tile-x">${x} missed</b>` : ''; };
@@ -419,7 +539,7 @@ function renderMenu() {
   </header>
   <div class="go">`;
   if (lead) h += `<a class="btn primary cta" href="#study-missed">Repeat ${missed} missed</a>`;
-  if (resume) h += `<a class="btn primary cta" href="#study-${esc(resume.scope)}"><span>Carry on</span><small>${esc(resume.title)} · ${resume.done}/${resume.total}</small></a>`;
+  if (resume) { const t = String(resume.title).split(' · '); h += `<a class="btn primary cta" href="#study-${esc(resume.scope)}"><span>Carry on</span><small>${esc(t[0])} · ${resume.done}/${resume.total}</small>${t[1] ? `<small>${esc(t.slice(1).join(' · '))}</small>` : ''}</a>`; }
   else if (nextCh) h += upButton(nextCh, lead ? 'line' : 'primary', started);
   h += `<div class="go-2">
       ${missed && !lead ? `<a class="btn again" href="#study-missed">Repeat ${missed} missed</a>` : ''}
@@ -497,7 +617,7 @@ function openStudy(scope) {
   }
   if (session.ch) store.set(KEY.c, session.ch);
   busy = false; undo = null;
-  $('#s-title').textContent = session.title;
+  $('#s-title').textContent = session.ch && session.title.includes(' · ') ? session.title.split(' · ').slice(1).join(' · ') : session.title;
   $('#s-back').href = '#' + (session.home || 'menu');
   show('study'); renderCard();
 }
@@ -518,12 +638,15 @@ function renderCard() {
   const c = cur(); if (!c) return;
   side = 'q'; seen = false; revealed = 0;
   const steps = c.type === 'steps';
-  stage.innerHTML = `<div class="pile" data-left="${Math.min(session.queue.length, 3)}">
-    <div class="card enter" id="card">
+  let pile = $('.pile', stage);
+  if (!pile) { stage.innerHTML = '<div class="pile"></div>'; pile = $('.pile', stage); }
+  pile.dataset.left = Math.min(session.queue.length, 3);
+  pile.querySelectorAll('.card:not(.leaving)').forEach(n => n.remove());
+  pile.insertAdjacentHTML('afterbegin', `<div class="card enter" id="card">
       <div class="card-inner">
         <div class="face front">
           <div class="face-body">
-            <div class="q">${fmt(c.q)}</div>
+            <div class="q${c.q.length <= 64 ? ' big' : ''}">${fmt(c.q)}</div>
             ${steps ? `<p class="kind">${c.marker === 'alpha' ? plural(c.steps.length, 'item', 'items') : plural(c.steps.length, 'step', 'steps')}</p>` : ''}
           </div>
         </div>
@@ -535,18 +658,18 @@ function renderCard() {
       </div>
       <span class="stamp st-know" aria-hidden="true">Knew it</span>
       <span class="stamp st-again" aria-hidden="true">Again</span>
-    </div>
-  </div>`;
+    </div>`);
   $('#b-undo').disabled = !undo;
   setProgress(false);
   controls();
 }
 
-/* The bar counts cards known. When it grows it bounces, and sparks fly from its tip. */
+/* The bar counts cards known. When it grows it bounces, and a few scraps of paper fly up from its tip. */
 function setProgress(celebrate) {
   const p = session.total ? session.done / session.total : 0, col = hue(p);
   const prog = $('#prog'), fill = $('#prog-fill');
   fill.style.width = p * 100 + '%'; fill.style.backgroundColor = col; fill.style.color = col;
+  fill.style.opacity = session.done ? 1 : 0;
   $('#prog-n').textContent = `${session.done}/${session.total}`;
   prog.setAttribute('aria-valuemax', session.total); prog.setAttribute('aria-valuenow', session.done);
   const again = session.queue.filter(id => session.first[id] === false).length;
@@ -557,10 +680,11 @@ function setProgress(celebrate) {
   setTimeout(() => {
     const track = $('.prog-track', prog);
     const x = track.offsetLeft + Math.max(14, track.clientWidth * p) - 7, y = track.offsetTop + track.clientHeight / 2;
-    for (let i = 0, n = finished ? 30 : 10; i < n; i++) {
-      const sp = document.createElement('i'), ang = Math.random() * Math.PI * 2, d = (finished ? 46 : 22) + Math.random() * (finished ? 84 : 30), size = 4 + Math.random() * 6;
-      sp.className = 'spark';
-      sp.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;margin:${-size / 2}px;--dx:${Math.cos(ang) * d}px;--dy:${Math.sin(ang) * d - 6}px;background:${i % 3 ? col : '#fff'};animation-delay:${Math.random() * 90}ms`;
+    if (finished) return;   /* the last card of a round is celebrated on the finish screen */
+    for (let i = 0; i < 9; i++) {
+      const sp = document.createElement('i'), ang = -Math.PI * (.08 + .84 * Math.random()), d = 16 + Math.random() * 26, w = 4 + Math.random() * 4;
+      sp.className = 'spark' + (i % 2 ? ' bit' : '');
+      sp.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${i % 2 ? w * .55 : w}px;margin:${-w / 2}px;--dx:${Math.cos(ang) * d}px;--dy:${Math.sin(ang) * d}px;--rot:${Math.random() * 360 - 180}deg;background:${[col, '#fcecab', col, '#e4edff'][i % 4]};animation-delay:${Math.random() * 70}ms`;
       prog.appendChild(sp); setTimeout(() => sp.remove(), 1000);
     }
   }, 230);
@@ -624,14 +748,20 @@ function grade(known, fromDrag) {
   setProgress(known);
   $('#b-again').hidden = $('#b-know').hidden = $('#b-step').hidden = true;
   const card = $('#card'), last = !session.queue.length;
-  const next = () => { busy = false; if (last) endSession(); else { saveSession(); renderCard(); } };
+  if (!last) saveSession();
+  const next = () => { busy = false; if (last) endSession(); else renderCard(); };
   if (reduced || !card) return next();
-  /* Known: off to the right, outlined green. Again: off to the left, outlined red. */
+  /* Known: off to the right, outlined green. Again: off to the left, outlined red. The next card is dealt
+     underneath while this one is still leaving. */
   card.classList.remove('drag', 'enter');
+  card.removeAttribute('id'); card.classList.add('leaving');
   card.classList.add(known ? 'lean-r' : 'lean-l');
-  card.style.setProperty(known ? '--pull-r' : '--pull-l', 1);
+  if (fromDrag) card.style.setProperty(known ? '--pull-r' : '--pull-l', 1);
   card.classList.add(fromDrag ? (known ? 'out-r' : 'out-l') : (known ? 'go-r' : 'go-l'));
-  setTimeout(next, (fromDrag ? 280 : known ? 460 : 500) + (last ? 700 : 0));
+  const dur = fromDrag ? 280 : known ? 460 : 500;
+  setTimeout(() => card.remove(), dur + 40);
+  if (last && card.parentNode) card.parentNode.dataset.left = 0;
+  setTimeout(next, last ? dur + 240 : fromDrag ? 40 : 120);
 }
 
 function undoLast() {
@@ -646,6 +776,7 @@ function endSession() {
   const missed = Object.keys(session.first).filter(id => !session.first[id]).sort((a, b) => D.pos[a] - D.pos[b]);
   store.set(KEY.l, {scope: session.scope, title: session.title, home: session.home || 'menu', ch: session.ch || null, total: session.total, missed});
   store.set(KEY.s, null); session = null; undo = null;
+  fresh = true;
   go('summary');
 }
 
@@ -716,28 +847,41 @@ function nextChapter(ch) {
   const all = allChapters(), i = all.indexOf(ch);
   return i >= 0 && all[i + 1] ? all[i + 1] : null;
 }
+/* Paper confetti in the app's own colours, once, when a round has just been finished. */
+let fresh = false;
+function confetti(host, n) {
+  if (reduced) return;
+  const cols = ['#fcecab', '#e4edff', '#ee79a5', '#3fcf8e'], W = host.clientWidth;
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('i'), w = 6 + Math.random() * 5;
+    b.className = 'bit-fall';
+    b.style.cssText = `left:${Math.random() * W}px;width:${w}px;height:${i % 3 ? w * .5 : w}px;${i % 3 ? '' : 'border-radius:50%;'}background:${cols[i % 4]};--dx:${Math.random() * 80 - 40}px;--dy:${190 + Math.random() * 260}px;--rot:${Math.random() * 720 - 360}deg;animation-duration:${900 + Math.random() * 700}ms;animation-delay:${Math.random() * 350}ms`;
+    host.appendChild(b); setTimeout(() => b.remove(), 2200);
+  }
+}
 function openSummary() {
   const l = store.get(KEY.l, null);
   const missed = l.missed.filter(id => D.cards[id]), known = l.total - missed.length;
   const ch = D.chapters[l.ch], nx = nextUp(), ready = D.order.filter(due).length, lead = ready && (ready >= ROUND / 2 || !nx);
-  let h = `<header class="sheet-head">
-    <p class="eyebrow">${esc(l.title)}</p>
-    <h1>${known} of ${l.total} first time</h1>
+  let h = `<header class="sheet-head fin${missed.length ? '' : ' clean'}">
+    <p class="fin-where">${esc(l.title)}</p>
+    <h1 class="score" aria-label="${known} of ${l.total} first time"><span class="score-n">${known}<i>/${l.total}</i></span><span class="score-l">first time</span></h1>
     ${bar(known, l.total)}
   </header><div class="go">`;
   /* Missed cards from earlier rounds lead once enough are ready; otherwise the next chapter leads, and the cards
      missed just now can be run again straight away (that practice does not turn them green: see grade). */
   const more = ch && !unseen(ch.core).length ? unseen(ch.extra).length : 0;
-  if (lead) h += `<a class="btn primary" href="#study-missed">Repeat ${ready} missed</a>`;
+  if (lead) h += `<a class="btn primary big" href="#study-missed">Repeat ${ready} missed</a>`;
   if (nx) h += upButton(nx, lead ? 'line' : 'primary', true);
   if (!lead && missed.length) h += `<a class="btn again" href="#study-again">Repeat ${missed.length} missed</a>`;
   else if (!lead && ready) h += `<a class="btn again" href="#study-missed">Repeat ${ready} missed</a>`;
   if (more) h += `<a class="btn line" href="#study-e-${esc(ch.id)}">More on this chapter · ${more}</a>`;
-  h += `<a class="btn line" href="#${esc(l.home || 'menu')}">Back to menu</a></div>`;
+  h += `<a class="btn quiet" href="#${esc(l.home || 'menu')}">Back to menu</a></div>`;
   if (missed.length) h += `<h2 class="sec">Missed</h2><ol class="items">${missed.map(id => itemHTML(D.cards[id])).join('')}</ol>`;
   if (ch) h += `<a class="textbtn more" href="#notes-${esc(ch.id)}">See all ${ch.cards.length} cards in this chapter</a>`;
   $('#summary-body').innerHTML = h;
   show('summary');
+  if (fresh) { fresh = false; confetti($('#v-summary'), missed.length ? 14 : 44); }
 }
 
 /* ---------- last look: everything still missed, or missed in two rounds or more ---------- */
