@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1830'/%3E%3Crect x='6' y='8' width='20' height='16' rx='2' fill='%23fcecab'/%3E%3Crect x='11' y='8' width='1.6' height='16' fill='%23d4477c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" crossorigin media="print" onload="this.media='all'">
 <style>
 :root{
   /* Plan: a desk at night. Deep navy desk, pale ink text, tape pink as the only accent on it. The cards are paper
@@ -37,9 +37,9 @@
 }
 
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;overscroll-behavior:none}
 body{background:var(--desk) radial-gradient(1100px 640px at 50% 32%,var(--glow) 0%,var(--desk) 72%) no-repeat;color:var(--ink);font:400 17px/1.5 var(--body);overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-a{color:inherit}
+a{color:inherit;touch-action:manipulation}
 button{font:inherit;color:inherit;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--tape-ink);outline-offset:2px}
 [hidden]{display:none!important}
@@ -433,6 +433,26 @@ a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
 .more-cue{position:absolute;right:12px;bottom:8px;z-index:2;width:30px;height:30px;border-radius:50%;background:var(--card-ink);color:var(--face-bg);display:grid;place-items:center;opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
 .more-cue svg{width:16px;height:16px}
 .face.cut .more-cue{opacity:.92;transform:none}
+
+/* ---------- robustness ---------- */
+/* [1] At rest the turned card is flat again: nothing 3D is left for a browser to get wrong (scrolling a long answer, taps, mirrored text). */
+.card.flipped.rest .card-inner{transform:none;transition:none}
+.card.flipped.rest .back{transform:none}
+/* [8] long words wrap instead of running off the card (large text, narrow screens) */
+.face-body,.tile-t,.sheet-head h1{overflow-wrap:anywhere}
+.face-body{overflow-x:hidden}
+/* [9] keyboard: the card itself takes focus */
+.card:focus{outline:none}
+.card:focus-visible .face{box-shadow:0 0 0 3px var(--tape-ink),var(--rest)}
+/* [8] short screens (phone on its side, small phones, zoomed text): the rows around the card give their height to the card */
+@media (max-height:480px){
+  .s-head{min-height:44px;padding-top:0;padding-bottom:0}
+  .prog{padding-top:0}
+  .stage{padding:8px 16px 12px}
+  .s-ctrl{min-height:52px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .s-ctrl .btn{min-height:46px}
+  .face-body{padding-top:14px;padding-bottom:24px}
+}
 </style>
 </head>
 <body ontouchstart="">
@@ -508,18 +528,25 @@ const KEY = {p: 'sqe-flk2:progress:v1', s: 'sqe-flk2:session:v1', l: 'sqe-flk2:l
 const mem = {};
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : (k in mem ? mem[k] : d); } catch (e) { return k in mem ? mem[k] : d; } },
-  set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} mine = snap(); }
 };
+/* What this tab last saw in storage. If it differs when she comes back, another tab has saved marks since (see catchUp). */
+/* What another tab could have changed that matters here: progress, the game record and the round in progress. (Not the
+   note of the chapter last opened: two tabs in different chapters would wake each other for ever over it.) */
+const snap = () => { try { return ['p', 'g', 's'].map(k => localStorage.getItem(KEY[k])).join('\n'); } catch (e) { return ''; } };
+let mine = snap();
+const plain = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
 /* progress[id] = [status, missed, minute]. status: 1 = missed, 2 = known, 3 = known on two occasions; absent = not seen.
    missed: the number of rounds in which the first try was Again. minute: when the status was last set.
    ROUND: cards in a round. RECHECK: minutes before a known card is worth a second look in a shuffled round. */
 const ROUND = 20, RECHECK = 120;
-let progress = store.get(KEY.p, {}) || {};
+let progress = plain(store.get(KEY.p, {}));
 /* The game record: the current run of right answers, the best run, a few tallies, and when each achievement was won. */
 const newGame = () => ({streak: 0, best: 0, bad: 0, fixed: 0, undone: 0, ach: {}});
-let game = Object.assign(newGame(), store.get(KEY.g, null) || {});
+let game = Object.assign(newGame(), plain(store.get(KEY.g, null)));
+game.ach = plain(game.ach);
 const saveGame = () => store.set(KEY.g, game);
-const rec = id => { const p = progress[id]; return Array.isArray(p) ? p : p ? [p, p === 1 ? 1 : 0, 0] : [0, 0, 0]; };
+const rec = id => { const p = progress[id], r = Array.isArray(p) ? p : [p, p === 1 ? 1 : 0, 0]; return [r[0] === 1 || r[0] === 2 || r[0] === 3 ? r[0] : 0, +r[1] || 0, +r[2] || 0]; };
 const st = id => rec(id)[0];
 const minute = () => Math.floor(Date.now() / 60000);
 const age = id => minute() - rec(id)[2];
@@ -532,11 +559,14 @@ const roundSize = n => n <= ROUND + 5 ? n : ROUND;   // how many of n cards one 
 /* ---------- data ---------- */
 /* order: every card in book order. core: the cards counted in the bars and served first (p 1); a chapter's extra
    cards (p 2) are further detail, offered once its core cards have been seen. */
-const D = {subjects: [], subs: {}, chapters: {}, cards: {}, order: [], core: [], pos: {}};
+const bare = () => Object.create(null);   // no inherited keys: "#sub-constructor" must not find anything
+const D = {subjects: [], subs: bare(), chapters: bare(), cards: bare(), order: [], core: [], pos: bare(), failed: []};
 /* Fresh from the network when it answers; the browser's stored copy when it does not (train, lift, weak signal). */
 const getJSON = async p => {
   for (const cache of ['no-cache', 'force-cache']) {
-    try { const r = await fetch(p, {cache}); if (r.ok) return await r.json(); } catch (e) {}
+    /* 12 seconds at most (4 for the stored copy): a request on a dying connection can otherwise hang for ever, with "Loading…" on screen */
+    const ctl = window.AbortController ? new AbortController() : null, t = setTimeout(() => ctl && ctl.abort(), cache === 'no-cache' ? 12000 : 4000);
+    try { const r = await fetch(p, {cache, signal: ctl ? ctl.signal : undefined}); if (r.ok) return await r.json(); } catch (e) {} finally { clearTimeout(t); }
   }
   throw new Error(p + ' did not load');
 };
@@ -548,7 +578,7 @@ async function load() {
   if (!files.some(Boolean)) throw new Error('no deck loaded');
   const list = v => Array.isArray(v) ? v.filter(x => x != null && x !== '').map(String) : v == null || v === '' ? [] : [String(v)];
   idx.subjects.forEach((meta, i) => {
-    if (!files[i]) return;
+    if (!files[i]) { D.failed.push(meta.title || meta.id); return; }
     const sub = {id: meta.id, file: meta.file, title: meta.title || files[i].title, sample: !!meta.sample, chapters: []};
     (Array.isArray(files[i].chapters) ? files[i].chapters : []).forEach((raw, j) => {
       if (!raw || !raw.id) return;
@@ -622,7 +652,7 @@ function scopeInfo(scope) {
   if (scope === 'mix') return {ids: mixedRound(D.order), title: 'Shuffled', shuffle: true, home: 'menu'};
   if (scope === 'missed') return {ids: missedRound(D.order), title: 'Missed cards', shuffle: true, home: 'menu'};
   if (scope === 'again' || scope === 'right') {   // the cards missed, or got right, in the round just finished
-    const l = store.get(KEY.l, null) || {};
+    const l = plain(store.get(KEY.l, null));
     return {ids: bookOrder(((scope === 'again' ? l.missed : l.right) || []).filter(id => D.cards[id])), title: l.title || 'Cards', home: l.home || 'menu', ch: D.chapters[l.ch]};
   }
   const kind = scope.slice(0, 2), id = scope.slice(2);
@@ -663,12 +693,21 @@ document.addEventListener('click', e => {
   if (how === 'back') back(h); else if (how === 'home') home(h); else nav(h, how === 'replace');
 });
 function route() {
+  turnNo++;                       // [4] whatever a card that is still flying out was going to do next is off
+  try { draw(); } catch (e) {
+    console.error(e);
+    try { history.replaceState({trail: []}, '', '#menu'); } catch (e2) {}
+    try { drawn = 'menu'; renderMenu(); show('menu'); } catch (e2) { console.error(e2); }
+  }
+}
+const lastRound = () => { const l = store.get(KEY.l, null); return l && typeof l === 'object' && Array.isArray(l.missed) && l.total > 0 ? l : null; };
+function draw() {
   const h = here();
   drawn = h;
   if (h !== 'menu') confirmReset = false;
   if (h.startsWith('study-')) return openStudy(h.slice(6));
   if (h.startsWith('sub-') && D.subs[h.slice(4)]) return openSubject(D.subs[h.slice(4)]);
-  if (h === 'summary' && store.get(KEY.l, null)) return openSummary();
+  if (h === 'summary' && lastRound()) return openSummary();
   if (h === 'trophies') return openTrophies();
   renderMenu(); show('menu');
   if (typeof freshen === 'function' && pageTag) freshen();
@@ -682,7 +721,9 @@ const ROTATE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.
 const SHUFFLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.6 0 2.8-1 3.9-2.4M21 7h-3.5c-1.6 0-2.8 1-3.9 2.4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function savedSession() {
   const s = store.get(KEY.s, null);
-  if (!s || !Array.isArray(s.queue)) return null;
+  if (!s || typeof s !== 'object' || typeof s.scope !== 'string' || !Array.isArray(s.queue)) return null;
+  s.first = plain(s.first); s.done = Math.max(0, s.done | 0);
+  if (typeof s.title !== 'string') s.title = (scopeInfo(s.scope) || {}).title || '';
   const q = s.queue.filter(id => D.cards[id]);
   if (q.length !== s.queue.length) { s.queue = q; s.total = (s.done || 0) + new Set(q).size; }
   return q.length ? s : null;
@@ -723,6 +764,7 @@ function renderMenu() {
       ${missed && !lead ? `<a class="btn again" href="#study-missed">Repeat ${roundSize(missed)} missed</a>` : ''}
       <a class="btn ${!resume && !nextCh && !lead ? 'primary' : 'line'}" href="#study-mix" data-fresh>${SHUFFLE}Shuffle ${Math.min(ROUND, inPlay(D.order).length)}</a>
     </div>
+    ${D.failed.length ? `<p class="foot" style="margin-top:6px"><span>${esc(D.failed.join(', '))} did not load.</span><button class="textbtn" type="button" data-reload>Try again</button></p>` : ''}
   </div>
   <ul class="tiles">` + D.subjects.map(sub => {
     const ids = subIds(sub), k = knownIn(ids), done = k === ids.length;
@@ -740,6 +782,7 @@ function renderMenu() {
   $('#menu-body').innerHTML = h;
 }
 $('#menu-body').addEventListener('click', e => {
+  if (e.target.closest('[data-reload]')) { location.reload(); return; }
   const r = e.target.closest('[data-reset]');
   if (!r) return;
   if (r.dataset.reset === 'ask') confirmReset = true;
@@ -776,7 +819,7 @@ function openSubject(sub) {
 
 /* ---------- study ---------- */
 /* side: which face is up. seen: the answer has been up at least once. revealed: steps shown so far. */
-let session = null, side = 'q', seen = false, revealed = 0, busy = false, undo = null, gradeFrom = 0;
+let session = null, side = 'q', seen = false, revealed = 0, busy = false, undo = null, gradeFrom = 0, turnNo = 0, keys = false;
 const stage = $('#stage');
 const cur = () => session && D.cards[session.queue[0]];
 const saveSession = () => store.set(KEY.s, session);
@@ -827,7 +870,7 @@ function drawCard() {
   if (!pile) { stage.innerHTML = '<div class="pile"></div>'; pile = $('.pile', stage); }
   pile.dataset.left = Math.min(session.queue.length, 3);
   pile.querySelectorAll('.card:not(.leaving)').forEach(n => n.remove());
-  pile.insertAdjacentHTML('afterbegin', `<div class="card enter" id="card">
+  pile.insertAdjacentHTML('afterbegin', `<div class="card enter" id="card" tabindex="0" role="group" aria-label="Card">
       <div class="card-inner">
         <div class="face front">
           <div class="face-body">
@@ -851,6 +894,8 @@ function drawCard() {
   controls();
   document.querySelectorAll('#card .face-body').forEach(b => b.addEventListener('scroll', moreCue, {passive: true}));
   moreCue();
+  drag = null;
+  if (keys) $('#card').focus({preventScroll: true});
 }
 /* Show the arrow on a face whose text runs on below the edge (not while steps are still hidden: those scroll themselves). */
 function moreCue() {
@@ -898,10 +943,16 @@ function controls() {
 }
 
 /* Turning works both ways, at any time. */
+let restT = 0;
 function setSide(s) {
   const card = $('#card'); if (!card) return;
+  const inner = $('.card-inner', card);
+  clearTimeout(restT);
+  /* leave the flat resting state without animating: back to the turned 3D pose, which looks the same */
+  if (card.classList.contains('rest')) { inner.style.transition = 'none'; card.classList.remove('rest'); void inner.offsetWidth; inner.style.transition = ''; }
   side = s;
   card.classList.toggle('flipped', s === 'a');
+  if (s === 'a') restT = setTimeout(() => { if (card.classList.contains('flipped')) card.classList.add('rest'); }, reduced ? 0 : 680);
   $('.front', card).inert = s === 'a'; $('.back', card).inert = s !== 'a';
   if (!reduced) { const inner = $('.card-inner', card); inner.classList.remove('lift'); void inner.offsetWidth; inner.classList.add('lift'); }
   if (s === 'a' && !seen) { seen = true; $('.back', card).classList.add('first'); }
@@ -949,8 +1000,10 @@ function grade(known, fromDrag) {
   heat(known); award();
   $('#b-again').hidden = $('#b-know').hidden = $('#b-step').hidden = true;
   const card = $('#card'), last = !session.queue.length;
-  if (!last) saveSession();
-  const next = () => { busy = false; if (last) endSession(); else renderCard(); };
+  if (last) closeRound(); else saveSession();
+  $('#b-undo').disabled = false;
+  const my = ++turnNo;
+  const next = () => { if (my !== turnNo) return; busy = false; if (last) showSummary(); else renderCard(); };
   if (reduced || !card) return next();
   /* Known: off to the right, outlined green. Again: off to the left, outlined red. The next card is dealt
      underneath while this one is still leaving. */
@@ -966,7 +1019,8 @@ function grade(known, fromDrag) {
 }
 
 function undoLast() {
-  if (!undo || busy || !session) return;
+  if (!undo || !session || !$('#v-study').classList.contains('on')) return;
+  turnNo++; busy = false;          // also while the card is still leaving, the last card of a round included
   session = JSON.parse(undo.session);
   if (undo.prev === undefined) delete progress[undo.id]; else progress[undo.id] = undo.prev;
   game.streak = undo.streak; game.undone++; saveGame();
@@ -985,22 +1039,23 @@ function skip() {
   breakStreak(); saveGame(); heat(false);
   if (Object.keys(session.first).length) saveSession();
   $('#b-skip').hidden = true;
-  const card = $('#card'), next = () => { busy = false; renderCard(); };
+  const my = ++turnNo, card = $('#card'), next = () => { if (my !== turnNo) return; busy = false; renderCard(); };
   if (reduced || !card) return next();
   card.classList.remove('enter'); card.removeAttribute('id'); card.classList.add('leaving', 'go-skip');
   setTimeout(() => card.remove(), 320); setTimeout(next, 110);
 }
 
-function endSession() {
+/* The round is over: its result is stored at once; the finish screen follows when the card has left. */
+function endSession() { closeRound(); showSummary(); }
+function showSummary() { session = null; undo = null; fresh = true; nav('summary', true); }
+function closeRound() {
   const ids = Object.keys(session.first).sort((a, b) => D.pos[a] - D.pos[b]);
   const missed = ids.filter(id => !session.first[id]), right = ids.filter(id => session.first[id]);
   roundWon = [];
   awardRound({scope: session.scope, total: session.total, missed: missed.length, skips: session.skips || 0, more: / · more detail$/.test(session.title)});
   store.set(KEY.l, {scope: session.scope, title: session.title, home: session.home || 'menu', ch: session.ch || null, total: session.total, missed, right, won: (session.won || []).concat(roundWon)});
   roundWon = null;
-  store.set(KEY.s, null); session = null; undo = null;
-  fresh = true;
-  nav('summary', true);
+  store.set(KEY.s, null);
 }
 
 $('#b-step').addEventListener('click', revealStep);
@@ -1012,7 +1067,15 @@ $('#b-undo').addEventListener('click', undoLast);
 /* A tap turns the card (on a pending step list it shows the next step). Once the answer has been seen,
    a sideways drag marks the card. */
 let drag = null;
+function settle() {
+  const d = drag; drag = null;
+  if (!d || !d.on) return;
+  d.card.classList.remove('drag', 'lean-r', 'lean-l');
+  const s = d.card.style; s.transform = ''; s.setProperty('--pull-r', 0); s.setProperty('--pull-l', 0);
+}
 stage.addEventListener('pointerdown', e => {
+  keys = false;
+  if (drag) settle();
   const card = e.target.closest('.card');
   if (!card || busy || e.button || e.target.closest('a,button')) return;
   drag = {x: e.clientX, y: e.clientY, on: false, card, pid: e.pointerId, t: e.target};
@@ -1021,7 +1084,7 @@ stage.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.pid) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   if (!drag.on) {
-    if (!(Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2 && gradable())) return;
+    if (e.pointerType === 'mouse' || !(Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2 && gradable())) return;
     drag.on = true; drag.card.classList.add('drag');
     try { drag.card.setPointerCapture(e.pointerId); } catch (err) {}
   }
@@ -1048,6 +1111,7 @@ stage.addEventListener('pointerup', e => endDrag(e, false));
 stage.addEventListener('pointercancel', e => endDrag(e, true));
 
 document.addEventListener('keydown', e => {
+  keys = true;
   if (!$('#v-study').classList.contains('on')) return;
   const k = e.key;
   if ((k === 'z' || k === 'Z') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); undoLast(); return; }
@@ -1077,7 +1141,7 @@ function confetti(host, n) {
   }
 }
 function openSummary() {
-  const l = store.get(KEY.l, null);
+  const l = lastRound();
   const missed = l.missed.filter(id => D.cards[id]), right = (l.right || []).filter(id => D.cards[id]), known = l.total - missed.length;
   const ch = D.chapters[l.ch], nx = nextUp(), all = D.order.filter(due).length, lead = all && (all >= ROUND / 2 || !nx);
   const mark = (cls, scope, n, icon, label) => n
@@ -1368,9 +1432,22 @@ function freshen() {
 }
 document.addEventListener('visibilitychange', freshen);
 load().then(() => { route(); freshen(); keepOffline(['data/index.json'].concat(D.subjects.map(s => 'data/' + s.file))); }).catch(err => {
-  $('#menu-body').innerHTML = `<p class="state">The cards did not load. Reload the page.</p>`;
+  $('#menu-body').innerHTML = `<p class="state">The cards did not load.</p><button class="btn line" type="button" data-reload>Try again</button>`;
   console.error(err);
 });
+/* Coming back to this tab (or this Home Screen app) after another one has saved marks: take what is stored.
+   Without this, the first card marked here would write this tab's old copy of the progress over the newer one. */
+function catchUp(e) {
+  if (document.hidden) return;
+  if (!D.order.length) { if ((e.type === 'online' || e.type === 'visibilitychange') && navigator.onLine !== false && $('[data-reload]')) location.reload(); return; }
+  if (snap() === mine) return;
+  mine = snap();
+  progress = plain(store.get(KEY.p, {}));
+  game = Object.assign(newGame(), plain(store.get(KEY.g, null))); game.ach = plain(game.ach);
+  route();
+}
+document.addEventListener('visibilitychange', catchUp);
+['pageshow', 'focus', 'storage', 'online'].forEach(t => window.addEventListener(t, catchUp));
 })();
 </script>
 </body>
