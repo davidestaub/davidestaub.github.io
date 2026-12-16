@@ -1,0 +1,6 @@
+{
+  "subjects": [
+    {"id": "crim-practice", "title": "Criminal Practice", "file": "crim-practice.json", "sample": true},
+    {"id": "sol-accounts", "title": "Solicitors Accounts", "file": "sol-accounts.json", "sample": true}
+  ]
+}

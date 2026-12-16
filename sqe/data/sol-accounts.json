@@ -1,0 +1,149 @@
+{
+  "id": "sol-accounts",
+  "title": "Solicitors Accounts",
+  "chapters": [
+    {
+      "id": "sa-s1",
+      "n": 1,
+      "title": "Client money and the client account",
+      "cards": [
+        {
+          "id": "sa-s1-01",
+          "type": "qa",
+          "q": "What counts as client money?",
+          "a": "Money held or received by the firm:",
+          "points": [
+            "relating to **regulated services** delivered to a client;",
+            "on behalf of a **third party** in relation to regulated services, for example as stakeholder;",
+            "as a **trustee** or the holder of a specified office or appointment, for example a donee of a power of attorney or a Court of Protection deputy;",
+            "in respect of **fees and unpaid disbursements**, if held or received **before a bill is delivered**."
+          ],
+          "ref": "SRA Accounts Rules, r 2.1"
+        },
+        {
+          "id": "sa-s1-02",
+          "type": "qa",
+          "q": "How quickly must client money be paid into a client account?",
+          "a": "**Promptly.** The rules set no fixed number of days.",
+          "points": [
+            "One exception: the firm and the client agree an alternative arrangement **in writing**."
+          ],
+          "ref": "SRA Accounts Rules, r 2.3"
+        },
+        {
+          "id": "sa-s1-03",
+          "type": "qa",
+          "q": "When may money be withdrawn from a client account?",
+          "a": "Only:",
+          "points": [
+            "for the **purpose for which it is being held**;",
+            "following **instructions** from the client, or the third party for whom the money is held; or",
+            "on the SRA's prior written authorisation, or in prescribed circumstances."
+          ],
+          "note": "And only if **sufficient funds are held for that particular client** (r 5.3). One client's money can never fund another client's payment.",
+          "ref": "SRA Accounts Rules, rr 5.1 and 5.3"
+        },
+        {
+          "id": "sa-s1-04",
+          "type": "steps",
+          "q": "The firm holds money on account and wants to take its fees from the client account. What has to happen?",
+          "steps": [
+            "Give a **bill of costs, or other written notification of the costs incurred**, to the client or the paying party.",
+            "Check that the money held **for that client** covers the amount.",
+            "Transfer only the **specific sum** stated in the bill or notification from the client account to the business account."
+          ],
+          "ref": "SRA Accounts Rules, r 4.3"
+        },
+        {
+          "id": "sa-s1-05",
+          "type": "qa",
+          "q": "You discover a breach of the Accounts Rules. What must be done?",
+          "a": "Correct it **promptly on discovery**.",
+          "points": [
+            "Money improperly withheld or withdrawn from a client account must be **immediately paid into the account or replaced**."
+          ],
+          "ref": "SRA Accounts Rules, r 6.1"
+        },
+        {
+          "id": "sa-s1-06",
+          "type": "qa",
+          "q": "What must a firm do about interest on client money?",
+          "a": "Account to the client or third party for a **fair sum** of interest on client money held for them.",
+          "points": [
+            "A different arrangement is allowed by **written agreement**, if the client or third party has had enough information to give **informed consent**."
+          ],
+          "ref": "SRA Accounts Rules, rr 7.1 and 7.2"
+        }
+      ]
+    },
+    {
+      "id": "sa-s2",
+      "n": 2,
+      "title": "Double entry and billing",
+      "cards": [
+        {
+          "id": "sa-s2-01",
+          "type": "qa",
+          "q": "A client pays £500 on account of costs. What are the entries?",
+          "a": "It is client money, so both entries go in the client account columns.",
+          "points": [
+            "**CR** client ledger, client account: £500",
+            "**DR** cash account, client account: £500"
+          ]
+        },
+        {
+          "id": "sa-s2-02",
+          "type": "steps",
+          "q": "The firm delivers a bill for £1,000 profit costs plus £200 VAT. What are the four entries?",
+          "steps": [
+            "**DR** client ledger, business account: £1,000 (profit costs)",
+            "**DR** client ledger, business account: £200 (VAT)",
+            "**CR** profit costs account: £1,000",
+            "**CR** HMRC (VAT) account: £200"
+          ],
+          "note": "Nothing goes through the cash account yet. Delivering a bill records a debt, not a payment."
+        },
+        {
+          "id": "sa-s2-03",
+          "type": "qa",
+          "q": "The firm pays a £50 court fee for a client and holds no client money for them. Which account pays, and what are the entries?",
+          "a": "The **business account**. Other clients' money cannot be used.",
+          "points": [
+            "**CR** cash account, business account: £50",
+            "**DR** client ledger, business account: £50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-s3",
+      "n": 3,
+      "title": "Records and the accountant's report",
+      "cards": [
+        {
+          "id": "sa-s3-01",
+          "type": "qa",
+          "q": "How often must the client account be reconciled, and who signs it off?",
+          "a": "At least every **5 weeks**.",
+          "points": [
+            "The bank or building society statement balance is reconciled with the cash book balance and with the total of the client ledger balances.",
+            "The **COFA or a manager** of the firm signs it off, and any differences are promptly investigated and resolved."
+          ],
+          "ref": "SRA Accounts Rules, r 8.3"
+        },
+        {
+          "id": "sa-s3-02",
+          "type": "qa",
+          "q": "Accountant's report: when is one needed, when does it go to the SRA, and how long are accounting records kept?",
+          "points": [
+            "Obtain a report within **6 months** of the end of the accounting period, if the firm held or received client money in that period.",
+            "Deliver it to the SRA within those 6 months **only if it is qualified**.",
+            "No report is needed if the client account balance did not exceed an **average of £10,000 and a maximum of £250,000** in the period, or if all the client money came from the Legal Aid Agency.",
+            "Keep accounting records for at least **6 years**."
+          ],
+          "ref": "SRA Accounts Rules, rr 12.1, 12.2 and 13.1"
+        }
+      ]
+    }
+  ]
+}

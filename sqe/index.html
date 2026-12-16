@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLK2 revision cards</title>
+<meta name="claude:search" content="Revision flashcards for the SQE1 FLK2 solicitors' exam in England and Wales, arranged by subject and chapter like a bundle index. Pick a chapter, turn each card over, reveal step lists one step at a time, and mark it known or to repeat; missed cards come back until they stick. White sheets with a pink legal-pad margin on a cool grey page, navy ink. Flashcards, flip cards, law revision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  /* Plan: a brief tied in pink tape. Cool foolscap page, white sheets with a legal-pad margin rule, navy ink;
+     tape pink is the only accent. The index reads like a bundle index (numbered rows, tallies); the study view
+     is one sheet on a pile, turned over in 3D. Green and amber are status colours only. */
+  --paper:#eef1f6; --sheet:#ffffff; --sheet-back:#f7f8fc; --ink:#131b2e; --ink-2:#4d5873; --rule:#d3d9e5;
+  --tape:#d4477c; --tape-ink:#ae2a60;
+  --good:#1b7553; --good-soft:#8fcfb4; --on-good:#ffffff; --again:#b45309;
+  --shadow:0 1px 2px rgba(19,27,46,.08),0 12px 30px -14px rgba(19,27,46,.3);
+  --display:"Libre Caslon Text","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1320; --sheet:#182135; --sheet-back:#1c2740; --ink:#e8ecf4; --ink-2:#9ca8c2; --rule:#2c3853;
+    --tape:#ee79a5; --tape-ink:#f39bbc;
+    --good:#49c08d; --good-soft:#2c7459; --on-good:#06281a; --again:#eea04b;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1320; --sheet:#182135; --sheet-back:#1c2740; --ink:#e8ecf4; --ink-2:#9ca8c2; --rule:#2c3853;
+  --tape:#ee79a5; --tape-ink:#f39bbc;
+  --good:#49c08d; --good-soft:#2c7459; --on-good:#06281a; --again:#eea04b;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--body);overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tape-ink);outline-offset:2px}
+[hidden]{display:none!important}
+
+.view{position:absolute;inset:0;overflow-y:auto;display:none}
+.view.on{display:block}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 72px}
+.tape{height:8px;background:var(--tape)}
+
+/* ---------- index ---------- */
+.mast{padding:34px 0 6px;display:grid;gap:12px}
+.eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tape-ink)}
+h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.lede{margin:0;color:var(--ink-2);max-width:60ch}
+.bar{display:flex;height:6px;background:var(--rule);border-radius:1px;overflow:hidden}
+.bar i{display:block;height:100%}
+.b3{background:var(--good)} .b2{background:var(--good-soft)} .b1{background:var(--again)} .b0{background:var(--rule)}
+.mast .bar{height:10px;margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:1px;flex:none}
+.legend b{color:var(--ink)}
+
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:4px;border:1.5px solid transparent;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;text-align:center}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn.good{background:var(--good);color:var(--on-good)}
+.btn.again{border-color:var(--again);color:var(--again);background:transparent}
+.btn small{font-weight:400;font-size:13px;opacity:.8}
+
+.prefs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:22px;font-size:14px;color:var(--ink-2)}
+.seg{display:inline-flex;border:1px solid var(--ink-2);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:700}
+
+.sample-note{margin:22px 0 0;padding:12px 14px;border-left:3px solid var(--again);background:var(--sheet);font-size:15px;color:var(--ink)}
+
+.subject{margin-top:38px}
+.sub-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-bottom:9px;border-bottom:2px solid var(--ink)}
+.sub-head h2{margin:0 auto 0 0;font:700 22px/1.25 var(--display);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pill{font:700 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--again);border:1px solid currentColor;border-radius:2px;padding:4px 6px}
+.link{font-weight:700;font-size:15px;color:var(--tape-ink);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.chs{list-style:none;margin:0;padding:0}
+.ch{display:grid;grid-template-columns:2rem minmax(0,1fr) 110px 4.6rem auto;grid-template-areas:"n t bar c r";align-items:center;gap:4px 14px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.ch-n{grid-area:n;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ch-t{grid-area:t;font-weight:700;text-decoration:none;padding:10px 0}
+.ch-t:hover{text-decoration:underline;text-underline-offset:3px}
+.ch .bar{grid-area:bar}
+.ch-c{grid-area:c;font-size:13px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ch-r{grid-area:r;font-size:14px;color:var(--ink-2);padding:10px 0 10px 4px}
+@media (max-width:600px){
+  .ch{grid-template-columns:1.7rem minmax(0,1fr) auto;grid-template-areas:"n t r" ". bar c";gap:0 12px;padding:4px 0 12px}
+}
+.foot{margin-top:44px;font-size:14px;color:var(--ink-2);display:grid;gap:10px}
+.foot p{margin:0}
+.textbtn{border:0;background:none;padding:6px 0;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.confirm{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.confirm .btn{min-height:40px;font-size:14px;padding:0 14px}
+
+/* ---------- study ---------- */
+#v-study.on{display:flex;flex-direction:column;overflow:hidden}
+.s-head{display:flex;align-items:center;gap:12px;padding:8px 16px 6px;min-height:52px;width:100%;max-width:640px;margin:0 auto}
+.s-back{font-size:15px;font-weight:700;text-decoration:none;padding:10px 6px 10px 0;white-space:nowrap}
+.s-title{flex:1;min-width:0;margin:0;font-size:14px;color:var(--ink-2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toggle{border:1px solid var(--ink-2);border-radius:4px;background:transparent;font-size:13px;padding:8px 10px;cursor:pointer;color:var(--ink-2);white-space:nowrap}
+.toggle[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:700}
+.s-prog{width:100%;max-width:640px;margin:0 auto;padding:0 16px}
+.s-line{height:3px;background:var(--rule)}
+.s-line i{display:block;height:100%;width:0;background:var(--tape);transition:width .3s ease}
+.s-meta{display:flex;justify-content:space-between;gap:12px;padding-top:6px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.s-meta .rep{color:var(--again);font-weight:700}
+
+.stage{flex:1;min-height:0;display:grid;place-items:center;padding:16px 16px 22px}
+.pile{position:relative;width:min(100%,608px);height:min(100%,560px)}
+.pile::before,.pile::after{content:"";position:absolute;inset:0;background:var(--sheet);border:1px solid var(--rule);border-radius:6px}
+.pile::before{transform:translateY(12px) scale(.94)}
+.pile::after{transform:translateY(6px) scale(.97)}
+.pile[data-left="1"]::before,.pile[data-left="1"]::after,.pile[data-left="2"]::before{display:none}
+.card{position:absolute;inset:0;z-index:1;perspective:1500px;touch-action:pan-y;cursor:pointer;transition:transform .22s ease,opacity .22s ease}
+.card.enter{animation:deal .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes deal{from{transform:translateY(8px) scale(.97);opacity:.5}to{transform:none;opacity:1}}
+.card.drag{transition:none}
+.card.out-r{transform:translateX(120%) rotate(13deg)!important;opacity:0}
+.card.out-l{transform:translateX(-120%) rotate(-13deg)!important;opacity:0}
+.card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.25,1)}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg);background:var(--sheet-back)}
+.face::before{content:"";position:absolute;top:0;bottom:0;left:46px;width:1.5px;background:var(--tape);opacity:.55}
+.card.lean-r .face{border-color:var(--good);box-shadow:0 0 0 2px var(--good),var(--shadow)}
+.card.lean-l .face{border-color:var(--again);box-shadow:0 0 0 2px var(--again),var(--shadow)}
+.margin{position:absolute;left:0;top:22px;width:46px;text-align:center;font:italic 400 22px/1 var(--display);color:var(--tape-ink)}
+.face-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:22px 22px 34px 64px;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+.where{margin:0;font-size:13px;color:var(--ink-2);letter-spacing:.02em}
+.q{margin:auto 0;font:400 clamp(21px,3.6vw,26px)/1.34 var(--display);text-wrap:balance}
+.kind{margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tape-ink)}
+.scratch{width:100%;min-height:96px;resize:vertical;font:400 16px/1.45 var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:10px 12px}
+.q-again{margin:0;padding-bottom:12px;border-bottom:1px solid var(--rule);font:italic 400 15px/1.45 var(--display);color:var(--ink-2)}
+.a{font-size:18px;line-height:1.5}
+.pts{margin:0;padding-left:1.15em;display:grid;gap:9px;list-style:disc}
+.pts li::marker{color:var(--tape-ink)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:11px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);gap:6px}
+.steps li::before{content:counter(s);font-weight:700;color:var(--tape-ink);font-variant-numeric:tabular-nums}
+.steps.alpha li::before{content:"(" counter(s,lower-alpha) ")"}
+.steps li.hid{border-bottom:1px dashed var(--rule)}
+.steps li.hid .tx{visibility:hidden}
+.steps li.show .tx{animation:rise .32s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.note{margin:0;padding:10px 12px;background:var(--paper);border-radius:4px;font-size:16px}
+.ref{margin:0;font-size:13px;letter-spacing:.03em;color:var(--ink-2)}
+.back.pending .note,.back.pending .ref{visibility:hidden}
+.yours{border-bottom:1px solid var(--rule);padding-bottom:12px;display:grid;gap:4px}
+.yours span{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.yours p{margin:0;white-space:pre-wrap;color:var(--ink-2)}
+
+.s-ctrl{display:flex;justify-content:center;gap:12px;padding:0 16px;width:100%;max-width:640px;margin:0 auto}
+.s-ctrl .btn{flex:1;min-height:54px}
+.s-ctrl kbd{font:400 12px/1 var(--body);opacity:.7;border:1px solid currentColor;border-radius:3px;padding:3px 5px}
+.s-hint{margin:0;padding:10px 16px 16px;text-align:center;font-size:13px;color:var(--ink-2)}
+.s-hint .k{display:none}
+@media (hover:hover) and (pointer:fine){.s-hint .t{display:none}.s-hint .k{display:inline}}
+@media (hover:none),(pointer:coarse){.s-ctrl kbd{display:none}}
+
+/* ---------- summary and notes ---------- */
+.sheet-head{padding:30px 0 8px;display:grid;gap:12px}
+.sheet-head h1{font-size:clamp(28px,6vw,38px)}
+.crumb{font-size:15px;font-weight:700;text-decoration:none;padding:8px 0;justify-self:start}
+.items{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid var(--ink)}
+.item{display:grid;gap:10px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.item h3{margin:0;font:700 18px/1.38 var(--display);display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
+.dot{width:10px;height:10px;border-radius:1px;display:inline-block;transform:translateY(-1px)}
+.item .a{font-size:17px}
+.state{margin:60px 0;color:var(--ink-2)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<main id="v-index" class="view on">
+  <div class="tape"></div>
+  <div class="wrap" id="index-body"><p class="state">Loading the cards…</p></div>
+</main>
+
+<section id="v-study" class="view" aria-label="Study">
+  <header class="s-head">
+    <a class="s-back" href="#index">← Index</a>
+    <p class="s-title" id="s-title"></p>
+    <button class="toggle" id="write-toggle" type="button" aria-pressed="false">Write first</button>
+  </header>
+  <div class="s-prog">
+    <div class="s-line"><i id="s-fill"></i></div>
+    <div class="s-meta"><span id="s-count"></span><span class="rep" id="s-rep"></span></div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="s-ctrl">
+    <button class="btn primary" id="b-turn" type="button"><span id="b-turn-label">Turn over</span> <kbd>space</kbd></button>
+    <button class="btn again" id="b-again" type="button" hidden><kbd>←</kbd> Again</button>
+    <button class="btn good" id="b-know" type="button" hidden>Knew it <kbd>→</kbd></button>
+  </div>
+  <p class="s-hint"><span class="t">Tap the card to turn it. Swipe left for again, right for knew it.</span><span class="k">Space turns the card and shows the next step.</span></p>
+</section>
+
+<section id="v-summary" class="view" aria-label="Round finished">
+  <div class="tape"></div>
+  <div class="wrap" id="summary-body"></div>
+</section>
+
+<section id="v-notes" class="view" aria-label="Chapter notes">
+  <div class="tape"></div>
+  <div class="wrap" id="notes-body"></div>
+</section>
+
+<script>
+(() => {
+'use strict';
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Card text allows **bold**, *italic* (case names) and line breaks. */
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- storage (this browser only) ---------- */
+const KEY = {p: 'sqe-flk2:progress:v1', f: 'sqe-flk2:prefs:v1', s: 'sqe-flk2:session:v1', l: 'sqe-flk2:last:v1'};
+const mem = {};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : (k in mem ? mem[k] : d); } catch (e) { return k in mem ? mem[k] : d; } },
+  set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+/* progress[id]: 1 = to repeat, 2 = known once, 3 = solid. Absent = not seen. */
+let progress = store.get(KEY.p, {}) || {};
+const prefs = Object.assign({order: 'book', write: false}, store.get(KEY.f, {}) || {});
+const st = id => progress[id] || 0;
+
+/* ---------- data ---------- */
+const D = {subjects: [], subs: {}, chapters: {}, cards: {}, order: [], pos: {}};
+const getJSON = async p => { const r = await fetch(p, {cache: 'no-cache'}); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
+
+async function load() {
+  const idx = await getJSON('data/index.json');
+  const files = await Promise.all(idx.subjects.map(s => getJSON('data/' + s.file)));
+  idx.subjects.forEach((meta, i) => {
+    const sub = {id: meta.id, title: meta.title || files[i].title, sample: !!meta.sample, chapters: []};
+    (files[i].chapters || []).forEach((raw, j) => {
+      const ch = {id: raw.id, n: raw.n != null ? raw.n : j + 1, title: raw.title, sub, cards: []};
+      (raw.cards || []).forEach(c => {
+        if (!c || !c.id || !c.q || D.cards[c.id]) return;
+        const card = Object.assign({}, c, {ch});
+        if (card.type === 'steps' && !(card.steps && card.steps.length)) card.type = 'qa';
+        ch.cards.push(card); D.cards[card.id] = card; D.pos[card.id] = D.order.length; D.order.push(card.id);
+      });
+      if (ch.cards.length) { sub.chapters.push(ch); D.chapters[ch.id] = ch; }
+    });
+    if (sub.chapters.length) { D.subjects.push(sub); D.subs[sub.id] = sub; }
+  });
+}
+
+const subIds = sub => sub.chapters.flatMap(ch => ch.cards.map(c => c.id));
+function tally(ids) { const t = [0, 0, 0, 0]; ids.forEach(id => t[st(id)]++); return t; }
+function bar(t) {
+  const n = (t[0] + t[1] + t[2] + t[3]) || 1;
+  const label = `${t[3]} solid, ${t[2]} known once, ${t[1]} to repeat, ${t[0]} not seen`;
+  return `<span class="bar" role="img" aria-label="${label}">` + [3, 2, 1].map(k => t[k] ? `<i class="b${k}" style="width:${t[k] / n * 100}%"></i>` : '').join('') + '</span>';
+}
+
+/* ---------- what a study round covers ---------- */
+function scopeInfo(scope) {
+  if (scope === 'all') return {ids: D.order.slice(), title: 'Every card'};
+  if (scope === 'missed') return {ids: D.order.filter(id => st(id) === 1), title: 'Cards to repeat'};
+  if (scope === 'again') { const l = store.get(KEY.l, null); return {ids: ((l && l.missed) || []).filter(id => D.cards[id]), title: 'Repeat round'}; }
+  const kind = scope.slice(0, 2), id = scope.slice(2);
+  if (kind === 'c-' && D.chapters[id]) { const ch = D.chapters[id]; return {ids: ch.cards.map(c => c.id), title: `${ch.sub.title} · ${ch.n} ${ch.title}`, ch}; }
+  if (kind === 's-' && D.subs[id]) return {ids: subIds(D.subs[id]), title: D.subs[id].title};
+  if (kind === 'w-' && D.subs[id]) return {ids: subIds(D.subs[id]).filter(x => st(x) < 2), title: `${D.subs[id].title} · new and weak`};
+  return null;
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ---------- views ---------- */
+function show(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
+  const v = $('#v-' + name); if (v && name !== 'study') v.scrollTop = 0;
+}
+function go(h) { if (location.hash === '#' + h) route(); else location.hash = h; }
+function route() {
+  const h = location.hash.replace(/^#/, '') || 'index';
+  if (h.startsWith('study-')) return openStudy(h.slice(6));
+  if (h.startsWith('notes-') && D.chapters[h.slice(6)]) return openNotes(D.chapters[h.slice(6)]);
+  if (h === 'summary' && store.get(KEY.l, null)) return openSummary();
+  renderIndex(); show('index');
+}
+
+/* ---------- index ---------- */
+let confirmReset = false;
+function renderIndex() {
+  const t = tally(D.order), total = D.order.length;
+  const saved = store.get(KEY.s, null);
+  const resume = saved && saved.queue && saved.queue.length && Object.keys(saved.first || {}).length && scopeInfo(saved.scope) ? saved : null;
+  const first = D.subjects[0] && D.subjects[0].chapters[0];
+  const started = total - t[0] > 0;
+  let h = `<header class="mast">
+    <p class="eyebrow">SQE1 · FLK2</p>
+    <h1>Revision cards</h1>
+    <p class="lede">${plural(total, 'card', 'cards')} in book order. Turn each one over, say whether you knew it, and the ones you missed come back until they stick.</p>
+    ${bar(t)}
+    <ul class="legend">
+      <li><i class="b3"></i><span><b>${t[3]}</b> solid</span></li>
+      <li><i class="b2"></i><span><b>${t[2]}</b> known once</span></li>
+      <li><i class="b1"></i><span><b>${t[1]}</b> to repeat</span></li>
+      <li><i class="b0"></i><span><b>${t[0]}</b> not seen</span></li>
+    </ul>
+  </header>
+  <div class="go">`;
+  if (resume) h += `<a class="btn primary" href="#study-${esc(resume.scope)}">Carry on <small>${esc(resume.title)} · card ${Math.min(resume.done + 1, resume.total)} of ${resume.total}</small></a>`;
+  else if (!started && first) h += `<a class="btn primary" href="#study-c-${esc(first.id)}">Start with chapter ${esc(first.n)}</a>`;
+  if (t[1]) h += `<a class="btn ${resume || !started ? 'again' : 'primary'}" href="#study-missed">Repeat the ${plural(t[1], 'card', 'cards')} you missed</a>`;
+  h += `</div>
+  <div class="prefs"><span id="order-label">Card order</span>
+    <span class="seg" role="group" aria-labelledby="order-label">
+      <button type="button" data-order="book" aria-pressed="${prefs.order === 'book'}">Book order</button>
+      <button type="button" data-order="shuffle" aria-pressed="${prefs.order === 'shuffle'}">Shuffled</button>
+    </span>
+  </div>`;
+  if (D.subjects.some(s => s.sample)) h += `<p class="sample-note"><strong>Sample cards.</strong> The subjects marked sample are placeholders written from general knowledge. They are replaced once the cards from the course books are added.</p>`;
+  D.subjects.forEach(sub => {
+    const ids = subIds(sub), weak = ids.filter(x => st(x) < 2).length;
+    h += `<section class="subject" aria-labelledby="h-${esc(sub.id)}">
+      <div class="sub-head">
+        <h2 id="h-${esc(sub.id)}">${esc(sub.title)}${sub.sample ? ' <span class="pill">Sample</span>' : ''}</h2>
+        <a class="link" href="#study-s-${esc(sub.id)}">Study all ${ids.length}</a>
+        ${weak && weak < ids.length ? `<a class="link" href="#study-w-${esc(sub.id)}">New and weak (${weak})</a>` : ''}
+      </div>
+      <ol class="chs">` + sub.chapters.map(ch => {
+        const ct = tally(ch.cards.map(c => c.id));
+        return `<li class="ch">
+          <span class="ch-n">${esc(ch.n)}</span>
+          <a class="ch-t" href="#study-c-${esc(ch.id)}">${esc(ch.title)}</a>
+          ${bar(ct)}
+          <span class="ch-c">${ct[2] + ct[3]} of ${ch.cards.length}</span>
+          <a class="ch-r" href="#notes-${esc(ch.id)}" aria-label="Read chapter ${esc(ch.n)} as notes">Notes</a>
+        </li>`;
+      }).join('') + `</ol></section>`;
+  });
+  h += `<footer class="foot">
+    <p>Your progress is kept in this browser on this device.</p>
+    ${confirmReset
+      ? `<div class="confirm"><span>Clear the progress on every card?</span><button class="btn again" type="button" data-reset="yes">Clear progress</button><button class="btn line" type="button" data-reset="no">Keep it</button></div>`
+      : `<div><button class="textbtn" type="button" data-reset="ask">Reset progress</button></div>`}
+  </footer>`;
+  $('#index-body').innerHTML = h;
+}
+$('#index-body').addEventListener('click', e => {
+  const o = e.target.closest('[data-order]');
+  if (o) { prefs.order = o.dataset.order; store.set(KEY.f, prefs); store.set(KEY.s, null); renderIndex(); return; }
+  const r = e.target.closest('[data-reset]');
+  if (r) {
+    if (r.dataset.reset === 'ask') confirmReset = true;
+    else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); } confirmReset = false; }
+    renderIndex();
+  }
+});
+
+/* ---------- study ---------- */
+let session = null, flipped = false, revealed = 0, busy = false;
+const stage = $('#stage');
+const cur = () => session && D.cards[session.queue[0]];
+const saveSession = () => store.set(KEY.s, session);
+const gradable = () => { const c = cur(); return !!c && flipped && (c.type !== 'steps' || revealed >= c.steps.length); };
+
+function openStudy(scope) {
+  const info = scopeInfo(scope);
+  if (!info || !info.ids.length) { location.replace('#index'); return; }
+  const saved = store.get(KEY.s, null);
+  if (saved && saved.scope === scope && saved.queue && saved.queue.length && saved.queue.every(id => D.cards[id])) session = saved;
+  else {
+    const ids = info.ids.slice();
+    if (prefs.order === 'shuffle') shuffle(ids);
+    session = {scope, title: info.title, queue: ids, total: ids.length, done: 0, first: {}};
+    saveSession();
+  }
+  busy = false;
+  $('#s-title').textContent = session.title;
+  $('#write-toggle').setAttribute('aria-pressed', String(!!prefs.write));
+  show('study'); renderCard();
+}
+
+function answerHTML(c, hideSteps) {
+  let h = '';
+  if (c.a) h += `<div class="a">${fmt(c.a)}</div>`;
+  if (c.points && c.points.length) h += `<ul class="pts">${c.points.map(p => `<li>${fmt(p)}</li>`).join('')}</ul>`;
+  if (c.steps && c.steps.length) h += `<ol class="steps${c.marker === 'alpha' ? ' alpha' : ''}">${c.steps.map(s => `<li${hideSteps ? ' class="hid"' : ''}><span class="tx">${fmt(s)}</span></li>`).join('')}</ol>`;
+  if (c.note) h += `<p class="note">${fmt(c.note)}</p>`;
+  if (c.ref) h += `<p class="ref">${fmt(c.ref)}</p>`;
+  return h;
+}
+
+function renderCard() {
+  const c = cur(); if (!c) return;
+  flipped = false; revealed = 0;
+  const steps = c.type === 'steps';
+  stage.innerHTML = `<div class="pile" data-left="${Math.min(session.queue.length, 3)}">
+    <div class="card enter" id="card">
+      <div class="card-inner">
+        <div class="face front">
+          <span class="margin" aria-hidden="true">Q</span>
+          <div class="face-body">
+            <p class="where">${esc(c.ch.sub.title)} · ${esc(c.ch.n)} ${esc(c.ch.title)}</p>
+            <div class="q">${fmt(c.q)}</div>
+            ${steps ? `<p class="kind">${c.marker === 'alpha' ? plural(c.steps.length, 'item', 'items') : plural(c.steps.length, 'step', 'steps')} to recall</p>` : ''}
+            ${prefs.write ? `<textarea class="scratch" id="scratch" aria-label="Your answer" placeholder="Write what you remember, then turn the card."></textarea>` : ''}
+          </div>
+        </div>
+        <div class="face back${steps ? ' pending' : ''}" inert>
+          <span class="margin" aria-hidden="true">A</span>
+          <div class="face-body">
+            <p class="q-again">${fmt(c.q)}</p>
+            <div class="yours" id="yours" hidden><span>You wrote</span><p></p></div>
+            ${answerHTML(c, steps)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  const pct = session.total ? session.done / session.total * 100 : 0;
+  $('#s-fill').style.width = pct + '%';
+  $('#s-count').textContent = `Card ${Math.min(session.done + 1, session.total)} of ${session.total}`;
+  const rep = session.queue.filter(id => session.first[id] === false).length;
+  $('#s-rep').textContent = rep ? `${rep} to repeat` : '';
+  controls();
+}
+
+function controls() {
+  const c = cur(); if (!c) return;
+  const g = gradable();
+  $('#b-turn').hidden = g; $('#b-again').hidden = !g; $('#b-know').hidden = !g;
+  if (!g) $('#b-turn-label').textContent = !flipped ? 'Turn over' : `Show ${c.marker === 'alpha' ? 'item' : 'step'} ${revealed + 1} of ${c.steps.length}`;
+}
+
+function advance() {
+  const c = cur(); if (!c || busy) return;
+  const card = $('#card'); if (!card) return;
+  if (!flipped) {
+    flipped = true;
+    card.classList.add('flipped');
+    $('.front', card).inert = true; $('.back', card).inert = false;
+    const ta = $('#scratch');
+    if (ta) { ta.blur(); if (ta.value.trim()) { $('#yours').hidden = false; $('#yours p').textContent = ta.value.trim(); } }
+  } else if (c.type === 'steps' && revealed < c.steps.length) {
+    const li = card.querySelectorAll('.back .steps li')[revealed];
+    if (li) { li.classList.remove('hid'); li.classList.add('show'); li.scrollIntoView({block: 'nearest', behavior: reduced ? 'auto' : 'smooth'}); }
+    revealed++;
+    if (revealed >= c.steps.length) { const b = $('.back', card); b.classList.remove('pending'); }
+  }
+  controls();
+}
+
+function grade(known) {
+  if (busy || !gradable()) return;
+  busy = true;
+  const id = session.queue.shift();
+  if (!(id in session.first)) session.first[id] = known;
+  if (known) {
+    session.done++;
+    progress[id] = session.first[id] ? (st(id) >= 2 ? 3 : 2) : 1;
+  } else {
+    progress[id] = 1;
+    session.queue.splice(Math.min(3, session.queue.length), 0, id);
+  }
+  store.set(KEY.p, progress);
+  const card = $('#card');
+  const next = () => { busy = false; if (session.queue.length) { saveSession(); renderCard(); } else endSession(); };
+  if (reduced || !card) return next();
+  card.classList.remove('drag');
+  card.classList.add(known ? 'out-r' : 'out-l');
+  setTimeout(next, 230);
+}
+
+function endSession() {
+  const missed = Object.keys(session.first).filter(id => !session.first[id]).sort((a, b) => D.pos[a] - D.pos[b]);
+  store.set(KEY.l, {scope: session.scope, title: session.title, total: session.total, missed});
+  store.set(KEY.s, null); session = null;
+  go('summary');
+}
+
+$('#b-turn').addEventListener('click', advance);
+$('#b-again').addEventListener('click', () => grade(false));
+$('#b-know').addEventListener('click', () => grade(true));
+$('#write-toggle').addEventListener('click', () => {
+  prefs.write = !prefs.write; store.set(KEY.f, prefs);
+  $('#write-toggle').setAttribute('aria-pressed', String(prefs.write));
+  if (!flipped && !busy) renderCard();
+});
+
+/* Tap turns the card; once it can be marked, a sideways drag marks it. */
+let drag = null;
+stage.addEventListener('pointerdown', e => {
+  const card = e.target.closest('.card');
+  if (!card || busy || e.button || e.target.closest('textarea,a,button')) return;
+  drag = {x: e.clientX, y: e.clientY, on: false, card, pid: e.pointerId};
+});
+stage.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.pid) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.on) {
+    if (!(Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2 && gradable())) return;
+    drag.on = true; drag.card.classList.add('drag');
+    try { drag.card.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+  drag.card.style.transform = `translateX(${dx}px) rotate(${dx / 26}deg)`;
+  drag.card.classList.toggle('lean-r', dx > 40);
+  drag.card.classList.toggle('lean-l', dx < -40);
+});
+function endDrag(e, cancelled) {
+  if (!drag || e.pointerId !== drag.pid) return;
+  const d = drag; drag = null;
+  const dx = e.clientX - d.x, dy = e.clientY - d.y;
+  if (d.on) {
+    d.card.classList.remove('drag');
+    if (!cancelled && Math.abs(dx) > 90) return grade(dx > 0);
+    d.card.style.transform = ''; d.card.classList.remove('lean-r', 'lean-l');
+  } else if (!cancelled && Math.abs(dx) < 8 && Math.abs(dy) < 8 && !String(window.getSelection && window.getSelection()).trim()) advance();
+}
+stage.addEventListener('pointerup', e => endDrag(e, false));
+stage.addEventListener('pointercancel', e => endDrag(e, true));
+
+document.addEventListener('keydown', e => {
+  if (!$('#v-study').classList.contains('on') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape') { go('index'); return; }
+  if (e.target.closest && e.target.closest('textarea,input')) return;
+  if (e.key === ' ' || e.key === 'Enter') {
+    if (e.target.closest && e.target.closest('button,a')) return;
+    e.preventDefault(); advance();
+  } else if (e.key === 'ArrowLeft' || e.key === '1') { if (gradable()) { e.preventDefault(); grade(false); } }
+  else if (e.key === 'ArrowRight' || e.key === '2') { if (gradable()) { e.preventDefault(); grade(true); } }
+});
+
+/* ---------- summary ---------- */
+const DOT = ['b0', 'b1', 'b2', 'b3'], DOT_LABEL = ['Not seen', 'To repeat', 'Known once', 'Solid'];
+function itemHTML(c) {
+  return `<li class="item"><h3><span class="dot ${DOT[st(c.id)]}" role="img" aria-label="${DOT_LABEL[st(c.id)]}"></span><span>${fmt(c.q)}</span></h3>${answerHTML(c, false)}</li>`;
+}
+function nextChapter(ch) {
+  const all = D.subjects.flatMap(s => s.chapters); const i = all.indexOf(ch);
+  return i >= 0 && all[i + 1] ? all[i + 1] : null;
+}
+function openSummary() {
+  const l = store.get(KEY.l, null);
+  const missed = l.missed.filter(id => D.cards[id]), known = l.total - missed.length;
+  const info = scopeInfo(l.scope), nx = info && info.ch ? nextChapter(info.ch) : null;
+  let h = `<header class="sheet-head">
+    <p class="eyebrow">Round finished · ${esc(l.title)}</p>
+    <h1>${missed.length ? `${known} of ${l.total} known first time` : (l.total === 1 ? 'Known first time' : `All ${l.total} known first time`)}</h1>
+    <p class="lede">${missed.length ? `${plural(missed.length, 'card', 'cards')} went back in the pile until you got ${missed.length === 1 ? 'it' : 'them'}. ${missed.length === 1 ? 'It is' : 'They are'} listed below and marked to repeat.` : 'Nothing went back in the pile.'}</p>
+  </header><div class="go">`;
+  if (missed.length) h += `<a class="btn primary" href="#study-again">Repeat ${missed.length === 1 ? 'that card' : `those ${missed.length} cards`}</a>`;
+  if (nx) h += `<a class="btn ${missed.length ? 'line' : 'primary'}" href="#study-c-${esc(nx.id)}">Next: ${esc(nx.n)} ${esc(nx.title)}</a>`;
+  h += `<a class="btn line" href="#index">Back to the index</a></div>`;
+  if (missed.length) h += `<ol class="items">${missed.map(id => itemHTML(D.cards[id])).join('')}</ol>`;
+  $('#summary-body').innerHTML = h;
+  show('summary');
+}
+
+/* ---------- chapter as notes ---------- */
+function openNotes(ch) {
+  $('#notes-body').innerHTML = `<header class="sheet-head">
+    <a class="crumb" href="#index">← Index</a>
+    <p class="eyebrow">${esc(ch.sub.title)} · chapter ${esc(ch.n)}</p>
+    <h1>${esc(ch.title)}</h1>
+  </header>
+  <div class="go"><a class="btn primary" href="#study-c-${esc(ch.id)}">Study these ${plural(ch.cards.length, 'card', 'cards')}</a></div>
+  <ol class="items">${ch.cards.map(itemHTML).join('')}</ol>`;
+  show('notes');
+}
+
+/* ---------- start ---------- */
+window.addEventListener('hashchange', route);
+load().then(route).catch(err => {
+  $('#index-body').innerHTML = `<p class="state">The cards did not load. Check the connection and reload the page.</p>`;
+  console.error(err);
+});
+})();
+</script>
+</body>
+</html>
