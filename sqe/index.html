@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1830'/%3E%3Crect x='6' y='8' width='20' height='16' rx='2' fill='%23fcecab'/%3E%3Crect x='11' y='8' width='1.6' height='16' fill='%23d4477c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
   /* Plan: a desk at night. Deep navy desk, pale ink text, tape pink as the only accent on it. The cards are paper
@@ -176,7 +176,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .ref{margin:0;font-size:13px;letter-spacing:.03em;color:var(--t2)}
 .rows{display:grid;gap:6px;font-variant-numeric:tabular-nums}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
-.row b{font-weight:400;white-space:nowrap}
+.row b{font-weight:400;text-align:right}
 .row.tot{border-top:1.5px solid var(--t);padding-top:6px;font-weight:700}
 .row.tot b{font-weight:700}
 .back.pending .note,.back.pending .ref,.back.pending .rows{visibility:hidden}
@@ -211,6 +211,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .btn.cta>span{max-width:100%}
 .btn.cta{gap:2px;padding-top:11px;padding-bottom:12px}
 .btn.cta>span{margin-bottom:2px}
+.btn.cta small:last-child{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;text-wrap:balance;line-height:1.3}
 .go-2 .btn{padding-inline:10px;gap:8px}
 @media (max-width:379px){.go-2 .btn{font-size:15px}}
 
@@ -497,7 +498,8 @@ a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Card text allows **bold**, *italic* (case names) and line breaks. */
-const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
+const glue = s => s.replace(/\b(ss?|rr?|paras?|regs?|arts?|cl|Sch|Pt|Part|CPR|PD|Code [A-H]) (?=\d)/g, '$1\u00a0').replace(/(£[\d,.]+) (?=(?:million|billion|m|bn|k)\b)/g, '$1\u00a0');
+const fmt = s => glue(esc(s)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
 const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -531,19 +533,34 @@ const roundSize = n => n <= ROUND + 5 ? n : ROUND;   // how many of n cards one 
 /* order: every card in book order. core: the cards counted in the bars and served first (p 1); a chapter's extra
    cards (p 2) are further detail, offered once its core cards have been seen. */
 const D = {subjects: [], subs: {}, chapters: {}, cards: {}, order: [], core: [], pos: {}};
-const getJSON = async p => { const r = await fetch(p, {cache: 'no-cache'}); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
+/* Fresh from the network when it answers; the browser's stored copy when it does not (train, lift, weak signal). */
+const getJSON = async p => {
+  for (const cache of ['no-cache', 'force-cache']) {
+    try { const r = await fetch(p, {cache}); if (r.ok) return await r.json(); } catch (e) {}
+  }
+  throw new Error(p + ' did not load');
+};
 
 async function load() {
   const idx = await getJSON('data/index.json');
-  const files = await Promise.all(idx.subjects.map(s => getJSON('data/' + s.file)));
+  /* One subject file that fails or does not parse costs that subject, not the whole app. */
+  const files = await Promise.all(idx.subjects.map(s => getJSON('data/' + s.file).catch(e => { console.error(e); return null; })));
+  if (!files.some(Boolean)) throw new Error('no deck loaded');
+  const list = v => Array.isArray(v) ? v.filter(x => x != null && x !== '').map(String) : v == null || v === '' ? [] : [String(v)];
   idx.subjects.forEach((meta, i) => {
-    const sub = {id: meta.id, title: meta.title || files[i].title, sample: !!meta.sample, chapters: []};
-    (files[i].chapters || []).forEach((raw, j) => {
+    if (!files[i]) return;
+    const sub = {id: meta.id, file: meta.file, title: meta.title || files[i].title, sample: !!meta.sample, chapters: []};
+    (Array.isArray(files[i].chapters) ? files[i].chapters : []).forEach((raw, j) => {
+      if (!raw || !raw.id) return;
       const ch = {id: raw.id, n: raw.n != null ? raw.n : j + 1, title: raw.title, sub, cards: [], core: [], extra: []};
-      (raw.cards || []).forEach(c => {
+      (Array.isArray(raw.cards) ? raw.cards : []).forEach(c => {
         if (!c || !c.id || !c.q || D.cards[c.id]) return;
-        const card = Object.assign({}, c, {ch});
-        if (card.type === 'steps' && !(card.steps && card.steps.length)) card.type = 'qa';
+        /* Whatever the file holds, a card reaches the screen as strings and lists. */
+        const card = Object.assign({}, c, {id: String(c.id), q: String(c.q), ch, points: list(c.points), steps: list(c.steps)});
+        if (c.a != null) card.a = Array.isArray(c.a) ? c.a.join('\n') : String(c.a);
+        card.rows = Array.isArray(c.rows) ? c.rows.filter(r => Array.isArray(r) && r.length).map(r => [r[0], r.length > 1 ? r[1] : '']) : [];
+        if (!card.a && !card.points.length && !card.steps.length && !card.rows.length) return;   // a question with no answer is not a card
+        if (card.type !== 'steps' || !card.steps.length) card.type = 'qa';
         ch.cards.push(card); D.cards[card.id] = card; D.pos[card.id] = D.order.length; D.order.push(card.id);
         (card.p === 2 ? ch.extra : ch.core).push(card.id);
       });
@@ -654,6 +671,7 @@ function route() {
   if (h === 'summary' && store.get(KEY.l, null)) return openSummary();
   if (h === 'trophies') return openTrophies();
   renderMenu(); show('menu');
+  if (typeof freshen === 'function' && pageTag) freshen();
 }
 
 /* ---------- menu ---------- */
@@ -662,9 +680,16 @@ const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M1
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ROTATE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 5 15.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SHUFFLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.6 0 2.8-1 3.9-2.4M21 7h-3.5c-1.6 0-2.8 1-3.9 2.4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function resumable() {
+function savedSession() {
   const s = store.get(KEY.s, null);
-  return s && s.queue && s.queue.length && Object.keys(s.first || {}).length && scopeInfo(s.scope) ? s : null;
+  if (!s || !Array.isArray(s.queue)) return null;
+  const q = s.queue.filter(id => D.cards[id]);
+  if (q.length !== s.queue.length) { s.queue = q; s.total = (s.done || 0) + new Set(q).size; }
+  return q.length ? s : null;
+}
+function resumable() {
+  const s = savedSession();
+  return s && Object.keys(s.first || {}).length && scopeInfo(s.scope) ? s : null;
 }
 let confirmReset = false;
 /* The chapter the main button leads to: the one last studied while it has unseen cards, else the next that has. */
@@ -759,8 +784,8 @@ const stepsPending = () => { const c = cur(); return !!c && c.type === 'steps' &
 const gradable = () => !!cur() && seen && !stepsPending();
 
 function openStudy(scope) {
-  const saved = dealNew ? null : store.get(KEY.s, null); dealNew = false;
-  if (saved && saved.scope === scope && saved.queue && saved.queue.length && saved.queue.every(id => D.cards[id])) session = saved;
+  const saved = dealNew ? null : savedSession(); dealNew = false;
+  if (saved && saved.scope === scope) session = saved;
   else {
     const info = scopeInfo(scope);
     if (!info || !info.ids.length) { nav('menu', true); return; }
@@ -783,12 +808,18 @@ function answerHTML(c, hideSteps, where) {
   if (c.steps && c.steps.length) h += `<ol class="steps${c.marker === 'alpha' ? ' alpha' : ''}">${c.steps.map((s, i) => `<li${hideSteps ? ` class="hid${i ? '' : ' next'}"` : ''}><span class="tx">${fmt(s)}</span>${hideSteps ? '<span class="ph">Tap to show</span>' : ''}</li>`).join('')}</ol>`;
   if (c.rows && c.rows.length) h += `<div class="rows">${c.rows.map(r => { const tot = String(r[0]).charAt(0) === '='; return `<div class="row${tot ? ' tot' : ''}"><span>${fmt(tot ? String(r[0]).slice(1) : r[0])}</span><b>${fmt(r[1])}</b></div>`; }).join('')}</div>`;
   if (c.note) h += `<p class="note">${fmt(c.note)}</p>`;
-  const foot = [where ? `${c.ch.sub.title} · ${chName(c.ch)}` : '', c.sec ? '§ ' + c.sec : '', c.ref || ''].filter(Boolean);
+  const numbered = c.sec && String(c.sec).split('.')[0] === String(c.ch.n);
+  const foot = [where ? c.ch.sub.title + (numbered ? '' : ' · ' + chName(c.ch)) : '', c.sec ? '§ ' + c.sec : '', c.ref || ''].filter(Boolean);
   if (foot.length) h += `<p class="ref">${foot.map(fmt).join(' · ')}</p>`;
   return h;
 }
 
+/* A card that cannot be drawn is left out of the round instead of freezing it. */
 function renderCard() {
+  try { drawCard(); }
+  catch (e) { console.error(e); session.queue = session.queue.filter(id => id !== session.queue[0]); session.total = session.done + new Set(session.queue).size; if (session.queue.length) renderCard(); else endSession(); }
+}
+function drawCard() {
   const c = cur(); if (!c) return;
   side = 'q'; seen = false; revealed = 0;
   const steps = c.type === 'steps';
@@ -1318,10 +1349,14 @@ function keepOffline(files) {
 }
 /* An app left open in the background would go on showing the version it was opened with. Each time it comes back
    to the front on the menu, ask the server whether the page has changed, and reload if it has. */
-let pageTag = null;
-const serverTag = () => fetch('./', {method: 'HEAD', cache: 'no-store'}).then(r => r.ok ? (r.headers.get('etag') || r.headers.get('last-modified') || '').replace(/^W\/|"/g, '') : '').catch(() => '');
+let pageTag = null, asked = 0;
+const tagOf = u => fetch(u, {method: 'HEAD', cache: 'no-store'}).then(r => r.ok ? (r.headers.get('etag') || r.headers.get('last-modified') || '').replace(/^W\/|"/g, '') : '');
+/* The page and every card file: a corrected deck is a new version too. */
+const serverTag = () => Promise.all(['./', 'data/index.json'].concat(D.subjects.map(s => 'data/' + s.file)).map(tagOf)).then(t => t.every(Boolean) ? t.join(' ') : '').catch(() => '');
 function freshen() {
   if (document.hidden || location.protocol !== 'https:' || !$('#v-menu').classList.contains('on')) return;
+  if (pageTag && Date.now() - asked < 12e4) return;   // no more than one look every two minutes
+  asked = Date.now();
   serverTag().then(tag => {
     if (!tag) return;
     if (!pageTag || tag === pageTag) { pageTag = tag; return; }
@@ -1332,7 +1367,7 @@ function freshen() {
   });
 }
 document.addEventListener('visibilitychange', freshen);
-load().then(() => { route(); freshen(); keepOffline(['data/index.json'].concat(D.subjects.map(s => 'data/' + s.id + '.json'))); }).catch(err => {
+load().then(() => { route(); freshen(); keepOffline(['data/index.json'].concat(D.subjects.map(s => 'data/' + s.file))); }).catch(err => {
   $('#menu-body').innerHTML = `<p class="state">The cards did not load. Reload the page.</p>`;
   console.error(err);
 });
