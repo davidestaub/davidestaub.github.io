@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 .view{position:absolute;inset:0;overflow-y:auto;display:none}
 .view.on{display:block;animation:viewin .28s ease}
 @keyframes viewin{from{opacity:0;transform:translateY(8px)}}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px 72px}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px 72px}
 .tape{height:8px;background:var(--tape)}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes rise{from{opacity:0;transform:translateY(7px)}}
@@ -58,43 +58,38 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .total .bar{flex:1;height:12px}
 .total-n{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 
-.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:10px;border:1.5px solid transparent;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;text-align:center;transition:transform .09s ease,filter .15s ease}
+/* Everything on the menu is a button: one big next step, two smaller rounds, then a tile per subject or chapter. */
+.go{display:grid;gap:10px;margin-top:22px}
+.go-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 18px;border-radius:12px;border:1.5px solid transparent;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;text-align:center;transition:transform .09s ease,filter .15s ease}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:scale(.97)}
 .btn.primary{background:var(--ink);color:var(--desk)}
 .btn.line{border-color:var(--ink-2);color:var(--ink);background:transparent}
 .btn.good{background:var(--good);color:var(--on-good)}
 .btn.again{border-color:var(--again);color:var(--again);background:transparent}
-.btn small{font-weight:400;font-size:13px;opacity:.8}
+.btn.cta{flex-direction:column;gap:3px;min-height:68px;font-size:19px}
+.btn small{font-weight:400;font-size:14px;opacity:.78;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .btn svg{width:20px;height:20px;flex:none}
 
-.prefs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:22px;font-size:14px;color:var(--ink-2)}
-.seg{display:inline-flex;border:1px solid var(--ink-2);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:transparent;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--ink-2)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--desk);font-weight:700}
-
-.subject{margin-top:38px}
-.sub-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-bottom:9px;border-bottom:2px solid var(--ink)}
-.sub-head h2{margin:0 auto 0 0;font:700 22px/1.25 var(--display);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tiles{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.tile{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px 12px;padding:17px 16px 17px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--rule);text-decoration:none;color:inherit;cursor:pointer;transition:transform .09s ease,background .15s ease,border-color .15s ease}
+.tile:hover{background:#1d2a4c;border-color:#3c4c77}
+.tile:active{transform:scale(.985)}
+.tile-t{font:700 20px/1.25 var(--display);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.tile-n{font-size:14px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile-go{width:18px;height:18px;color:var(--ink-2)}
+.tile .bar{grid-column:1 / -1;height:8px}
+.tile.done .tile-n{color:var(--good)}
+.tile.ch{grid-template-columns:2rem minmax(0,1fr) auto;gap:8px 10px;padding:14px 16px;border-radius:12px}
+.tile.ch .tile-t{font:700 17px/1.3 var(--body)}
+.tile.ch .bar{grid-column:2 / -1;height:6px}
+.tile.ch.up{border-color:var(--tape)}
+.ch-n{color:var(--ink-2);font-weight:700;font-variant-numeric:tabular-nums}
 .pill{font:700 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);border:1px solid currentColor;border-radius:3px;padding:4px 6px}
-.sub-links{display:flex;gap:16px}
-.link{font-weight:700;font-size:15px;color:var(--tape-ink);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
-.chs{list-style:none;margin:0;padding:0}
-.ch{display:grid;grid-template-columns:2rem minmax(0,1fr) 110px 5.2rem auto;grid-template-areas:"n t bar c r";align-items:center;gap:4px 14px;margin:0 -10px;padding:6px 10px;border-bottom:1px solid var(--rule);transition:background .15s ease}
-.ch:hover{background:var(--panel)}
-.ch-n{grid-area:n;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.ch-t{grid-area:t;font-weight:700;text-decoration:none;padding:10px 0}
-.ch-t:hover{color:var(--tape-ink)}
-.ch .bar{grid-area:bar}
-.ch-c{grid-area:c;font-size:13px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ch.done .ch-c{color:var(--good);font-weight:700}
-.ch-r{grid-area:r;font-size:14px;color:var(--ink-2);padding:10px 0 10px 4px}
-@media (max-width:600px){
-  .ch{grid-template-columns:1.7rem minmax(0,1fr) auto;grid-template-areas:"n t r" ". bar c";gap:0 12px;padding:4px 10px 12px}
-}
-.foot{margin-top:44px;font-size:14px;color:var(--ink-2);display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
-.textbtn{border:0;background:none;padding:6px 0;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+.foot{margin-top:40px;font-size:14px;color:var(--ink-2);display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.textbtn{border:0;background:none;padding:10px 0;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .confirm{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .confirm .btn{min-height:40px;font-size:14px;padding:0 14px}
 
@@ -195,7 +190,10 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .sheet-head{padding:30px 0 8px;display:grid;gap:12px}
 .sheet-head h1{font-size:clamp(28px,6vw,38px)}
 .sheet-head .bar{height:12px;margin-top:4px}
-.crumb{font-size:15px;font-weight:700;text-decoration:none;padding:8px 0;justify-self:start}
+.crumb{font-size:15px;font-weight:700;text-decoration:none;padding:10px 12px 10px 0;justify-self:start;color:var(--ink-2)}
+.sec{margin:34px 0 0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.sec+.items{margin-top:10px}
+.more{display:inline-block;margin-top:22px}
 .items{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid var(--ink)}
 .item{display:grid;gap:10px;padding:18px 0;border-bottom:1px solid var(--rule)}
 .item h3{margin:0;font:700 18px/1.38 var(--display);display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
@@ -211,14 +209,19 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 </head>
 <body>
 
-<main id="v-index" class="view on">
+<main id="v-menu" class="view on">
   <div class="tape"></div>
-  <div class="wrap" id="index-body"><p class="state">Loading…</p></div>
+  <div class="wrap" id="menu-body"><p class="state">Loading…</p></div>
 </main>
+
+<section id="v-sub" class="view" aria-label="Subject">
+  <div class="tape"></div>
+  <div class="wrap" id="sub-body"></div>
+</section>
 
 <section id="v-study" class="view" aria-label="Study">
   <header class="s-head">
-    <a class="s-back" href="#index" aria-label="Back to the index">←</a>
+    <a class="s-back" id="s-back" href="#menu" aria-label="Back to the menu">←</a>
     <p class="s-title" id="s-title"></p>
     <button class="s-undo" id="b-undo" type="button" disabled>Undo</button>
   </header>
@@ -257,7 +260,7 @@ const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- storage (this browser only) ---------- */
-const KEY = {p: 'sqe-flk2:progress:v1', f: 'sqe-flk2:prefs:v1', s: 'sqe-flk2:session:v1', l: 'sqe-flk2:last:v1'};
+const KEY = {p: 'sqe-flk2:progress:v1', s: 'sqe-flk2:session:v1', l: 'sqe-flk2:last:v1'};
 const mem = {};
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : (k in mem ? mem[k] : d); } catch (e) { return k in mem ? mem[k] : d; } },
@@ -265,7 +268,6 @@ const store = {
 };
 /* progress[id]: 1 = to repeat, 2 = known once, 3 = solid. Absent = not seen. */
 let progress = store.get(KEY.p, {}) || {};
-const prefs = Object.assign({order: 'book'}, store.get(KEY.f, {}) || {});
 const st = id => progress[id] || 0;
 
 /* ---------- data ---------- */
@@ -300,15 +302,21 @@ function bar(known, total) {
   return `<span class="bar" role="img" aria-label="${known} of ${total} known"><i style="width:${p * 100}%;background-color:${hue(p)}"></i></span>`;
 }
 
-/* ---------- what a study round covers ---------- */
+/* ---------- what a study round covers ----------
+   c-<chapter>  one chapter, in book order        x-<subject>  one subject, shuffled
+   m-<subject>  that subject's missed cards       mix          every card, shuffled
+   missed       every missed card                 again        the cards missed in the round just finished
+   home is where "back" leads; ch is the chapter a "next chapter" button counts from. */
+const chIds = ch => ch.cards.map(c => c.id);
+const allChapters = () => D.subjects.flatMap(s => s.chapters);
 function scopeInfo(scope) {
-  if (scope === 'all') return {ids: D.order.slice(), title: 'Every card'};
-  if (scope === 'missed') return {ids: D.order.filter(id => st(id) === 1), title: 'Cards to repeat'};
-  if (scope === 'again') { const l = store.get(KEY.l, null); return {ids: ((l && l.missed) || []).filter(id => D.cards[id]), title: 'Repeat round'}; }
+  if (scope === 'mix') return {ids: D.order.slice(), title: 'Everything, shuffled', shuffle: true, home: 'menu'};
+  if (scope === 'missed') return {ids: D.order.filter(id => st(id) === 1), title: 'Missed cards', home: 'menu'};
+  if (scope === 'again') { const l = store.get(KEY.l, null) || {}; return {ids: (l.missed || []).filter(id => D.cards[id]), title: l.title || 'Missed cards', home: l.home || 'menu', ch: D.chapters[l.ch]}; }
   const kind = scope.slice(0, 2), id = scope.slice(2);
-  if (kind === 'c-' && D.chapters[id]) { const ch = D.chapters[id]; return {ids: ch.cards.map(c => c.id), title: `${ch.sub.title} · ${ch.n} ${ch.title}`, ch}; }
-  if (kind === 's-' && D.subs[id]) return {ids: subIds(D.subs[id]), title: D.subs[id].title};
-  if (kind === 'w-' && D.subs[id]) return {ids: subIds(D.subs[id]).filter(x => st(x) < 2), title: `${D.subs[id].title} · new and weak`};
+  if (kind === 'c-' && D.chapters[id]) { const ch = D.chapters[id]; return {ids: chIds(ch), title: `${ch.sub.title} · ${ch.n} ${ch.title}`, ch, home: 'sub-' + ch.sub.id}; }
+  if (kind === 'x-' && D.subs[id]) return {ids: subIds(D.subs[id]), title: `${D.subs[id].title}, shuffled`, shuffle: true, home: 'sub-' + id};
+  if (kind === 'm-' && D.subs[id]) return {ids: subIds(D.subs[id]).filter(x => st(x) === 1), title: `${D.subs[id].title} · missed`, home: 'sub-' + id};
   return null;
 }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -320,20 +328,25 @@ function show(name) {
 }
 function go(h) { if (location.hash === '#' + h) route(); else location.hash = h; }
 function route() {
-  const h = location.hash.replace(/^#/, '') || 'index';
+  const h = location.hash.replace(/^#/, '') || 'menu';
   if (h.startsWith('study-')) return openStudy(h.slice(6));
+  if (h.startsWith('sub-') && D.subs[h.slice(4)]) return openSubject(D.subs[h.slice(4)]);
   if (h.startsWith('notes-') && D.chapters[h.slice(6)]) return openNotes(D.chapters[h.slice(6)]);
   if (h === 'summary' && store.get(KEY.l, null)) return openSummary();
-  renderIndex(); show('index');
+  renderMenu(); show('menu');
 }
 
-/* ---------- index ---------- */
+/* ---------- menu ---------- */
+const CHEVRON = '<svg class="tile-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SHUFFLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.6 0 2.8-1 3.9-2.4M21 7h-3.5c-1.6 0-2.8 1-3.9 2.4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function resumable() {
+  const s = store.get(KEY.s, null);
+  return s && s.queue && s.queue.length && Object.keys(s.first || {}).length && scopeInfo(s.scope) ? s : null;
+}
 let confirmReset = false;
-function renderIndex() {
+function renderMenu() {
   const total = D.order.length, known = knownIn(D.order), missed = D.order.filter(id => st(id) === 1).length;
-  const saved = store.get(KEY.s, null);
-  const resume = saved && saved.queue && saved.queue.length && Object.keys(saved.first || {}).length && scopeInfo(saved.scope) ? saved : null;
-  const nextCh = D.subjects.flatMap(s => s.chapters).find(ch => knownIn(ch.cards.map(c => c.id)) < ch.cards.length);
+  const resume = resumable(), nextCh = allChapters().find(ch => knownIn(chIds(ch)) < ch.cards.length);
   const started = D.order.some(id => st(id));
   let h = `<header class="mast">
     <p class="eyebrow">SQE1 · FLK2</p>
@@ -341,51 +354,60 @@ function renderIndex() {
     <div class="total">${bar(known, total)}<span class="total-n">${known}/${total}</span></div>
   </header>
   <div class="go">`;
-  if (resume) h += `<a class="btn primary" href="#study-${esc(resume.scope)}">Carry on <small>${esc(resume.title)} · ${resume.done}/${resume.total}</small></a>`;
-  else if (nextCh) h += `<a class="btn primary" href="#study-c-${esc(nextCh.id)}">${started ? 'Next' : 'Start'} <small>${esc(nextCh.n)} ${esc(nextCh.title)}</small></a>`;
-  if (missed) h += `<a class="btn again" href="#study-missed">Repeat ${missed} missed</a>`;
-  h += `</div>
-  <div class="prefs"><span id="order-label">Order</span>
-    <span class="seg" role="group" aria-labelledby="order-label">
-      <button type="button" data-order="book" aria-pressed="${prefs.order === 'book'}">Book</button>
-      <button type="button" data-order="shuffle" aria-pressed="${prefs.order === 'shuffle'}">Shuffled</button>
-    </span>
-  </div>`;
-  D.subjects.forEach(sub => {
-    const ids = subIds(sub), weak = ids.filter(x => st(x) < 2).length;
-    h += `<section class="subject" aria-labelledby="h-${esc(sub.id)}">
-      <div class="sub-head">
-        <h2 id="h-${esc(sub.id)}">${esc(sub.title)}${sub.sample ? ' <span class="pill">Sample</span>' : ''}</h2>
-        <span class="sub-links"><a class="link" href="#study-s-${esc(sub.id)}">All ${ids.length}</a>${weak && weak < ids.length ? `<a class="link" href="#study-w-${esc(sub.id)}">Not known ${weak}</a>` : ''}</span>
-      </div>
-      <ol class="chs">` + sub.chapters.map(ch => {
-        const n = ch.cards.length, k = knownIn(ch.cards.map(c => c.id)), done = k === n;
-        return `<li class="ch${done ? ' done' : ''}">
-          <span class="ch-n">${esc(ch.n)}</span>
-          <a class="ch-t" href="#study-c-${esc(ch.id)}">${esc(ch.title)}</a>
-          ${bar(k, n)}
-          <span class="ch-c">${done ? '✓ ' : ''}${k}/${n}</span>
-          <a class="ch-r" href="#notes-${esc(ch.id)}" aria-label="Read chapter ${esc(ch.n)} as notes">Notes</a>
-        </li>`;
-      }).join('') + `</ol></section>`;
-  });
-  h += `<footer class="foot">
+  if (resume) h += `<a class="btn primary cta" href="#study-${esc(resume.scope)}"><span>Carry on</span><small>${esc(resume.title)} · ${resume.done}/${resume.total}</small></a>`;
+  else if (nextCh) h += `<a class="btn primary cta" href="#study-c-${esc(nextCh.id)}"><span>${started ? 'Next chapter' : 'Start'}</span><small>${esc(nextCh.sub.title)} · ${esc(nextCh.n)} ${esc(nextCh.title)}</small></a>`;
+  h += `<div class="go-2">
+      ${missed ? `<a class="btn again" href="#study-missed">Repeat ${missed} missed</a>` : ''}
+      <a class="btn line" href="#study-mix">${SHUFFLE}Shuffle all ${total}</a>
+    </div>
+  </div>
+  <ul class="tiles">` + D.subjects.map(sub => {
+    const ids = subIds(sub), k = knownIn(ids), done = k === ids.length;
+    return `<li><a class="tile${done ? ' done' : ''}" href="#sub-${esc(sub.id)}">
+      <span class="tile-t">${esc(sub.title)}${sub.sample ? ' <span class="pill">Sample</span>' : ''}</span>
+      <span class="tile-n">${done ? '✓ ' : ''}${k}/${ids.length}</span>${CHEVRON}
+      ${bar(k, ids.length)}
+    </a></li>`;
+  }).join('') + `</ul>
+  <footer class="foot">
     ${confirmReset
       ? `<div class="confirm"><span>Clear all progress?</span><button class="btn again" type="button" data-reset="yes">Clear</button><button class="btn line" type="button" data-reset="no">Keep</button></div>`
       : `<span>Progress is saved on this device.</span><button class="textbtn" type="button" data-reset="ask">Reset</button>`}
   </footer>`;
-  $('#index-body').innerHTML = h;
+  $('#menu-body').innerHTML = h;
 }
-$('#index-body').addEventListener('click', e => {
-  const o = e.target.closest('[data-order]');
-  if (o) { prefs.order = o.dataset.order; store.set(KEY.f, prefs); store.set(KEY.s, null); renderIndex(); return; }
+$('#menu-body').addEventListener('click', e => {
   const r = e.target.closest('[data-reset]');
-  if (r) {
-    if (r.dataset.reset === 'ask') confirmReset = true;
-    else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); } confirmReset = false; }
-    renderIndex();
-  }
+  if (!r) return;
+  if (r.dataset.reset === 'ask') confirmReset = true;
+  else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); } confirmReset = false; }
+  renderMenu();
 });
+
+/* ---------- one subject: its chapters ---------- */
+function openSubject(sub) {
+  const ids = subIds(sub), known = knownIn(ids), missed = ids.filter(id => st(id) === 1).length;
+  const up = sub.chapters.find(ch => knownIn(chIds(ch)) < ch.cards.length);
+  $('#sub-body').innerHTML = `<header class="sheet-head">
+    <a class="crumb" href="#menu">← Menu</a>
+    <h1>${esc(sub.title)}</h1>
+    <div class="total">${bar(known, ids.length)}<span class="total-n">${known}/${ids.length}</span></div>
+  </header>
+  <div class="go"><div class="go-2">
+    ${missed ? `<a class="btn again" href="#study-m-${esc(sub.id)}">Repeat ${missed} missed</a>` : ''}
+    <a class="btn line" href="#study-x-${esc(sub.id)}">${SHUFFLE}Shuffle all ${ids.length}</a>
+  </div></div>
+  <ol class="tiles">` + sub.chapters.map(ch => {
+    const n = ch.cards.length, k = knownIn(chIds(ch)), done = k === n;
+    return `<li><a class="tile ch${done ? ' done' : ''}${ch === up ? ' up' : ''}" href="#study-c-${esc(ch.id)}">
+      <span class="ch-n">${esc(ch.n)}</span>
+      <span class="tile-t">${esc(ch.title)}</span>
+      <span class="tile-n">${done ? '✓ ' : ''}${k}/${n}</span>
+      ${bar(k, n)}
+    </a></li>`;
+  }).join('') + `</ol>`;
+  show('sub');
+}
 
 /* ---------- study ---------- */
 /* side: which face is up. seen: the answer has been up at least once. revealed: steps shown so far. */
@@ -398,17 +420,18 @@ const gradable = () => !!cur() && seen && !stepsPending();
 
 function openStudy(scope) {
   const info = scopeInfo(scope);
-  if (!info || !info.ids.length) { location.replace('#index'); return; }
+  if (!info || !info.ids.length) { location.replace('#menu'); return; }
   const saved = store.get(KEY.s, null);
   if (saved && saved.scope === scope && saved.queue && saved.queue.length && saved.queue.every(id => D.cards[id])) session = saved;
   else {
     const ids = info.ids.slice();
-    if (prefs.order === 'shuffle') shuffle(ids);
-    session = {scope, title: info.title, queue: ids, total: ids.length, done: 0, first: {}};
+    if (info.shuffle) shuffle(ids);
+    session = {scope, title: info.title, home: info.home, ch: info.ch ? info.ch.id : null, queue: ids, total: ids.length, done: 0, first: {}};
     saveSession();
   }
   busy = false; undo = null;
   $('#s-title').textContent = session.title;
+  $('#s-back').href = '#' + (session.home || 'menu');
   show('study'); renderCard();
 }
 
@@ -550,7 +573,7 @@ function undoLast() {
 
 function endSession() {
   const missed = Object.keys(session.first).filter(id => !session.first[id]).sort((a, b) => D.pos[a] - D.pos[b]);
-  store.set(KEY.l, {scope: session.scope, title: session.title, total: session.total, missed});
+  store.set(KEY.l, {scope: session.scope, title: session.title, home: session.home || 'menu', ch: session.ch || null, total: session.total, missed});
   store.set(KEY.s, null); session = null; undo = null;
   go('summary');
 }
@@ -603,7 +626,7 @@ document.addEventListener('keydown', e => {
   const k = e.key;
   if ((k === 'z' || k === 'Z') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); undoLast(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (k === 'Escape') { go('index'); return; }
+  if (k === 'Escape') { go((session && session.home) || 'menu'); return; }
   if (k === ' ' || k === 'Enter') {
     if (e.target.closest && e.target.closest('button,a')) return;
     e.preventDefault(); primary();
@@ -619,22 +642,23 @@ function itemHTML(c) {
   return `<li class="item"><h3><span class="dot ${DOT[st(c.id)]}" role="img" aria-label="${DOT_LABEL[st(c.id)]}"></span><span>${fmt(c.q)}</span></h3>${answerHTML(c, false)}</li>`;
 }
 function nextChapter(ch) {
-  const all = D.subjects.flatMap(s => s.chapters); const i = all.indexOf(ch);
+  const all = allChapters(), i = all.indexOf(ch);
   return i >= 0 && all[i + 1] ? all[i + 1] : null;
 }
 function openSummary() {
   const l = store.get(KEY.l, null);
   const missed = l.missed.filter(id => D.cards[id]), known = l.total - missed.length;
-  const info = scopeInfo(l.scope), nx = info && info.ch ? nextChapter(info.ch) : null;
+  const ch = D.chapters[l.ch], nx = ch ? nextChapter(ch) : null;
   let h = `<header class="sheet-head">
     <p class="eyebrow">${esc(l.title)}</p>
     <h1>${known} of ${l.total} first time</h1>
     ${bar(known, l.total)}
   </header><div class="go">`;
   if (missed.length) h += `<a class="btn primary" href="#study-again">Repeat ${missed.length} missed</a>`;
-  if (nx) h += `<a class="btn ${missed.length ? 'line' : 'primary'}" href="#study-c-${esc(nx.id)}">Next <small>${esc(nx.n)} ${esc(nx.title)}</small></a>`;
-  h += `<a class="btn line" href="#index">Index</a></div>`;
-  if (missed.length) h += `<ol class="items">${missed.map(id => itemHTML(D.cards[id])).join('')}</ol>`;
+  if (nx) h += `<a class="btn ${missed.length ? 'line' : 'primary'} cta" href="#study-c-${esc(nx.id)}"><span>Next chapter</span><small>${nx.sub !== ch.sub ? esc(nx.sub.title) + ' · ' : ''}${esc(nx.n)} ${esc(nx.title)}</small></a>`;
+  h += `<a class="btn line" href="#${esc(l.home || 'menu')}">Back to menu</a></div>`;
+  if (missed.length) h += `<h2 class="sec">Missed</h2><ol class="items">${missed.map(id => itemHTML(D.cards[id])).join('')}</ol>`;
+  if (ch) h += `<a class="textbtn more" href="#notes-${esc(ch.id)}">See all ${ch.cards.length} cards in this chapter</a>`;
   $('#summary-body').innerHTML = h;
   show('summary');
 }
@@ -642,8 +666,8 @@ function openSummary() {
 /* ---------- chapter as notes ---------- */
 function openNotes(ch) {
   $('#notes-body').innerHTML = `<header class="sheet-head">
-    <a class="crumb" href="#index">← Index</a>
-    <p class="eyebrow">${esc(ch.sub.title)} · chapter ${esc(ch.n)}</p>
+    <a class="crumb" href="#sub-${esc(ch.sub.id)}">← ${esc(ch.sub.title)}</a>
+    <p class="eyebrow">Chapter ${esc(ch.n)}</p>
     <h1>${esc(ch.title)}</h1>
   </header>
   <div class="go"><a class="btn primary" href="#study-c-${esc(ch.id)}">Study ${ch.cards.length}</a></div>
@@ -654,7 +678,7 @@ function openNotes(ch) {
 /* ---------- start ---------- */
 window.addEventListener('hashchange', route);
 load().then(route).catch(err => {
-  $('#index-body').innerHTML = `<p class="state">The cards did not load. Reload the page.</p>`;
+  $('#menu-body').innerHTML = `<p class="state">The cards did not load. Reload the page.</p>`;
   console.error(err);
 });
 })();
