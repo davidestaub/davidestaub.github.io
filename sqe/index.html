@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FLK2 revision cards</title>
-<meta name="claude:search" content="Revision flashcards for the SQE1 FLK2 solicitors' exam in England and Wales, arranged by subject and chapter like a bundle index. Pick a chapter, tap a card to turn it over and back, reveal step lists one step at a time, and mark it known or to repeat; missed cards come back until they stick. Yellow legal-pad question sheets that turn over to pale blue answer sheets, on a deep navy desk. Flashcards, flip cards, law revision.">
+<meta name="claude:search" content="Revision flashcards for the SQE1 FLK2 solicitors' exam in England and Wales, arranged by subject and chapter like a bundle index. Pick a chapter, tap a card to turn it over and back, reveal step lists one step at a time, and mark it known or again; missed cards come back, and a progress bar shifts from red to green as more are known. Yellow legal-pad question sheets that turn over to pale blue answer sheets, on a deep navy desk. Flashcards, flip cards, law revision.">
 <meta name="theme-color" content="#0f1830">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FLK2 cards">
@@ -21,9 +21,9 @@
      One theme by choice: the paper colours are the point, so the page does not follow light and dark mode. */
   --desk:#0f1830; --glow:#1e2e5c; --panel:#18233f; --ink:#e9edf6; --ink-2:#a0acc7; --rule:#2a3757;
   --tape:#ee79a5; --tape-ink:#f39bbc;
-  --good:#49c08d; --good-soft:#2c7459; --on-good:#06281a; --again:#eea04b;
+  --good:#3fcf8e; --on-good:#06281a; --again:#ff5d5d;
   --sheet-q:#fcecab; --sheet-a:#e4edff; --card-ink:#141c30; --card-ink-2:#535e79; --card-rule:rgba(20,28,48,.17);
-  --card-tape:#d4477c; --card-tape-ink:#a8275b; --card-good:#1b7553; --card-again:#b45309;
+  --card-tape:#d4477c; --card-tape-ink:#a8275b; --card-good:#1b7553; --card-again:#c62828;
   --shadow:0 2px 4px rgba(0,0,0,.35),0 24px 46px -18px rgba(0,0,0,.85);
   /* text roles: light on the desk here, re-pointed to dark ink on the paper faces */
   --t:var(--ink); --t2:var(--ink-2); --acc:var(--tape-ink); --line:var(--rule); --wash:var(--panel);
@@ -52,18 +52,14 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 .mast{padding:34px 0 6px;display:grid;gap:12px}
 .eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tape-ink)}
 h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-.01em;text-wrap:balance}
-.lede{margin:0;color:var(--ink-2);max-width:60ch}
-.bar{display:flex;height:6px;background:var(--rule);border-radius:1px;overflow:hidden}
-.bar i{display:block;height:100%;transform-origin:left;animation:grow .7s cubic-bezier(.2,.8,.3,1) both}
-.b3{background:var(--good)} .b2{background:var(--good-soft)} .b1{background:var(--again)} .b0{background:var(--rule)}
-.mast .bar{height:10px;margin-top:6px}
-.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.legend li{display:flex;align-items:center;gap:7px}
-.legend i{width:10px;height:10px;border-radius:1px;flex:none}
-.legend b{color:var(--ink)}
+.bar{display:block;height:6px;background:var(--rule);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transform-origin:left;animation:grow .7s cubic-bezier(.2,.8,.3,1) both}
+.total{display:flex;align-items:center;gap:14px;margin-top:8px}
+.total .bar{flex:1;height:12px}
+.total-n{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:5px;border:1.5px solid transparent;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;text-align:center;transition:transform .09s ease,filter .15s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:10px;border:1.5px solid transparent;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;text-align:center;transition:transform .09s ease,filter .15s ease}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:scale(.97)}
 .btn.primary{background:var(--ink);color:var(--desk)}
@@ -71,18 +67,18 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .btn.good{background:var(--good);color:var(--on-good)}
 .btn.again{border-color:var(--again);color:var(--again);background:transparent}
 .btn small{font-weight:400;font-size:13px;opacity:.8}
+.btn svg{width:20px;height:20px;flex:none}
 
 .prefs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:22px;font-size:14px;color:var(--ink-2)}
-.seg{display:inline-flex;border:1px solid var(--ink-2);border-radius:5px;overflow:hidden}
+.seg{display:inline-flex;border:1px solid var(--ink-2);border-radius:8px;overflow:hidden}
 .seg button{border:0;background:transparent;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--ink-2)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--desk);font-weight:700}
-
-.sample-note{margin:22px 0 0;padding:12px 14px;border-left:3px solid var(--again);background:var(--panel);font-size:15px;color:var(--ink)}
 
 .subject{margin-top:38px}
 .sub-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-bottom:9px;border-bottom:2px solid var(--ink)}
 .sub-head h2{margin:0 auto 0 0;font:700 22px/1.25 var(--display);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.pill{font:700 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--again);border:1px solid currentColor;border-radius:2px;padding:4px 6px}
+.pill{font:700 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);border:1px solid currentColor;border-radius:3px;padding:4px 6px}
+.sub-links{display:flex;gap:16px}
 .link{font-weight:700;font-size:15px;color:var(--tape-ink);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .chs{list-style:none;margin:0;padding:0}
 .ch{display:grid;grid-template-columns:2rem minmax(0,1fr) 110px 5.2rem auto;grid-template-areas:"n t bar c r";align-items:center;gap:4px 14px;margin:0 -10px;padding:6px 10px;border-bottom:1px solid var(--rule);transition:background .15s ease}
@@ -97,8 +93,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 @media (max-width:600px){
   .ch{grid-template-columns:1.7rem minmax(0,1fr) auto;grid-template-areas:"n t r" ". bar c";gap:0 12px;padding:4px 10px 12px}
 }
-.foot{margin-top:44px;font-size:14px;color:var(--ink-2);display:grid;gap:10px}
-.foot p{margin:0}
+.foot{margin-top:44px;font-size:14px;color:var(--ink-2);display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
 .textbtn{border:0;background:none;padding:6px 0;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .confirm{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .confirm .btn{min-height:40px;font-size:14px;padding:0 14px}
@@ -106,17 +101,24 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 /* ---------- study ---------- */
 #v-study.on{display:flex;flex-direction:column;overflow:hidden}
 .s-head{display:flex;align-items:center;gap:12px;padding:8px 16px 6px;min-height:52px;width:100%;max-width:640px;margin:0 auto}
-.s-back{font-size:15px;font-weight:700;text-decoration:none;padding:10px 6px 10px 0;white-space:nowrap}
+.s-back{font-size:22px;line-height:1;font-weight:700;text-decoration:none;padding:9px 12px 11px 0;white-space:nowrap}
 .s-title{flex:1;min-width:0;margin:0;font-size:14px;color:var(--ink-2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s-undo{border:1px solid var(--ink-2);border-radius:5px;background:transparent;font-size:13px;font-weight:700;padding:8px 10px;cursor:pointer;color:var(--ink-2);white-space:nowrap;transition:opacity .2s ease}
+.s-undo{border:1px solid var(--ink-2);border-radius:8px;background:transparent;font-size:13px;font-weight:700;padding:8px 10px;cursor:pointer;color:var(--ink-2);white-space:nowrap;transition:opacity .2s ease}
 .s-undo[disabled]{opacity:0;pointer-events:none}
-.s-prog{width:100%;max-width:640px;margin:0 auto;padding:0 16px}
-.s-line{height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
-.s-line i{display:block;height:100%;width:0;background:var(--tape);transition:width .45s cubic-bezier(.2,.8,.3,1)}
-.s-meta{display:flex;justify-content:space-between;gap:12px;padding-top:6px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.s-meta .rep{color:var(--again);font-weight:700}
+/* The progress bar: always in view, grows with each card known and shifts from crimson to green. */
+.prog{position:relative;z-index:4;display:flex;align-items:center;gap:12px;width:100%;max-width:640px;margin:0 auto;padding:6px 16px 0}
+.prog-track{position:relative;flex:1;height:14px;border-radius:99px;background:var(--rule);box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
+.prog-fill{height:100%;width:0;min-width:14px;border-radius:99px;background-color:hsl(350 78% 54%);color:hsl(350 78% 54%);background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,0) 58%);box-shadow:0 0 14px -2px currentColor;transition:width .75s cubic-bezier(.3,1.45,.45,1),background-color .75s ease,color .75s ease}
+.prog-n{min-width:3.2em;text-align:right;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.prog.bump .prog-track{animation:bump .55s cubic-bezier(.3,1.6,.5,1)}
+.prog.bump .prog-n{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{35%{transform:scaleY(1.6)}}
+@keyframes pop{35%{transform:scale(1.45)}}
+.spark{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;pointer-events:none;opacity:0;animation:spark .75s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes spark{0%{opacity:1;transform:translate(0,0) scale(.3)}65%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+.s-rep{width:100%;max-width:640px;min-height:20px;margin:0 auto;padding:4px 16px 0;text-align:right;font-size:13px;font-weight:700;color:var(--again);font-variant-numeric:tabular-nums}
 
-.stage{flex:1;min-height:0;display:grid;place-items:center;padding:18px 16px 24px}
+.stage{flex:1;min-height:0;display:grid;place-items:center;padding:12px 16px 26px}
 .pile{position:relative;width:min(100%,608px);height:min(100%,560px)}
 .pile::before,.pile::after{content:"";position:absolute;inset:0;background:var(--sheet-q);border-radius:9px;transform-origin:50% 100%}
 .pile::before{transform:translateY(14px) scale(.93);filter:brightness(.6)}
@@ -132,6 +134,11 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .card.out-r,.card.out-l{opacity:0;transition:transform .27s cubic-bezier(.5,0,.85,.45),opacity .27s ease-in}
 .card.out-r{transform:translateX(125%) rotate(14deg)!important}
 .card.out-l{transform:translateX(-125%) rotate(-14deg)!important}
+/* Marked with a button or key: a small hop to the right, or a shake of the head and off to the left. */
+.card.go-r{animation:go-r .46s ease-in forwards}
+.card.go-l{animation:go-l .5s ease-in forwards}
+@keyframes go-r{0%{transform:none;opacity:1}24%{transform:translate(10px,-10px) rotate(1.5deg) scale(1.02);opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.5)}100%{transform:translateX(125%) rotate(14deg);opacity:0}}
+@keyframes go-l{0%{transform:none;opacity:1}12%{transform:translateX(9px) rotate(1deg);opacity:1}28%{transform:translateX(-13px) rotate(-2deg);opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.5)}100%{transform:translateX(-125%) rotate(-14deg);opacity:0}}
 .card-inner{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .62s cubic-bezier(.5,0,.2,1.25)}
 .card.flipped .card-inner{transform:rotateY(180deg)}
 .card-inner.lift{animation:lift .62s ease}
@@ -145,13 +152,12 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 /* the double red margin rule of a legal pad */
 .face::before{content:"";position:absolute;top:0;bottom:0;left:26px;width:5px;border-left:1.5px solid var(--card-tape);border-right:1.5px solid var(--card-tape);opacity:.5}
 .face::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;border-radius:0 0 9px 9px;background:linear-gradient(to bottom,transparent,var(--face-bg));pointer-events:none}
-.card.lean-r .face{box-shadow:0 0 0 3px var(--good),var(--shadow)}
-.card.lean-l .face{box-shadow:0 0 0 3px var(--again),var(--shadow)}
-.face-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:24px 22px 36px 50px}
+.card.lean-r .face{box-shadow:0 0 0 4px var(--good),0 0 26px 2px var(--good),var(--shadow)}
+.card.lean-l .face{box-shadow:0 0 0 4px var(--again),0 0 26px 2px var(--again),var(--shadow)}
+.face-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:26px 22px 36px 50px}
 .where{margin:0;font-size:13px;color:var(--t2);letter-spacing:.02em}
 .q{margin:auto 0;font:400 clamp(21px,3.6vw,26px)/1.34 var(--display);text-wrap:balance}
 .kind{margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
-.q-again{margin:0;padding-bottom:12px;border-bottom:1px solid var(--line);font:italic 400 15px/1.45 var(--display);color:var(--t2)}
 .a{font-size:18px;line-height:1.5}
 .pts{margin:0;padding-left:1.15em;display:grid;gap:9px;list-style:disc}
 .pts li::marker{color:var(--acc)}
@@ -182,21 +188,19 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 /* The marking buttons only appear once the answer has been seen; their row keeps its height throughout. */
 .s-ctrl{display:flex;justify-content:center;gap:12px;padding:0 16px;width:100%;max-width:640px;min-height:54px;margin:0 auto}
 .s-ctrl .btn{flex:1;min-height:54px;animation:rise .28s cubic-bezier(.2,.8,.3,1)}
-.s-ctrl kbd{font:400 12px/1 var(--body);opacity:.7;border:1px solid currentColor;border-radius:3px;padding:3px 5px}
-.s-hint{margin:0;padding:10px 16px 16px;text-align:center;font-size:13px;color:var(--ink-2);min-height:46px}
-.s-hint .k{display:none}
-@media (hover:hover) and (pointer:fine){.s-hint .t{display:none}.s-hint .k{display:inline}}
-@media (hover:none),(pointer:coarse){.s-ctrl kbd{display:none}}
+.s-ctrl{padding-bottom:22px}
 
 /* ---------- summary and notes ---------- */
 #v-summary.on .tape{transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.3,1) both}
 .sheet-head{padding:30px 0 8px;display:grid;gap:12px}
 .sheet-head h1{font-size:clamp(28px,6vw,38px)}
+.sheet-head .bar{height:12px;margin-top:4px}
 .crumb{font-size:15px;font-weight:700;text-decoration:none;padding:8px 0;justify-self:start}
 .items{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid var(--ink)}
 .item{display:grid;gap:10px;padding:18px 0;border-bottom:1px solid var(--rule)}
 .item h3{margin:0;font:700 18px/1.38 var(--display);display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
-.dot{width:10px;height:10px;border-radius:1px;display:inline-block;transform:translateY(-1px)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;transform:translateY(-1px)}
+.d0{background:var(--rule)} .d1{background:var(--again)} .d2{background:var(--good)}
 .item .a{font-size:17px}
 .state{margin:60px 0;color:var(--ink-2)}
 
@@ -209,26 +213,26 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 
 <main id="v-index" class="view on">
   <div class="tape"></div>
-  <div class="wrap" id="index-body"><p class="state">Loading the cards…</p></div>
+  <div class="wrap" id="index-body"><p class="state">Loading…</p></div>
 </main>
 
 <section id="v-study" class="view" aria-label="Study">
   <header class="s-head">
-    <a class="s-back" href="#index">← Index</a>
+    <a class="s-back" href="#index" aria-label="Back to the index">←</a>
     <p class="s-title" id="s-title"></p>
     <button class="s-undo" id="b-undo" type="button" disabled>Undo</button>
   </header>
-  <div class="s-prog">
-    <div class="s-line"><i id="s-fill"></i></div>
-    <div class="s-meta"><span id="s-count"></span><span class="rep" id="s-rep"></span></div>
+  <div class="prog" id="prog" role="progressbar" aria-label="Cards known" aria-valuemin="0">
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <span class="prog-n" id="prog-n"></span>
   </div>
+  <p class="s-rep" id="s-rep"></p>
   <div class="stage" id="stage"></div>
   <div class="s-ctrl">
-    <button class="btn primary" id="b-step" type="button" hidden><span id="b-step-label"></span> <kbd>space</kbd></button>
-    <button class="btn again" id="b-again" type="button" hidden><kbd>←</kbd> Again</button>
-    <button class="btn good" id="b-know" type="button" hidden>Knew it <kbd>→</kbd></button>
+    <button class="btn primary" id="b-step" type="button" hidden><span id="b-step-label"></span></button>
+    <button class="btn again" id="b-again" type="button" title="Left arrow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 5 15.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Again</button>
+    <button class="btn good" id="b-know" type="button" title="Right arrow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Knew it</button>
   </div>
-  <p class="s-hint"><span class="t" id="hint-t"></span><span class="k">Space turns the card · ← again · → knew it · U undo</span></p>
 </section>
 
 <section id="v-summary" class="view" aria-label="Round finished">
@@ -288,11 +292,12 @@ async function load() {
 }
 
 const subIds = sub => sub.chapters.flatMap(ch => ch.cards.map(c => c.id));
-function tally(ids) { const t = [0, 0, 0, 0]; ids.forEach(id => t[st(id)]++); return t; }
-function bar(t) {
-  const n = (t[0] + t[1] + t[2] + t[3]) || 1;
-  const label = `${t[3]} solid, ${t[2]} known once, ${t[1]} to repeat, ${t[0]} not seen`;
-  return `<span class="bar" role="img" aria-label="${label}">` + [3, 2, 1].map(k => t[k] ? `<i class="b${k}" style="width:${t[k] / n * 100}%"></i>` : '').join('') + '</span>';
+const knownIn = ids => ids.filter(id => st(id) >= 2).length;
+/* Crimson at nothing known, through orange, yellow and lime, to green at everything known. */
+const hue = p => `hsl(${Math.round((350 + 150 * Math.max(0, Math.min(1, p))) % 360)} 78% 54%)`;
+function bar(known, total) {
+  const p = total ? known / total : 0;
+  return `<span class="bar" role="img" aria-label="${known} of ${total} known"><i style="width:${p * 100}%;background-color:${hue(p)}"></i></span>`;
 }
 
 /* ---------- what a study round covers ---------- */
@@ -325,59 +330,49 @@ function route() {
 /* ---------- index ---------- */
 let confirmReset = false;
 function renderIndex() {
-  const t = tally(D.order), total = D.order.length;
+  const total = D.order.length, known = knownIn(D.order), missed = D.order.filter(id => st(id) === 1).length;
   const saved = store.get(KEY.s, null);
   const resume = saved && saved.queue && saved.queue.length && Object.keys(saved.first || {}).length && scopeInfo(saved.scope) ? saved : null;
-  const first = D.subjects[0] && D.subjects[0].chapters[0];
-  const started = total - t[0] > 0;
+  const nextCh = D.subjects.flatMap(s => s.chapters).find(ch => knownIn(ch.cards.map(c => c.id)) < ch.cards.length);
+  const started = D.order.some(id => st(id));
   let h = `<header class="mast">
     <p class="eyebrow">SQE1 · FLK2</p>
     <h1>Revision cards</h1>
-    <p class="lede">${plural(total, 'card', 'cards')} in book order. Say whether you knew each one, and the ones you missed come back until they stick.</p>
-    ${bar(t)}
-    <ul class="legend">
-      <li><i class="b3"></i><span><b>${t[3]}</b> solid</span></li>
-      <li><i class="b2"></i><span><b>${t[2]}</b> known once</span></li>
-      <li><i class="b1"></i><span><b>${t[1]}</b> to repeat</span></li>
-      <li><i class="b0"></i><span><b>${t[0]}</b> not seen</span></li>
-    </ul>
+    <div class="total">${bar(known, total)}<span class="total-n">${known}/${total}</span></div>
   </header>
   <div class="go">`;
-  if (resume) h += `<a class="btn primary" href="#study-${esc(resume.scope)}">Carry on <small>${esc(resume.title)} · card ${Math.min(resume.done + 1, resume.total)} of ${resume.total}</small></a>`;
-  else if (!started && first) h += `<a class="btn primary" href="#study-c-${esc(first.id)}">Start with chapter ${esc(first.n)}</a>`;
-  if (t[1]) h += `<a class="btn ${resume || !started ? 'again' : 'primary'}" href="#study-missed">Repeat the ${plural(t[1], 'card', 'cards')} you missed</a>`;
+  if (resume) h += `<a class="btn primary" href="#study-${esc(resume.scope)}">Carry on <small>${esc(resume.title)} · ${resume.done}/${resume.total}</small></a>`;
+  else if (nextCh) h += `<a class="btn primary" href="#study-c-${esc(nextCh.id)}">${started ? 'Next' : 'Start'} <small>${esc(nextCh.n)} ${esc(nextCh.title)}</small></a>`;
+  if (missed) h += `<a class="btn again" href="#study-missed">Repeat ${missed} missed</a>`;
   h += `</div>
-  <div class="prefs"><span id="order-label">Card order</span>
+  <div class="prefs"><span id="order-label">Order</span>
     <span class="seg" role="group" aria-labelledby="order-label">
-      <button type="button" data-order="book" aria-pressed="${prefs.order === 'book'}">Book order</button>
+      <button type="button" data-order="book" aria-pressed="${prefs.order === 'book'}">Book</button>
       <button type="button" data-order="shuffle" aria-pressed="${prefs.order === 'shuffle'}">Shuffled</button>
     </span>
   </div>`;
-  if (D.subjects.some(s => s.sample)) h += `<p class="sample-note"><strong>Sample cards.</strong> The subjects marked sample are placeholders written from general knowledge. They are replaced once the cards from the course books are added.</p>`;
   D.subjects.forEach(sub => {
     const ids = subIds(sub), weak = ids.filter(x => st(x) < 2).length;
     h += `<section class="subject" aria-labelledby="h-${esc(sub.id)}">
       <div class="sub-head">
         <h2 id="h-${esc(sub.id)}">${esc(sub.title)}${sub.sample ? ' <span class="pill">Sample</span>' : ''}</h2>
-        <a class="link" href="#study-s-${esc(sub.id)}">Study all ${ids.length}</a>
-        ${weak && weak < ids.length ? `<a class="link" href="#study-w-${esc(sub.id)}">New and weak (${weak})</a>` : ''}
+        <span class="sub-links"><a class="link" href="#study-s-${esc(sub.id)}">All ${ids.length}</a>${weak && weak < ids.length ? `<a class="link" href="#study-w-${esc(sub.id)}">Not known ${weak}</a>` : ''}</span>
       </div>
       <ol class="chs">` + sub.chapters.map(ch => {
-        const ct = tally(ch.cards.map(c => c.id)), known = ct[2] + ct[3], done = known === ch.cards.length;
+        const n = ch.cards.length, k = knownIn(ch.cards.map(c => c.id)), done = k === n;
         return `<li class="ch${done ? ' done' : ''}">
           <span class="ch-n">${esc(ch.n)}</span>
           <a class="ch-t" href="#study-c-${esc(ch.id)}">${esc(ch.title)}</a>
-          ${bar(ct)}
-          <span class="ch-c">${done ? '✓ ' : ''}${known} of ${ch.cards.length}</span>
+          ${bar(k, n)}
+          <span class="ch-c">${done ? '✓ ' : ''}${k}/${n}</span>
           <a class="ch-r" href="#notes-${esc(ch.id)}" aria-label="Read chapter ${esc(ch.n)} as notes">Notes</a>
         </li>`;
       }).join('') + `</ol></section>`;
   });
   h += `<footer class="foot">
-    <p>Your progress is kept in this browser on this device.</p>
     ${confirmReset
-      ? `<div class="confirm"><span>Clear the progress on every card?</span><button class="btn again" type="button" data-reset="yes">Clear progress</button><button class="btn line" type="button" data-reset="no">Keep it</button></div>`
-      : `<div><button class="textbtn" type="button" data-reset="ask">Reset progress</button></div>`}
+      ? `<div class="confirm"><span>Clear all progress?</span><button class="btn again" type="button" data-reset="yes">Clear</button><button class="btn line" type="button" data-reset="no">Keep</button></div>`
+      : `<span>Progress is saved on this device.</span><button class="textbtn" type="button" data-reset="ask">Reset</button>`}
   </footer>`;
   $('#index-body').innerHTML = h;
 }
@@ -436,14 +431,13 @@ function renderCard() {
       <div class="card-inner">
         <div class="face front">
           <div class="face-body">
-            <p class="where">${esc(c.ch.sub.title)} · ${esc(c.ch.n)} ${esc(c.ch.title)}</p>
+            ${session.scope.startsWith('c-') ? '' : `<p class="where">${esc(c.ch.sub.title)} · ${esc(c.ch.n)} ${esc(c.ch.title)}</p>`}
             <div class="q">${fmt(c.q)}</div>
-            ${steps ? `<p class="kind">${c.marker === 'alpha' ? plural(c.steps.length, 'item', 'items') : plural(c.steps.length, 'step', 'steps')} to recall</p>` : ''}
+            ${steps ? `<p class="kind">${c.marker === 'alpha' ? plural(c.steps.length, 'item', 'items') : plural(c.steps.length, 'step', 'steps')}</p>` : ''}
           </div>
         </div>
         <div class="face back${steps ? ' pending' : ''}" inert>
           <div class="face-body">
-            <p class="q-again">${fmt(c.q)}</p>
             ${answerHTML(c, steps)}
           </div>
         </div>
@@ -452,13 +446,33 @@ function renderCard() {
       <span class="stamp st-again" aria-hidden="true">Again</span>
     </div>
   </div>`;
-  const pct = session.total ? session.done / session.total * 100 : 0;
-  $('#s-fill').style.width = pct + '%';
-  $('#s-count').textContent = `Card ${Math.min(session.done + 1, session.total)} of ${session.total}`;
-  const rep = session.queue.filter(id => session.first[id] === false).length;
-  $('#s-rep').textContent = rep ? `${rep} to repeat` : '';
   $('#b-undo').disabled = !undo;
+  setProgress(false);
   controls();
+}
+
+/* The bar counts cards known. When it grows it bounces, and sparks fly from its tip. */
+function setProgress(celebrate) {
+  const p = session.total ? session.done / session.total : 0, col = hue(p);
+  const prog = $('#prog'), fill = $('#prog-fill');
+  fill.style.width = p * 100 + '%'; fill.style.backgroundColor = col; fill.style.color = col;
+  $('#prog-n').textContent = `${session.done}/${session.total}`;
+  prog.setAttribute('aria-valuemax', session.total); prog.setAttribute('aria-valuenow', session.done);
+  const again = session.queue.filter(id => session.first[id] === false).length;
+  $('#s-rep').textContent = again ? `${again} to repeat` : '';
+  if (!celebrate || reduced) return;
+  prog.classList.remove('bump'); void prog.offsetWidth; prog.classList.add('bump');
+  const finished = session.done >= session.total;
+  setTimeout(() => {
+    const track = $('.prog-track', prog);
+    const x = track.offsetLeft + Math.max(14, track.clientWidth * p) - 7, y = track.offsetTop + track.clientHeight / 2;
+    for (let i = 0, n = finished ? 30 : 10; i < n; i++) {
+      const sp = document.createElement('i'), ang = Math.random() * Math.PI * 2, d = (finished ? 46 : 22) + Math.random() * (finished ? 84 : 30), size = 4 + Math.random() * 6;
+      sp.className = 'spark';
+      sp.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;margin:${-size / 2}px;--dx:${Math.cos(ang) * d}px;--dy:${Math.sin(ang) * d - 6}px;background:${i % 3 ? col : '#fff'};animation-delay:${Math.random() * 90}ms`;
+      prog.appendChild(sp); setTimeout(() => sp.remove(), 1000);
+    }
+  }, 230);
 }
 
 function controls() {
@@ -467,7 +481,7 @@ function controls() {
   const stepBtn = side === 'a' && stepsPending();
   $('#b-step').hidden = !stepBtn; $('#b-again').hidden = !g; $('#b-know').hidden = !g;
   if (stepBtn) $('#b-step-label').textContent = `Show ${c.marker === 'alpha' ? 'item' : 'step'} ${revealed + 1} of ${c.steps.length}`;
-  $('#hint-t').textContent = g ? 'Swipe right if you knew it, left to see it again.' : stepBtn ? 'Tap the list to show the next one.' : '';
+
 }
 
 /* Turning works both ways, at any time. */
@@ -497,7 +511,7 @@ function primary() {
   setSide('q');
 }
 
-function grade(known) {
+function grade(known, fromDrag) {
   if (busy || !gradable()) return;
   busy = true;
   const id = session.queue[0];
@@ -513,13 +527,17 @@ function grade(known) {
   }
   store.set(KEY.p, progress);
   try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
-  const card = $('#card');
-  const next = () => { busy = false; if (session.queue.length) { saveSession(); renderCard(); } else endSession(); };
+  setProgress(known);
+  $('#b-again').hidden = $('#b-know').hidden = $('#b-step').hidden = true;
+  const card = $('#card'), last = !session.queue.length;
+  const next = () => { busy = false; if (last) endSession(); else { saveSession(); renderCard(); } };
   if (reduced || !card) return next();
-  card.classList.remove('drag', 'lean-r', 'lean-l');
+  /* Known: off to the right, outlined green. Again: off to the left, outlined red. */
+  card.classList.remove('drag', 'enter');
+  card.classList.add(known ? 'lean-r' : 'lean-l');
   card.style.setProperty(known ? '--pull-r' : '--pull-l', 1);
-  card.classList.add(known ? 'out-r' : 'out-l');
-  setTimeout(next, 270);
+  card.classList.add(fromDrag ? (known ? 'out-r' : 'out-l') : (known ? 'go-r' : 'go-l'));
+  setTimeout(next, (fromDrag ? 280 : known ? 460 : 500) + (last ? 700 : 0));
 }
 
 function undoLast() {
@@ -570,7 +588,7 @@ function endDrag(e, cancelled) {
   const dx = e.clientX - d.x, dy = e.clientY - d.y;
   if (d.on) {
     d.card.classList.remove('drag');
-    if (!cancelled && Math.abs(dx) >= 90) return grade(dx > 0);
+    if (!cancelled && Math.abs(dx) >= 90) return grade(dx > 0, true);
     const s = d.card.style; s.transform = ''; s.setProperty('--pull-r', 0); s.setProperty('--pull-l', 0);
     d.card.classList.remove('lean-r', 'lean-l');
   } else if (!cancelled && Math.abs(dx) < 8 && Math.abs(dy) < 8 && !String(window.getSelection && window.getSelection()).trim()) {
@@ -596,7 +614,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- summary ---------- */
-const DOT = ['b0', 'b1', 'b2', 'b3'], DOT_LABEL = ['Not seen', 'To repeat', 'Known once', 'Solid'];
+const DOT = ['d0', 'd1', 'd2', 'd2'], DOT_LABEL = ['Not seen', 'To repeat', 'Known', 'Known'];
 function itemHTML(c) {
   return `<li class="item"><h3><span class="dot ${DOT[st(c.id)]}" role="img" aria-label="${DOT_LABEL[st(c.id)]}"></span><span>${fmt(c.q)}</span></h3>${answerHTML(c, false)}</li>`;
 }
@@ -609,13 +627,13 @@ function openSummary() {
   const missed = l.missed.filter(id => D.cards[id]), known = l.total - missed.length;
   const info = scopeInfo(l.scope), nx = info && info.ch ? nextChapter(info.ch) : null;
   let h = `<header class="sheet-head">
-    <p class="eyebrow">Round finished · ${esc(l.title)}</p>
-    <h1>${missed.length ? `${known} of ${l.total} known first time` : (l.total === 1 ? 'Known first time' : `All ${l.total} known first time`)}</h1>
-    <p class="lede">${missed.length ? `${plural(missed.length, 'card', 'cards')} went back in the pile until you got ${missed.length === 1 ? 'it' : 'them'}. ${missed.length === 1 ? 'It is' : 'They are'} listed below and marked to repeat.` : 'Nothing went back in the pile.'}</p>
+    <p class="eyebrow">${esc(l.title)}</p>
+    <h1>${known} of ${l.total} first time</h1>
+    ${bar(known, l.total)}
   </header><div class="go">`;
-  if (missed.length) h += `<a class="btn primary" href="#study-again">Repeat ${missed.length === 1 ? 'that card' : `those ${missed.length} cards`}</a>`;
-  if (nx) h += `<a class="btn ${missed.length ? 'line' : 'primary'}" href="#study-c-${esc(nx.id)}">Next: ${esc(nx.n)} ${esc(nx.title)}</a>`;
-  h += `<a class="btn line" href="#index">Back to the index</a></div>`;
+  if (missed.length) h += `<a class="btn primary" href="#study-again">Repeat ${missed.length} missed</a>`;
+  if (nx) h += `<a class="btn ${missed.length ? 'line' : 'primary'}" href="#study-c-${esc(nx.id)}">Next <small>${esc(nx.n)} ${esc(nx.title)}</small></a>`;
+  h += `<a class="btn line" href="#index">Index</a></div>`;
   if (missed.length) h += `<ol class="items">${missed.map(id => itemHTML(D.cards[id])).join('')}</ol>`;
   $('#summary-body').innerHTML = h;
   show('summary');
@@ -628,7 +646,7 @@ function openNotes(ch) {
     <p class="eyebrow">${esc(ch.sub.title)} · chapter ${esc(ch.n)}</p>
     <h1>${esc(ch.title)}</h1>
   </header>
-  <div class="go"><a class="btn primary" href="#study-c-${esc(ch.id)}">Study these ${plural(ch.cards.length, 'card', 'cards')}</a></div>
+  <div class="go"><a class="btn primary" href="#study-c-${esc(ch.id)}">Study ${ch.cards.length}</a></div>
   <ol class="items">${ch.cards.map(itemHTML).join('')}</ol>`;
   show('notes');
 }
@@ -636,7 +654,7 @@ function openNotes(ch) {
 /* ---------- start ---------- */
 window.addEventListener('hashchange', route);
 load().then(route).catch(err => {
-  $('#index-body').innerHTML = `<p class="state">The cards did not load. Check the connection and reload the page.</p>`;
+  $('#index-body').innerHTML = `<p class="state">The cards did not load. Reload the page.</p>`;
   console.error(err);
 });
 })();
