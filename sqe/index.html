@@ -447,6 +447,99 @@ a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
 .modal .btn{width:100%}
 @keyframes fade{from{opacity:0}}
 
+/* ---------- points, levels and coupons ----------
+   Everything she does earns points; points add up to a level, shown as a wax seal in tape pink. Each level can carry
+   a coupon: a ticket of the same cream paper as the mock scripts. */
+.lvl{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;margin-top:6px;padding:11px 12px 11px 11px;border-radius:14px;border:1px solid var(--rule);background:var(--panel);color:inherit;text-decoration:none;transition:transform .09s ease}
+.lvl:active{transform:scale(.985)}
+.seal{flex:none;position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--tape);color:#3a0c20;font:700 22px/1 var(--display);font-variant-numeric:lining-nums;box-shadow:inset 0 0 0 3px rgba(58,12,32,.16),0 3px 0 rgba(0,0,0,.35)}
+.seal .dot{position:absolute;top:-2px;right:-2px;width:13px;height:13px;border-radius:50%;background:var(--sheet-q);border:2px solid var(--panel)}
+.lvl-m{display:grid;gap:7px;min-width:0}
+.lvl-t{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:15px;font-weight:700}
+.lvl-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvl-t span{flex:none;color:var(--ink-2);font-size:13px;font-variant-numeric:tabular-nums}
+.lvl-t em{font-style:normal;color:var(--sheet-q)}
+.xpbar{display:block;height:8px;border-radius:99px;background:#2f3d63;overflow:hidden}
+.xpbar i{display:block;height:100%;border-radius:99px;background:var(--tape);transform-origin:left;animation:grow .7s cubic-bezier(.2,.8,.3,1) both}
+.days{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:700;color:var(--sheet-q);font-variant-numeric:tabular-nums}
+.days svg{width:17px;height:17px}
+.lvl .tile-go{margin-left:-4px}
+.fin+.lvl,.marks+.lvl,.won+.lvl,.res-meta+.lvl{margin-top:20px}
+.gain{position:absolute;left:50%;top:-4px;font:700 15px/1 var(--body);color:var(--sheet-q);text-shadow:0 1px 3px rgba(8,12,26,.95),0 0 8px rgba(8,12,26,.9);pointer-events:none;animation:gain .95s ease-out forwards}
+@keyframes gain{0%{opacity:0;transform:translate(-50%,8px)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
+.lv-hero{display:grid;justify-items:center;gap:6px;margin-top:4px;text-align:center}
+.lv-hero .seal{width:116px;height:116px;padding-top:14px;font-size:62px;box-shadow:inset 0 0 0 6px rgba(58,12,32,.14),0 6px 0 rgba(0,0,0,.35),0 0 60px rgba(238,121,165,.3)}
+.lv-hero .seal::before{content:"LEVEL";position:absolute;top:19px;left:0;right:0;font:700 10px/1 var(--body);letter-spacing:.22em;text-indent:.22em}
+.lv-rank{margin-top:12px;font-size:clamp(26px,7vw,34px)}
+.lv-bar{width:100%;margin-top:14px}
+.lv-bar .xpbar{height:14px}
+.lv-n{display:flex;justify-content:space-between;gap:12px;margin:9px 0 0;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.lv-n b{color:var(--ink)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:30px}
+.week span{display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.week i{display:grid;place-items:center;width:100%;max-width:44px;aspect-ratio:1;border-radius:12px;border:1.5px solid var(--rule);color:var(--card-ink)}
+.week i svg{width:18px;height:18px}
+.week .on i{background:var(--sheet-q);border-color:var(--sheet-q)}
+.week .now i{border-color:var(--tape)}
+.week .now{color:var(--ink)}
+.week-n{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;font-size:15px;color:var(--ink-2)}
+.week-n svg{width:18px;height:18px;color:var(--sheet-q)}
+.week-n b{color:var(--ink)}
+.tickets{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ticket{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;width:100%;min-height:74px;padding:0;border:0;border-radius:10px;background:#fffdf3;color:var(--card-ink);text-align:left;font:inherit;box-shadow:var(--rest)}
+button.ticket{cursor:pointer;transition:transform .09s ease}
+button.ticket:active{transform:scale(.985)}
+.ticket .stub{display:grid;align-content:center;justify-items:center;gap:2px;align-self:stretch;border-right:2px dashed #cfc7ad;font:700 11px/1 var(--body);letter-spacing:.14em;color:var(--card-tape-ink)}
+.ticket .stub b{font:700 27px/1 var(--display);letter-spacing:0;color:var(--card-ink);font-variant-numeric:lining-nums}
+.ticket .what{display:grid;gap:3px;padding:12px 14px;font:700 17px/1.25 var(--display)}
+.ticket .what small{font:400 13px/1.3 var(--body);color:var(--card-ink-2);font-variant-numeric:tabular-nums}
+.ticket .state{display:grid;place-items:center;padding-right:14px;color:var(--card-ink-2)}
+.ticket .state svg{width:20px;height:20px}
+.ticket .pill{padding:6px 12px;border-radius:99px;background:var(--card-ink);color:#fffdf3;font:700 13px/1 var(--body)}
+.ticket .done{padding:4px 7px 3px;border:2px solid #c8323a;border-radius:4px;color:#c8323a;font:700 11px/1 var(--body);letter-spacing:.1em;transform:rotate(-6deg)}
+.ticket.reached .state{color:var(--good)}
+.ticket.locked{background:transparent;color:var(--ink-2);box-shadow:none;outline:1.5px dashed var(--rule);outline-offset:-1.5px}
+.ticket.locked .stub{border-right-color:var(--rule);color:var(--ink-2)}
+.ticket.locked .stub b,.ticket.locked .what small{color:var(--ink-2)}
+.ticket.locked .what{font-weight:400;font-family:var(--body);font-size:16px}
+.ticket.next{outline-color:var(--tape)}
+.how{margin-top:26px;font-size:14px;color:var(--ink-2)}
+.how summary{cursor:pointer;font-weight:700;padding:8px 0}
+.how ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px}
+.how li{display:flex;justify-content:space-between;gap:14px}
+.how b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.coupon-card{width:min(100%,400px);padding:16px 16px 18px;gap:12px}
+.coupon-card img{display:block;width:100%;border-radius:12px;box-shadow:0 14px 30px -14px rgba(0,0,0,.8)}
+.coupon-card .pop-k{margin:2px 0 0}
+/* stars on a paper, the readiness bars, the sprint button */
+.stars{display:inline-flex;gap:2px;vertical-align:middle}
+.stars svg{width:16px;height:16px;fill:#d9d3bd}
+.stars .on{fill:#eaa400}
+.script .stars{margin-top:2px}
+.stars-n{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-size:15px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.stars-n .stars svg{fill:var(--rule)}
+.stars-n .stars .on{fill:#ffd95a}
+.res-stars{display:flex;gap:8px;margin-top:16px}
+.res-stars svg{width:40px;height:40px;fill:var(--rule)}
+.res-stars .on{fill:#ffd95a;filter:drop-shadow(0 0 10px rgba(255,217,90,.45));animation:starin .5s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes starin{from{transform:scale(0) rotate(-40deg);opacity:0}}
+.res-meta .up{color:var(--good)}
+.res-meta .down{color:var(--again)}
+.btn.sprint{background:var(--sheet-q);color:var(--card-ink);border-color:var(--sheet-q)}
+.btn.sprint svg{width:22px;height:22px}
+.btn.sprint>span{display:inline-flex;align-items:center;gap:6px}
+.go-2 .btn.cta{font-size:16px;min-height:62px}
+.ready{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ready button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 12px;width:100%;padding:12px 12px 14px 14px;border-radius:12px;border:1px solid var(--rule);background:var(--panel);color:inherit;font:inherit;font-size:15px;text-align:left;cursor:pointer;transition:transform .09s ease}
+.ready button:active{transform:scale(.985)}
+.ready b{font-variant-numeric:tabular-nums}
+.ready small{grid-column:1;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ready svg{grid-row:1 / 3;grid-column:3;width:18px;height:18px;color:var(--sheet-q)}
+.ready .meter{grid-column:1 / 3;position:relative;height:8px;border-radius:99px;background:#2f3d63}
+.ready .meter i{display:block;height:100%;border-radius:99px}
+.ready .meter::after{content:"";position:absolute;left:60%;top:-3px;bottom:-3px;width:2px;border-radius:2px;background:var(--ink)}
+.ready-n{margin:0 0 12px;font-size:15px;color:var(--ink-2)}
+.ready-n b{color:var(--ink);font-size:17px}
 /* ---------- mock exams ---------- */
 /* On the menu and the hub a paper is an exam script lying on the desk: cream paper, a folded corner, and once it
    has been sat, its mark ringed in red pen. */
@@ -632,6 +725,11 @@ a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
   <div class="wrap" id="summary-body"></div>
 </section>
 
+<section id="v-level" class="view" aria-label="Level and points">
+  <div class="tape"></div>
+  <div class="wrap" id="level-body"></div>
+</section>
+
 <section id="v-ach" class="view" aria-label="Achievements">
   <div class="tape"></div>
   <div class="wrap" id="ach-body"></div>
@@ -676,6 +774,15 @@ a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
 </section>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="modal" id="coupon" role="dialog" aria-modal="true" aria-labelledby="cp-k" hidden>
+  <div class="modal-card coupon-card">
+    <img id="cp-img" alt="">
+    <p class="pop-k" id="cp-k"></p>
+    <button class="btn primary" id="cp-send" type="button"></button>
+    <button class="btn quiet" id="cp-x" type="button">Close</button>
+  </div>
+</div>
 
 <div class="modal" id="x-gridpop" role="dialog" aria-modal="true" aria-labelledby="x-gridt" hidden>
   <div class="modal-card grid-card">
@@ -729,9 +836,18 @@ const plain = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
 const ROUND = 20, RECHECK = 120;
 let progress = plain(store.get(KEY.p, {}));
 /* The game record: the current run of right answers, the best run, a few tallies, and when each achievement was won. */
-const newGame = () => ({streak: 0, best: 0, bad: 0, fixed: 0, undone: 0, ach: {}});
-let game = Object.assign(newGame(), plain(store.get(KEY.g, null)));
-game.ach = plain(game.ach);
+/* Since points: xp (null until what she had already done has been counted), lv (the highest level already
+   announced), days (the run of days on which she studied), cal (points earned on each recent day) and coup (the
+   coupons she holds, by level: when it came and when she redeemed it). */
+const newGame = () => ({streak: 0, best: 0, bad: 0, fixed: 0, undone: 0, ach: {}, xp: null, lv: 0, days: {last: '', run: 0, best: 0}, cal: {}, coup: {}});
+function readGame() {
+  const g = Object.assign(newGame(), plain(store.get(KEY.g, null)));
+  g.ach = plain(g.ach); g.cal = plain(g.cal); g.coup = plain(g.coup);
+  g.days = Object.assign({last: '', run: 0, best: 0}, plain(g.days));
+  g.xp = g.xp == null ? null : Math.max(0, +g.xp || 0); g.lv = Math.max(0, g.lv | 0);
+  return g;
+}
+let game = readGame();
 const saveGame = () => store.set(KEY.g, game);
 const rec = id => { const p = progress[id], r = Array.isArray(p) ? p : [p, p === 1 ? 1 : 0, 0]; return [r[0] === 1 || r[0] === 2 || r[0] === 3 ? r[0] : 0, +r[1] || 0, +r[2] || 0]; };
 const st = id => rec(id)[0];
@@ -747,7 +863,7 @@ const roundSize = n => n <= ROUND + 5 ? n : ROUND;   // how many of n cards one 
 /* order: every card in book order. core: the cards counted in the bars and served first (p 1); a chapter's extra
    cards (p 2) are further detail, offered once its core cards have been seen. */
 const bare = () => Object.create(null);   // no inherited keys: "#sub-constructor" must not find anything
-const D = {subjects: [], subs: bare(), chapters: bare(), cards: bare(), order: [], core: [], pos: bare(), failed: [], mocks: []};
+const D = {subjects: [], subs: bare(), chapters: bare(), cards: bare(), order: [], core: [], pos: bare(), failed: [], mocks: [], rewards: {list: {}}};
 /* Fresh from the network when it answers; the browser's stored copy when it does not (train, lift, weak signal). */
 const getJSON = async p => {
   for (const cache of ['no-cache', 'force-cache']) {
@@ -761,6 +877,7 @@ const getJSON = async p => {
 async function load() {
   const idx = await getJSON('data/index.json');
   D.mocks = (Array.isArray(idx.mocks) ? idx.mocks : []).filter(m => m && m.id && m.file);
+  D.rewards = plain(idx.rewards); D.rewards.list = plain(D.rewards.list);
   /* One subject file that fails or does not parse costs that subject, not the whole app. */
   const files = await Promise.all(idx.subjects.map(s => getJSON('data/' + s.file).catch(e => { console.error(e); return null; })));
   if (!files.some(Boolean)) throw new Error('no deck loaded');
@@ -916,6 +1033,7 @@ function draw() {
   if (h.startsWith('sub-') && D.subs[h.slice(4)]) return openSubject(D.subs[h.slice(4)]);
   if (h === 'summary' && lastRound()) return openSummary();
   if (h === 'trophies') return openTrophies();
+  if (h === 'level') return openLevel();
   renderMenu(); show('menu');
   if (typeof freshen === 'function' && pageTag) freshen();
 }
@@ -962,6 +1080,7 @@ function renderMenu() {
     <p class="eyebrow">SQE1 · FLK2</p>
     <h1>Revision cards</h1>
     <div class="total">${bar(known, total)}<span class="total-n">${known}/${total}</span></div>
+    ${levelCard()}
   </header>
   <div class="go">`;
   if (lead) h += `<a class="btn primary cta" href="#study-missed">Repeat ${roundSize(missed)} missed</a>`;
@@ -993,7 +1112,7 @@ $('#menu-body').addEventListener('click', e => {
   const r = e.target.closest('[data-reset]');
   if (!r) return;
   if (r.dataset.reset === 'ask') confirmReset = true;
-  else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); store.set(KEY.c, null); game = newGame(); saveGame(); mock = newMock(); saveMock(); } confirmReset = false; }
+  else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); store.set(KEY.c, null); game = newGame(); game.xp = 0; saveGame(); mock = newMock(); saveMock(); } confirmReset = false; }
   renderMenu();
 });
 
@@ -1186,6 +1305,7 @@ function grade(known, fromDrag) {
   if (busy || !gradable() || (!fromDrag && Date.now() < gradeFrom)) return;
   busy = true;
   const id = session.queue[0];
+  let pts = 0;
   undo = {session: JSON.stringify(session), id, prev: progress[id], streak: game.streak};
   session.queue.shift();
   /* Only the first try in a round is recorded: a missed card that comes back later in the same round stays missed
@@ -1194,10 +1314,11 @@ function grade(known, fromDrag) {
     session.first[id] = known;
     const [s, m, t] = rec(id), now = minute(), waited = now - t;
     if (!known) progress[id] = [1, m + 1, now];
-    else if (!s || s === 1) { progress[id] = [2, m, now]; if (s === 1) game.fixed++; }
-    else if (s === 2 && waited >= RECHECK) progress[id] = [3, m, now];
+    else if (!s || s === 1) { progress[id] = [2, m, now]; if (s === 1) game.fixed++; pts = s ? 15 : 10; }   // a card put right is worth more than a new one
+    else if (s === 2 && waited >= RECHECK) { progress[id] = [3, m, now]; pts = 5; }
   } else if (st(id) === 1) progress[id] = [1, rec(id)[1], minute()];
   if (known) { game.streak++; game.best = Math.max(game.best, game.streak); } else { game.bad++; breakStreak(); }
+  undo.gain = pts; session.pts = (session.pts || 0) + earn(pts);
   saveGame();
   if (known) session.done++;
   else session.queue.splice(Math.min(3, session.queue.length), 0, id);
@@ -1230,7 +1351,9 @@ function undoLast() {
   turnNo++; busy = false;          // also while the card is still leaving, the last card of a round included
   session = JSON.parse(undo.session);
   if (undo.prev === undefined) delete progress[undo.id]; else progress[undo.id] = undo.prev;
-  game.streak = undo.streak; game.undone++; saveGame();
+  game.streak = undo.streak; game.undone++;
+  if (undo.gain) game.xp = Math.max(0, game.xp - undo.gain);   // the card's points go back too
+  saveGame();
   store.set(KEY.p, progress); saveSession();
   undo = null; renderCard(); heat(false); award();
 }
@@ -1260,7 +1383,8 @@ function closeRound() {
   const missed = ids.filter(id => !session.first[id]), right = ids.filter(id => session.first[id]);
   roundWon = [];
   awardRound({scope: session.scope, total: session.total, missed: missed.length, skips: session.skips || 0, more: / · more detail$/.test(session.title)});
-  store.set(KEY.l, {scope: session.scope, title: session.title, home: session.home || 'menu', ch: session.ch || null, total: session.total, missed, right, won: (session.won || []).concat(roundWon)});
+  session.pts = (session.pts || 0) + earn(session.total >= 5 ? (missed.length ? 20 : 40) : 0);   // for finishing the round, doubled if nothing was missed
+  store.set(KEY.l, {scope: session.scope, title: session.title, home: session.home || 'menu', ch: session.ch || null, total: session.total, pts: session.pts, missed, right, won: (session.won || []).concat(roundWon)});
   roundWon = null;
   store.set(KEY.s, null);
 }
@@ -1362,6 +1486,7 @@ function openSummary() {
   </header>
   <div class="marks">${mark('bad', 'again', missed.length, CROSS, 'Missed')}${mark('good', 'right', right.length, TICK, 'Right')}</div>
   ${fresh && l.won && l.won.length ? `<ul class="won" aria-label="Achievements won">${l.won.filter(id => ACHS[id]).map((id, i) => `<li style="animation-delay:${.35 + i * .12}s"><button class="chip" type="button" data-ach="${esc(id)}" aria-label="${esc(ACHS[id].t)}">${ICON[ACHS[id].icon]}</button></li>`).join('')}</ul>` : ''}
+  ${levelCard(fresh ? l.pts : 0)}
   <div class="go">`;
   /* Once half a round of missed cards has built up across the deck they lead; otherwise the next chapter does. */
   const more = ch && !unseen(ch.core).length ? unseen(ch.extra).length : 0;
@@ -1374,18 +1499,185 @@ function openSummary() {
   if (fresh) { fresh = false; confetti($('#v-summary'), missed.length ? 14 : 44); }
 }
 
+/* ---------- points, levels and coupons ----------
+   Points come from learning, not from tapping: a flashcard known for the first time, a missed one put right, a mock
+   question answered right (most the first time), a paper or sprint finished, an achievement, the first study of a
+   day. LEVELS[n] is the total that reaches level n; RANKS names each level. A level can carry a coupon, set in the
+   `rewards` part of data/index.json: {"list": {"1": "…", "2": "…"}, "show": "next" or "all"}. With no list there are
+   no coupons and the ladder shows only the ranks. */
+const LEVELS = [0, 100, 400, 1000, 2000, 3500, 5500, 8500, 12500, 18000, 25000];
+const RANKS = ['Law student', 'Paralegal', 'Trainee solicitor', 'Newly qualified', 'Associate', 'Senior associate', 'Partner', 'Senior partner', 'Judge', 'Lady Justice', 'Lady Chief Justice'];
+const TOP = LEVELS.length - 1;
+const levelOf = xp => { let l = 0; while (l < TOP && xp >= LEVELS[l + 1]) l++; return l; };
+const num = n => Math.round(n).toLocaleString('en-GB');
+const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return d; };
+const today = () => dayKey(new Date());
+const dayRun = () => game.days.last === today() || game.days.last === dayKey(daysAgo(1)) ? game.days.run : 0;   // a run that missed yesterday is over
+const rewardFor = l => { const r = D.rewards.list[l]; return typeof r === 'string' && r.trim() ? r.trim() : ''; };
+const hasRewards = () => Object.keys(D.rewards.list).some(rewardFor);
+/* Add points. The first of a day also counts the day (30 points, and more when days in a row reach 3, 7, 14 and
+   30). Returns what was added, so a round or a paper can say what it earned. */
+function earn(n) {
+  n = Math.max(0, Math.round(n || 0));
+  if (game.xp == null) return 0;
+  const day = today(), d = game.days;
+  let newDay = false;
+  if (n && d.last !== day) {
+    d.run = d.last === dayKey(daysAgo(1)) ? d.run + 1 : 1; d.best = Math.max(d.best, d.run); d.last = day; newDay = true;
+    n += 30 + ({3: 100, 7: 250, 14: 500, 30: 1000}[d.run] || 0);
+  }
+  if (!n) return 0;
+  game.xp += n; game.cal[day] = (game.cal[day] || 0) + n;
+  const days = Object.keys(game.cal).sort(); while (days.length > 70) delete game.cal[days.shift()];
+  for (let l = game.lv + 1, to = levelOf(game.xp); l <= to; l++) {
+    game.lv = l;
+    toast({icon: 'up', k: 'Level ' + l, t: RANKS[l]});
+    if (rewardFor(l)) { game.coup[l] = {got: Date.now()}; toast({icon: 'ticket', k: 'Coupon', t: rewardFor(l)}); }
+  }
+  saveGame();
+  const v = $('.view.on'), rep = v && (v.id === 'v-study' || v.id === 'v-exam') && $('.s-rep', v);
+  if (rep && !reduced) { const el = document.createElement('span'); el.className = 'gain'; el.textContent = '+' + n; rep.appendChild(el); setTimeout(() => el.remove(), 950); }
+  if (newDay) [[3, 'd3'], [7, 'd7'], [14, 'd14']].forEach(([k, id]) => { if (d.run >= k) unlock(id); });
+  return n;
+}
+/* The first time this version runs, count what she has already done, so she does not start from nothing: 10 for
+   each card she knows, 50 for each achievement, and her mock papers as they would have scored. After that, hand
+   out the coupon of any level she has reached and has none for (the list may have been set later). */
+function backPay() {
+  if (game.xp == null) {
+    let xp = D.order.filter(id => st(id) >= 2).length * 10 + won() * 50;
+    const done = plain(readMock().done);
+    Object.keys(done).forEach(k => { const a = plain(done[k]).last; if (a && a.total >= 20) xp += (a.score | 0) * 20 + (a.mode === 'exam' ? 300 : 150); });
+    game.xp = xp; game.lv = levelOf(xp);
+  }
+  for (let l = 1; l <= game.lv; l++) if (rewardFor(l) && !game.coup[l]) game.coup[l] = {got: Date.now()};
+  saveGame();
+}
+/* The strip that shows her level wherever points matter: the menu, and the end of a round or a paper (with what it
+   earned). It opens the level page. */
+function levelCard(gain) {
+  if (game.xp == null) return '';
+  const xp = game.xp, l = levelOf(xp), a = LEVELS[l], b = l < TOP ? LEVELS[l + 1] : a, run = dayRun();
+  const fresh = Object.keys(game.coup).some(k => rewardFor(k) && !game.coup[k].seen);
+  return `<a class="lvl" href="#level" aria-label="Level ${l}, ${esc(RANKS[l])}: ${num(xp)} points${run ? `, ${run} days in a row` : ''}">
+    <span class="seal">${l}${fresh ? '<i class="dot"></i>' : ''}</span>
+    <span class="lvl-m"><span class="lvl-t"><b>${esc(RANKS[l])}</b><span>${gain ? `<em>+${num(gain)}</em> · ` : ''}${l < TOP ? `${num(xp)}/${num(b)}` : num(xp)}</span></span>
+      <span class="xpbar"><i style="width:${l < TOP ? 100 * (xp - a) / (b - a) : 100}%"></i></span></span>
+    ${run ? `<span class="days">${ICON.calendar}${run}</span>` : '<span></span>'}${CHEVRON}</a>`;
+}
+function openLevel() {
+  if (game.xp == null) return nav('menu', true);
+  const xp = game.xp, l = levelOf(xp), a = LEVELS[l], b = l < TOP ? LEVELS[l + 1] : a, run = dayRun(), rewards = hasRewards(), all = D.rewards.show === 'all';
+  const week = [6, 5, 4, 3, 2, 1, 0].map(n => { const d = daysAgo(n); return {on: !!game.cal[dayKey(d)], now: !n, name: 'SMTWTFS'[d.getDay()]}; });
+  let h = `<header class="sheet-head">${trophyLink()}<a class="crumb" href="#menu" data-nav="back">← Back</a></header>
+  <div class="lv-hero">
+    <span class="seal" aria-label="Level ${l}">${l}</span>
+    <h1 class="lv-rank">${esc(RANKS[l])}</h1>
+    <div class="lv-bar"><span class="xpbar"><i style="width:${l < TOP ? 100 * (xp - a) / (b - a) : 100}%"></i></span>
+      <p class="lv-n"><span><b>${num(xp)}</b> points</span><span>${l < TOP ? `<b>${num(b - xp)}</b> to Level ${l + 1}` : 'Top of the ladder'}</span></p></div>
+  </div>
+  <div class="week" role="img" aria-label="Days studied this week">${week.map(d => `<span class="${d.on ? 'on' : ''}${d.now ? ' now' : ''}"><i>${d.on ? TICK : ''}</i>${d.name}</span>`).join('')}</div>
+  <p class="week-n">${ICON.calendar}<span><b>${run}</b> ${run === 1 ? 'day' : 'days'} in a row${game.days.best > run ? ` · best ${game.days.best}` : ''}</span></p>
+  <h2 class="setname">${rewards ? 'Coupons' : 'The ladder'}</h2>
+  <ul class="tickets">`;
+  for (let n = 1; n <= TOP; n++) {
+    const got = n <= l, c = game.coup[n], what = rewardFor(n), stub = `<span class="stub">LEVEL<b>${n}</b></span>`, at = `${esc(RANKS[n])} · ${num(LEVELS[n])} points`;
+    if (got && what && c) h += `<li><button class="ticket${c.used ? ' used' : ''}" type="button" data-coupon="${n}">${stub}<span class="what">${esc(what)}<small>${esc(RANKS[n])}</small></span><span class="state">${c.used ? '<span class="done">REDEEMED</span>' : '<span class="pill">Redeem</span>'}</span></button></li>`;
+    else if (got) h += `<li><div class="ticket reached">${stub}<span class="what">${esc(RANKS[n])}<small>${num(LEVELS[n])} points</small></span><span class="state">${TICK}</span></div></li>`;
+    else h += `<li><div class="ticket locked${n === l + 1 ? ' next' : ''}">${stub}<span class="what">${what ? (all || n === l + 1 ? esc(what) : 'A surprise') : esc(RANKS[n])}<small>${what ? at : num(LEVELS[n]) + ' points'}</small></span><span class="state">${ICON.lock}</span></div></li>`;
+  }
+  h += `</ul>
+  <details class="how"><summary>How points work</summary><ul>
+    <li><span>A new flashcard known first time</span><b>10</b></li>
+    <li><span>A missed flashcard put right</span><b>15</b></li>
+    <li><span>A mock question right (5 on a repeat)</span><b>20</b></li>
+    <li><span>A sprint finished</span><b>50</b></li>
+    <li><span>A paper finished in practice, or under exam conditions</span><b>150 · 300</b></li>
+    <li><span>A pass, and each star</span><b>200 · 100</b></li>
+    <li><span>An achievement</span><b>50</b></li>
+    <li><span>The first study of a day</span><b>30</b></li>
+  </ul></details>`;
+  $('#level-body').innerHTML = h;
+  show('level');
+  if (Object.keys(game.coup).some(k => !game.coup[k].seen)) { Object.keys(game.coup).forEach(k => { game.coup[k].seen = 1; }); saveGame(); }
+}
+/* A coupon is redeemed by sending it: the app draws it as a picture and hands it to the phone's share sheet
+   (WhatsApp, Messages, anything), then stamps it. The picture is drawn when the coupon is opened, so that sending
+   is one tap. */
+let couponFile = null, couponNo = 0;
+function couponPicture(n) {
+  const W = 1200, H = 760, c = document.createElement('canvas'), g = c.getContext('2d'), css = getComputedStyle(document.documentElement);
+  const display = css.getPropertyValue('--display').trim() || 'Georgia, serif', body = css.getPropertyValue('--body').trim() || 'sans-serif';
+  c.width = W; c.height = H;
+  g.fillStyle = '#0f1830'; g.fillRect(0, 0, W, H);
+  const x = 70, y = 90, w = W - 140, hh = H - 180, cut = x + 250, r = 22;
+  g.fillStyle = '#fffdf3'; g.beginPath();   // the ticket: rounded corners, a notch above and below the tear line
+  g.moveTo(x + r, y); g.lineTo(cut - 22, y); g.arc(cut, y, 22, Math.PI, 0, true); g.lineTo(x + w - r, y); g.arcTo(x + w, y, x + w, y + r, r);
+  g.lineTo(x + w, y + hh - r); g.arcTo(x + w, y + hh, x + w - r, y + hh, r); g.lineTo(cut + 22, y + hh); g.arc(cut, y + hh, 22, 0, Math.PI, true);
+  g.lineTo(x + r, y + hh); g.arcTo(x, y + hh, x, y + hh - r, r); g.lineTo(x, y + r); g.arcTo(x, y, x + r, y, r); g.fill();
+  g.strokeStyle = '#cfc7ad'; g.lineWidth = 4; g.setLineDash([14, 12]); g.beginPath(); g.moveTo(cut, y + 40); g.lineTo(cut, y + hh - 40); g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#ee79a5'; g.save(); g.translate(x + 30, y - 16); g.rotate(-.05); g.fillRect(0, 0, 190, 44); g.restore();   // a strip of tape
+  g.textAlign = 'center'; g.fillStyle = '#a3275a'; g.font = `700 30px ${body}`; g.fillText('L E V E L', x + 125, y + hh / 2 - 76);
+  g.fillStyle = '#1b2238'; g.font = `700 150px ${display}`; g.fillText(String(n), x + 125, y + hh / 2 + 70);
+  g.textAlign = 'left'; g.fillStyle = '#a3275a'; g.font = `700 30px ${body}`; g.fillText('C O U P O N', cut + 60, y + 100);
+  g.fillStyle = '#1b2238';
+  const words = rewardFor(n).split(/\s+/), maxW = x + w - cut - 120;
+  let size = 76, lines;
+  do {   // the prize, as large as fits in three lines
+    g.font = `700 ${size}px ${display}`; lines = [''];
+    words.forEach(wd => { const t = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + wd : wd; if (g.measureText(t).width > maxW && lines[lines.length - 1]) lines.push(wd); else lines[lines.length - 1] = t; });
+    size -= 6;
+  } while (lines.length > 3 && size > 34);
+  lines.forEach((t, i) => g.fillText(t, cut + 60, y + 208 + i * (size + 16)));
+  const c0 = game.coup[n] || {};
+  g.fillStyle = '#5c6479'; g.font = `400 34px ${body}`;
+  g.fillText(`${RANKS[n]} · earned ${new Date(c0.got || Date.now()).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}`, cut + 60, y + hh - 56);
+  return c;
+}
+function showCoupon(n) {
+  const c = game.coup[n]; if (!c || !rewardFor(n)) return;
+  couponNo = n; couponFile = null;
+  const draw = () => {
+    if (couponNo !== n) return;
+    const pic = couponPicture(n);
+    $('#cp-img').src = pic.toDataURL('image/png'); $('#cp-img').alt = `Coupon for level ${n}: ${rewardFor(n)}`;
+    if (pic.toBlob && typeof File === 'function') pic.toBlob(b => { if (b && couponNo === n) couponFile = new File([b], `coupon-level-${n}.png`, {type: 'image/png'}); }, 'image/png');
+  };
+  draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);   // again once the lettering has loaded
+  $('#cp-k').textContent = c.used ? 'Redeemed ' + new Date(c.used).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}) : 'Send it to redeem it';
+  $('#cp-send').textContent = c.used ? 'Send again' : 'Send to redeem';
+  $('#coupon').hidden = false; $('#cp-send').focus();
+}
+function sendCoupon() {
+  const n = couponNo, c = game.coup[n]; if (!c) return;
+  const text = `I'm redeeming my Level ${n} coupon: ${rewardFor(n)}`;
+  const used = () => { c.used = c.used || Date.now(); saveGame(); $('#coupon').hidden = true; if (here() === 'level') openLevel(); };
+  const plainText = () => { if (navigator.share) navigator.share({text}).then(used, () => {}); else { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); used(); } };
+  if (couponFile && navigator.canShare && navigator.canShare({files: [couponFile]})) navigator.share({files: [couponFile], text}).then(used, e => { if (e && e.name !== 'AbortError') plainText(); });
+  else plainText();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-coupon]');
+  if (t) return showCoupon(+t.dataset.coupon);
+  if (e.target.closest && e.target.closest('#cp-send')) return sendCoupon();
+  if (!$('#coupon').hidden && (e.target === $('#coupon') || e.target.closest('#cp-x'))) $('#coupon').hidden = true;
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#coupon').hidden) $('#coupon').hidden = true; });
+
 /* ---------- mock exams ----------
    M: the papers and their questions, fetched the first time a mock screen is opened. mock: her record (the paper in
    progress, each paper's attempts, the questions she last got wrong). X: the paper on screen, which is mock.cur when
    she is sitting or practising one, or a copy of a finished attempt when she is looking back through it. */
 const M = {sets: [], papers: bare(), q: bare(), ready: false, promise: null};
-const newMock = () => ({cur: null, done: {}, wrong: {}, fixed: 0});
+/* hist: for each question she has answered, [times right, times wrong, the minute of the last answer]. */
+const newMock = () => ({cur: null, done: {}, wrong: {}, fixed: 0, hist: {}, sprints: 0, cleared: 0});
 function readMock() {
   const m = Object.assign(newMock(), plain(store.get(KEY.m, null)));
-  m.done = plain(m.done); m.wrong = plain(m.wrong); m.fixed = +m.fixed || 0;
+  m.done = plain(m.done); m.wrong = plain(m.wrong); m.fixed = +m.fixed || 0; m.hist = plain(m.hist); m.sprints = m.sprints | 0; m.cleared = m.cleared | 0;
   const c = m.cur;
   if (!c || typeof c !== 'object' || !Array.isArray(c.order) || typeof c.paper !== 'string') m.cur = null;
-  else { c.ans = plain(c.ans); c.flag = plain(c.flag); c.checked = plain(c.checked); c.pos = Math.max(0, c.pos | 0); c.used = Math.max(0, +c.used || 0); c.limit = Math.max(0, +c.limit || 0); c.kind = c.kind === 'exam' ? 'exam' : 'practice'; c.streak = Math.max(0, c.streak | 0); }
+  else { c.ans = plain(c.ans); c.flag = plain(c.flag); c.checked = plain(c.checked); c.pos = Math.max(0, c.pos | 0); c.used = Math.max(0, +c.used || 0); c.limit = Math.max(0, +c.limit || 0); c.kind = c.kind === 'exam' ? 'exam' : 'practice'; c.streak = Math.max(0, c.streak | 0); c.pts = Math.max(0, c.pts | 0); c.tl = Array.isArray(c.tl) ? c.tl : []; c.ghost = Array.isArray(c.ghost) ? c.ghost : null; }
   return m;
 }
 let mock = readMock();
@@ -1395,6 +1687,33 @@ const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 const fmtClock = ms => { const t = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(t % 60).padStart(2, '0'); };
 const fmtSpan = min => { const h = Math.floor(min / 60), m = min % 60; return [h ? h + ' h' : '', m ? m + ' min' : ''].filter(Boolean).join(' '); };
 const doneRec = id => plain(mock.done[id]);
+const paperName = id => M.papers[id] ? M.papers[id].title : id === 'sprint' ? 'Sprint' : 'Wrong answers';
+const STAR = '<path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/>';
+const starRow = n => `<span class="stars" role="img" aria-label="${n} of 3 stars">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" ${i <= n ? 'class="on" ' : ''}aria-hidden="true">${STAR}</svg>`).join('')}</span>`;
+const starsFor = (pc, pass) => pc >= 80 ? 3 : pc >= 70 ? 2 : pc >= pass ? 1 : 0;   // under exam conditions only
+const offenders = () => Object.keys(mock.wrong).filter(id => M.q[id] && (mock.hist[id] || [0, 0])[1] >= 2);
+/* Note an answer in the question's history and say what it is worth: 20 the first time it is ever right, 5 after
+   that, and 30 more for putting right one she has had wrong twice or more. */
+function credit(q, ok) {
+  const h = mock.hist[q.id] || (mock.hist[q.id] = [0, 0, 0]), first = !h[0], offender = ok && mock.wrong[q.id] && h[1] >= 2;
+  h[ok ? 0 : 1]++; h[2] = minute();
+  if (offender) { mock.cleared++; unlock('off1'); }
+  return ok ? (first ? 20 : 5) + (offender ? 30 : 0) : 0;
+}
+/* Ten questions for a sprint: ones she has never seen first, then ones she last got wrong, then the ones she has
+   not seen for longest; no more than two from a subject unless she asked for one subject. */
+function sprintPick(sub, n) {
+  const pool = Object.keys(M.q).filter(id => !sub || M.q[id].s === sub).map(id => { const h = mock.hist[id]; return {id, r: !h ? 0 : mock.wrong[id] ? 1 : 2, t: h ? h[2] : 0, x: Math.random()}; }).sort((a, b) => a.r - b.r || a.t - b.t || a.x - b.x);
+  const per = {}, out = [];
+  for (const o of pool) { const k = M.q[o.id].s; if (!sub && per[k] >= 2) continue; per[k] = (per[k] || 0) + 1; out.push(o.id); if (out.length >= n) break; }
+  return out.sort(() => Math.random() - .5);
+}
+/* How she stands in each subject, from the last answer she gave to each question she has tried. */
+function readiness() {
+  const by = {};
+  Object.keys(M.q).forEach(id => { const q = M.q[id], b = by[q.s] || (by[q.s] = {all: 0, tried: 0, right: 0}), h = mock.hist[id]; b.all++; if (h) { b.tried++; if (h[0] && !mock.wrong[id]) b.right++; } });
+  return by;
+}
 
 function loadMocks() {
   if (M.ready) return Promise.resolve();
@@ -1417,6 +1736,12 @@ function loadMocks() {
     });
     if (!M.sets.length) throw new Error('no mock papers loaded');
     M.ready = true;
+    /* Papers finished before answers were kept question by question: take them from each paper's last attempt. */
+    const m = readMock();
+    if (!m.seeded) {
+      Object.keys(m.done).forEach(k => { const a = plain(m.done[k]).last, ans = plain(a && a.ans); Object.keys(ans).forEach(id => { if (M.q[id] && !m.hist[id]) m.hist[id] = ans[id] === M.q[id].ans ? [1, 0, 0] : [0, 1, 0]; }); });
+      m.seeded = 1; if (!X) { mock = m; saveMock(); }
+    }
   }).catch(e => { M.promise = null; throw e; });
   return M.promise;
 }
@@ -1432,28 +1757,44 @@ function withMocks(body, view, then) {
 /* The menu's way in: an exam script on the desk, with her best mark in red pen once she has one. */
 function mockTile() {
   mock = X && mock.cur === X ? mock : readMock();
-  const sat = Object.keys(mock.done).filter(k => k !== 'drill' && plain(mock.done[k]).best != null);
+  const sat = Object.keys(mock.done).filter(k => k !== 'drill' && k !== 'sprint' && plain(mock.done[k]).best != null);
   const best = sat.length ? Math.max(...sat.map(k => mock.done[k].best)) : null;
   return `<li><a class="tile mocktile" href="#mocks">${ICON.paper}<span class="tile-t" style="display:block">Mock exams<small>${mock.cur ? 'Paper in progress' : sat.length ? plural(sat.length, 'paper', 'papers') + ' sat' : 'Full papers, exam style'}</small></span>${best != null ? `<span class="pen" aria-label="Best mark ${best}%">${best}%</span>` : '<span></span>'}${CHEVRON}</a></li>`;
 }
 function scriptTile(p) {
   const r = doneRec(p.id), going = mock.cur && mock.cur.paper === p.id;
   return `<a class="script" href="#mock-${esc(p.id)}"><b>Session ${esc(p.session)}</b><small>${p.subjects.slice(0, 3).map(esc).join('<br>')}</small>
+    ${starRow(r.stars | 0)}
     ${going ? `<span class="going">In progress</span>` : ''}${r.best != null ? `<span class="pen" aria-label="Best mark ${r.best}%">${r.best}%</span>` : ''}
     <span class="meta">${p.q.length} questions<br>${fmtSpan(p.minutes)}</span></a>`;
 }
 function openMocks() {
   withMocks('#mocks-body', 'mocks', () => {
     mock = readMock();
-    const wrong = Object.keys(mock.wrong).filter(id => M.q[id]).length, busy = mock.cur && M.papers[mock.cur.paper];
-    let h = `<header class="sheet-head">${trophyLink()}<a class="crumb" href="#menu" data-nav="home">← Menu</a><h1>Mock exams</h1></header>`;
+    const wrong = Object.keys(mock.wrong).filter(id => M.q[id]).length, off = offenders().length, cur = mock.cur, busy = cur && (M.papers[cur.paper] || cur.paper === 'sprint');
+    const sure = busy ? ` data-sure="${esc(paperName(cur.paper))} is in progress and will be dropped. Tap again"` : '';
+    const papers = Object.keys(M.papers), got = papers.reduce((n, id) => n + (doneRec(id).stars | 0), 0);
+    let h = `<header class="sheet-head">${trophyLink()}<a class="crumb" href="#menu" data-nav="home">← Menu</a><h1>Mock exams</h1>
+      <p class="stars-n" aria-label="${got} of ${papers.length * 3} stars"><span class="stars"><svg viewBox="0 0 24 24" ${got ? 'class="on" ' : ''}aria-hidden="true">${STAR}</svg></span>${got}/${papers.length * 3}</p></header>
+    <div class="go" style="margin-top:14px">`;
+    if (cur && !M.papers[cur.paper]) h += `<a class="btn primary cta" href="#exam"><span>Carry on</span><small>${esc(cur.title)} · ${cur.order.filter(id => cur.checked[id]).length}/${cur.order.length}</small></a>`;
+    h += `<button class="btn sprint cta" type="button" data-start="sprint"${cur && cur.paper !== 'drill' ? sure : ''}><span>${ICON.bolt}Sprint</span><small>10 questions · 17 minutes</small></button>`;
+    if (wrong) h += `<div class="go-2"><button class="btn again cta" type="button" data-start="drill"${sure}><span>Wrong answers</span><small>${wrong} to put right</small></button>${off ? `<button class="btn again cta" type="button" data-start="drill" data-only="offenders"${sure}><span>Repeat offenders</span><small>${off} wrong twice or more</small></button>` : ''}</div>`;
+    h += `</div>`;
     M.sets.forEach(set => {
       [...new Set(set.papers.map(p => p.mock))].forEach(n => {
         h += `<h2 class="setname">${esc(set.title)} · Mock ${esc(n)}</h2><div class="scripts">${set.papers.filter(p => p.mock === n).map(scriptTile).join('')}</div>`;
       });
     });
-    if (mock.cur && mock.cur.paper === 'drill') h += `<div class="go" style="margin-top:30px"><a class="btn again" href="#exam">${ROTATE}Carry on with wrong answers</a></div>`;
-    else if (wrong) h += `<div class="go" style="margin-top:30px"><button class="btn again" type="button" data-start="drill"${busy ? ` data-sure="${esc(busy.title)} is in progress and will be dropped. Tap again"` : ''}>${ROTATE}Wrong answers · ${Math.min(10, wrong)}${wrong > 10 ? ' of ' + wrong : ''}</button></div>`;
+    /* readiness: once she has tried a few questions, how each subject stands against the pass line; a tap starts
+       a sprint on that subject */
+    const by = readiness(), tried = Object.keys(by).reduce((n, k) => n + by[k].tried, 0), right = Object.keys(by).reduce((n, k) => n + by[k].right, 0);
+    if (tried >= 10) {
+      h += `<h2 class="setname">Readiness</h2><p class="ready-n"><b>${pct(right, tried)}%</b> right on the ${tried} of ${Object.keys(M.q).length} questions tried</p><ul class="ready">`
+        + Object.keys(SUBJ).filter(k => by[k]).map(k => { const b = by[k], p = b.tried ? b.right / b.tried : 0;
+          return `<li><button type="button" data-start="sprint" data-sub="${k}"${sure} aria-label="${esc(SUBJ[k])}: ${b.tried ? pct(b.right, b.tried) + ' per cent right' : 'not tried yet'}. Start a sprint on it"><span>${esc(SUBJ[k])}</span><b>${b.tried ? pct(b.right, b.tried) + '%' : '–'}</b>${ICON.bolt}
+            <span class="meter"><i style="width:${p * 100}%;background:${hue(p)}"></i></span><small>${b.tried}/${b.all} tried</small></button></li>`; }).join('') + `</ul>`;
+    }
     $('#mocks-body').innerHTML = h;
     show('mocks');
   });
@@ -1490,12 +1831,17 @@ document.addEventListener('click', e => {
   if (!b || !M.ready) return;
   if (b.dataset.sure && !b.dataset.armed) { b.dataset.armed = '1'; b.innerHTML = `<span>${esc(b.dataset.sure)}</span>`; return; }
   mock = readMock();
-  const kind = b.dataset.start, p = M.papers[b.dataset.paper];
-  let order;
-  if (kind === 'drill') order = Object.keys(mock.wrong).filter(id => M.q[id]).sort((x, y) => mock.wrong[x] - mock.wrong[y]).slice(0, 10);
-  else if (p) order = p.q.slice();
+  const kind = b.dataset.start, p = M.papers[b.dataset.paper], sub = SUBJ[b.dataset.sub] ? b.dataset.sub : '';
+  let order, title = p && p.title, limit = 0, ghost = null;
+  if (kind === 'drill') { const off = offenders(); order = (b.dataset.only ? off : Object.keys(mock.wrong).filter(id => M.q[id])).sort((x, y) => (off.includes(y) - off.includes(x)) || mock.wrong[x] - mock.wrong[y]).slice(0, 10); title = b.dataset.only ? 'Repeat offenders' : 'Wrong answers'; }
+  else if (kind === 'sprint') { order = sprintPick(sub, 10); title = sub ? 'Sprint · ' + SUBJ[sub] : 'Sprint'; limit = order.length * 102000; }
+  else if (p) {
+    order = p.q.slice(); if (kind === 'exam') limit = p.minutes * 60000;
+    const last = doneRec(p.id).last;   // under exam conditions she races her last timed attempt at this paper
+    if (kind === 'exam' && last && last.mode === 'exam' && Array.isArray(last.tl) && last.tl.length >= 10) ghost = last.tl;
+  }
   if (!order || !order.length) return;
-  mock.cur = {paper: kind === 'drill' ? 'drill' : p.id, kind: kind === 'exam' ? 'exam' : 'practice', title: kind === 'drill' ? 'Wrong answers' : p.title, order, ans: {}, flag: {}, checked: {}, pos: 0, streak: 0, used: 0, limit: kind === 'exam' ? p.minutes * 60000 : 0, cards: 0, at: Date.now()};
+  mock.cur = {paper: p ? p.id : kind, kind: kind === 'exam' ? 'exam' : 'practice', title, order, ans: {}, flag: {}, checked: {}, pos: 0, streak: 0, pts: 0, used: 0, limit, ghost, tl: [], cards: 0, at: Date.now()};
   saveMock();
   nav('exam');
 });
@@ -1524,7 +1870,7 @@ function openReview(pid, which) {
     const order = all.filter(id => which === 'wrong' ? !ok(id) : which === 'right' ? ok(id) : which === 'flag' ? flag[id] : true);
     if (!order.length) return nav('result-' + pid, true);
     const num = {}; all.forEach((id, i) => { num[id] = i + 1; });
-    X = {paper: pid, kind: 'review', title: (M.papers[pid] ? M.papers[pid].title : 'Wrong answers') + ' · ' + {wrong: 'wrong', right: 'right', flag: 'flagged', all: 'all'}[which], order, ans, flag, checked: {}, pos: 0, num};
+    X = {paper: pid, kind: 'review', title: paperName(pid) + ' · ' + {wrong: 'wrong', right: 'right', flag: 'flagged', all: 'all'}[which], order, ans, flag, checked: {}, pos: 0, num};
     showExam();
   });
 }
@@ -1532,16 +1878,16 @@ function showExam() {
   const v = $('#v-exam');
   v.dataset.mode = X.kind;
   $('#x-title').textContent = X.title;
-  $('#x-clock').hidden = X.kind !== 'exam';
+  $('#x-clock').hidden = X.kind === 'review' || !X.limit;
   $('#x-flag').hidden = X.kind === 'review';
   $('#x-done').hidden = X.kind !== 'review';
   $('#x-pace').textContent = ''; $('#x-pace').className = '';
-  const out = '#' + (X.kind === 'review' ? 'result-' + X.paper : X.paper === 'drill' ? 'mocks' : 'mock-' + X.paper);
+  const out = '#' + (X.kind === 'review' ? 'result-' + X.paper : M.papers[X.paper] ? 'mock-' + X.paper : 'mocks');
   $('#x-back').href = $('#x-done').href = $('#x-leave').href = out;
   $('#x-back').setAttribute('aria-label', X.kind === 'review' ? 'Back to the result' : 'Leave the paper');
   $('#x-leave').textContent = X.kind === 'review' ? 'Back to the result' : 'Leave and carry on later';
   show('exam'); drawQ(true); heat(false);
-  if (X.kind === 'exam') startClock();
+  if (X.kind !== 'review' && X.limit) startClock();
 }
 /* Leaving the paper (the arrow, Back, another screen): the clock stops and her place is kept. */
 function leaveExam() {
@@ -1596,6 +1942,7 @@ function afterMark(q, ok) {
 function pick(i) {
   const q = xq();
   if (!q || shown(q.id) || !(i >= 0 && i < q.opts.length)) return;
+  if (X.kind === 'exam' && X.ans[q.id] == null) X.tl.push(Math.round(X.used / 1000));   // when each question first got an answer: the pace her next attempt races
   if (X.ans[q.id] === i && X.kind === 'exam') delete X.ans[q.id]; else X.ans[q.id] = i;   // under exam conditions a second tap clears the answer
   saveMock(); drawQ(false);
 }
@@ -1604,9 +1951,11 @@ function checkQ() {
   if (X.kind !== 'practice' || X.checked[id] || X.ans[id] == null) return;
   const ok = X.ans[id] === q.ans;
   X.checked[id] = 1;
+  const worth = credit(q, ok);
   X.cards = (X.cards || 0) + afterMark(q, ok);
   if (ok) { X.streak = (X.streak | 0) + 1; game.best = Math.max(game.best, X.streak); }
   else { if (X.streak >= 2) fire.puff(); X.streak = 0; }
+  X.pts += earn(worth);
   saveGame(); store.set(KEY.p, progress); saveMock();
   try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
   drawQ(false); heat(ok); award();
@@ -1645,7 +1994,7 @@ const closeGrid = () => { $('#x-gridpop').hidden = true; };
 function startClock() { stopClock(); tickAt = performance.now(); clock = setInterval(tick, 250); tick(); }
 function stopClock() { if (clock) { clearInterval(clock); clock = 0; } }
 function tick() {
-  if (!X || X.kind !== 'exam') return stopClock();
+  if (!X || X.kind === 'review' || !X.limit) return stopClock();
   const now = performance.now();
   if ($('#v-exam').classList.contains('on') && !document.hidden) X.used += Math.max(0, Math.min(1000, now - tickAt));
   tickAt = now;
@@ -1654,9 +2003,12 @@ function tick() {
   $('#x-wax').style.height = Math.max(0, Math.min(100, 100 * left / X.limit)) + '%';
   box.classList.toggle('low', left < 15 * 60000 && left >= 5 * 60000); box.classList.toggle('out', left < 5 * 60000);
   /* pace: how many answers ahead of or behind an even spread of the time she is */
-  const diff = X.order.filter(id => X.ans[id] != null).length - Math.floor(X.order.length * X.used / X.limit), pace = $('#x-pace');
-  pace.textContent = X.used < 60000 || Math.abs(diff) < 3 ? '' : diff > 0 ? `${diff} ahead` : `${-diff} behind`;
-  pace.className = diff > 0 ? 'ahead' : 'behind';
+  if (X.kind === 'exam') {
+    const done = X.order.filter(id => X.ans[id] != null).length, pace = $('#x-pace'), than = X.ghost ? ' of last time' : '';
+    const diff = done - (X.ghost ? X.ghost.filter(t => t * 1000 <= X.used).length : Math.floor(X.order.length * X.used / X.limit));
+    pace.textContent = X.used < 60000 || Math.abs(diff) < (X.ghost ? 2 : 3) ? '' : diff > 0 ? `${diff} ahead${than}` : `${-diff} behind${than}`;
+    pace.className = diff > 0 ? 'ahead' : 'behind';
+  }
   if (now - savedAt > 5000) { savedAt = now; saveMock(); }
   if (left <= 0) finishPaper(true);
 }
@@ -1665,17 +2017,23 @@ function finishPaper(timeUp) {
   if (!X || X.kind === 'review') return;
   stopClock(); closeGrid();
   const total = X.order.length, bySub = {};
-  let score = 0, cards = X.cards || 0;
+  let score = 0, cards = X.cards || 0, worth = 0;
   X.order.forEach(id => {
     const q = M.q[id], ok = X.ans[id] === q.ans, b = bySub[q.s] || (bySub[q.s] = [0, 0]);
     b[1]++; if (ok) { b[0]++; score++; }
     /* In practice mode the checked ones were dealt with as she went. A question left blank counts against the mark
        but says nothing about what she knows: it sends no flashcards back and stays off the wrong-answers list. */
-    if (!X.checked[id] && X.ans[id] != null) cards += afterMark(q, ok);
+    if (!X.checked[id] && X.ans[id] != null) { worth += credit(q, ok); cards += afterMark(q, ok); }
   });
   store.set(KEY.p, progress);
   const p = M.papers[X.paper], pc = pct(score, total), r = mock.done[X.paper] = plain(mock.done[X.paper]), before = r.best;
-  const a = {mode: X.kind, at: Date.now(), used: Math.round(X.used), limit: X.limit, total, score, ans: X.ans, flag: X.flag, order: X.order, bySub, cards, timeUp: !!timeUp, won: []};
+  const a = {mode: X.kind, at: Date.now(), used: Math.round(X.used), limit: X.limit, total, score, ans: X.ans, flag: X.flag, order: X.order, bySub, cards, timeUp: !!timeUp, won: [], tl: X.tl, was: r.last && r.last.total === total ? r.last.score : null, stars: 0};
+  /* Points for finishing: in proportion to how much of it she answered, so a paper handed in blank earns nothing. */
+  const full = X.order.filter(id => X.ans[id] != null).length / total;
+  if (p) {
+    worth += Math.round((X.kind === 'exam' ? 300 : 150) * full);
+    if (X.kind === 'exam') { a.stars = starsFor(pc, p.set.pass); if (a.stars) worth += 200; if (a.stars > (r.stars | 0)) { worth += (a.stars - (r.stars | 0)) * 100; r.stars = a.stars; } }
+  } else if (X.paper === 'sprint' && full === 1) { worth += score === total ? 100 : 50; mock.sprints++; }
   roundWon = [];
   if (p) {
     if (X.kind === 'exam') {
@@ -1690,6 +2048,10 @@ function finishPaper(timeUp) {
     if (before != null && pc > before) unlock('mbeat');
   }
   if (mock.fixed >= 10) unlock('mdrill');
+  if (mock.sprints >= 1) unlock('sp1');
+  if (mock.sprints >= 10) unlock('sp10');
+  if (a.stars >= 3) unlock('st3');
+  if (M.sets.every(set => set.papers.every(x => (x.id === X.paper ? a.stars : plain(mock.done[x.id]).stars | 0) >= 3))) unlock('st18');
   r.last = a; r.best = before == null ? pc : Math.max(before, pc);
   r.hist = (Array.isArray(r.hist) ? r.hist : []).concat({at: a.at, mode: a.mode, score, total}).slice(-12);
   if (p) {
@@ -1698,6 +2060,7 @@ function finishPaper(timeUp) {
     if (M.sets.every(set => set.papers.every(x => plain(mock.done[x.id]).last))) unlock('mall');
   }
   a.won = roundWon; roundWon = null;
+  a.pts = (X.pts | 0) + earn(worth);
   const pid = X.paper;
   mock.cur = null; saveMock();
   X = null; freshResult = true;
@@ -1722,17 +2085,20 @@ function openResult(pid) {
       ? `<a class="mark ${cls}" href="#review-${esc(pid)}-${which}" aria-label="${label}: ${n}. Look through them"><span class="mark-n">${icon}<b>${n}</b></span><span class="mark-go">Review</span></a>`
       : `<span class="mark ${cls} none" aria-label="${label}: 0"><span class="mark-n">${icon}<b>0</b></span></span>`;
     let h = `<header class="sheet-head fin${passed ? ' clean' : ''}">${trophyLink()}
-      <p class="fin-where">${esc(p ? p.set.title + ' · ' + p.title : 'Wrong answers')} · ${a.mode === 'exam' ? 'exam conditions' : 'practice'}</p>
+      <p class="fin-where">${esc(p ? p.set.title + ' · ' + p.title + (a.mode === 'exam' ? ' · exam conditions' : ' · practice') : paperName(pid))}</p>
       <div class="res-row"><h1 class="score" aria-label="${a.score} of ${a.total}, ${pc} per cent"><span class="score-n"><span id="res-n">${freshResult ? 0 : a.score}</span><i>/${a.total}</i></span></h1><span class="res-pct">${pc}%</span>${passed ? `<span class="stampd">PASS</span>` : ''}</div>
       ${p ? `<div class="passbar">${bar(a.score, a.total)}<span class="line" style="left:${pass}%"></span><small style="left:${pass}%">pass line ${pass}%</small></div>` : bar(a.score, a.total)}
     </header>`;
-    if (a.mode === 'exam' && a.limit) h += `<p class="res-meta"><span><b>${fmtClock(a.used)}</b> of ${fmtClock(a.limit)} used</span><span><b>${fmtClock(a.used / a.total)}</b> a question</span>${a.timeUp ? '<span>Time ran out</span>' : ''}</p>`;
-    h += `<div class="marks${nFlag ? ' three' : ''}"${p && !(a.mode === 'exam' && a.limit) ? ' style="margin-top:44px"' : ''}>${tile('bad', 'wrong', nWrong, CROSS, 'Wrong')}${tile('good', 'right', nRight, TICK, 'Right')}${nFlag ? tile('flagd', 'flag', nFlag, ICON.flag, 'Flagged') : ''}</div>`;
+    const change = a.was == null ? '' : a.score > a.was ? `<span class="up">▲ ${a.score - a.was} on last time</span>` : a.score < a.was ? `<span class="down">▼ ${a.was - a.score} on last time</span>` : '<span>Same as last time</span>';
+    if (a.limit || change) h += `<p class="res-meta">${a.limit ? `<span><b>${fmtClock(a.used)}</b> of ${fmtClock(a.limit)} used</span><span><b>${fmtClock(a.used / a.total)}</b> a question</span>` : ''}${a.timeUp ? '<span>Time ran out</span>' : ''}${change}</p>`;
+    if (p && a.mode === 'exam') h += `<div class="res-stars" role="img" aria-label="${a.stars | 0} of 3 stars">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" ${i <= a.stars ? `class="on" style="animation-delay:${freshResult ? .9 + i * .22 : 0}s" ` : ''}aria-hidden="true">${STAR}</svg>`).join('')}</div>`;
+    h += `<div class="marks${nFlag ? ' three' : ''}"${p && !(a.limit || change) ? ' style="margin-top:44px"' : ''}>${tile('bad', 'wrong', nWrong, CROSS, 'Wrong')}${tile('good', 'right', nRight, TICK, 'Right')}${nFlag ? tile('flagd', 'flag', nFlag, ICON.flag, 'Flagged') : ''}</div>`;
     if (freshResult && Array.isArray(a.won) && a.won.length) h += `<ul class="won" aria-label="Achievements won">${a.won.filter(id => ACHS[id]).map((id, i) => `<li style="animation-delay:${1.1 + i * .12}s"><button class="chip" type="button" data-ach="${esc(id)}" aria-label="${esc(ACHS[id].t)}">${ICON[ACHS[id].icon]}</button></li>`).join('')}</ul>`;
     const subs = Object.keys(plain(a.bySub));
     if (subs.length > 1) h += `<ul class="subs">${Object.keys(SUBJ).filter(k => a.bySub[k]).map(k => `<li><span>${esc(SUBJ[k])}</span><b>${a.bySub[k][0]}/${a.bySub[k][1]}</b>${bar(a.bySub[k][0], a.bySub[k][1])}</li>`).join('')}</ul>`;
     if (a.cards) h += `<div class="cardsback"><span><b>${plural(a.cards, 'flashcard', 'flashcards')}</b> behind your wrong answers ${a.cards === 1 ? 'is' : 'are'} back in your missed pile.</span>${missed ? `<a class="btn again" href="#study-missed">Repeat ${roundSize(missed)} missed</a>` : ''}</div>`;
-    h += `<div class="go"><a class="btn primary" href="#mocks" data-nav="home">Back to mock exams</a></div>`;
+    h += levelCard(freshResult ? a.pts : 0);
+    h += `<div class="go">${pid === 'sprint' ? `<button class="btn sprint cta" type="button" data-start="sprint"><span>${ICON.bolt}Another sprint</span><small>10 questions · 17 minutes</small></button>` : ''}<a class="btn ${pid === 'sprint' ? 'line' : 'primary'}" href="#mocks" data-nav="home">Back to mock exams</a></div>`;
     $('#result-body').innerHTML = h;
     show('result');
     if (freshResult) {
@@ -1812,6 +2178,8 @@ const ICON = {
   bars: svg('M5 4h14v16H5zM9 4v16M12 4v16M15 4v16'),
   gavel: svg('M13.5 3.5l7 7-2.5 2.5-7-7zM14.5 9.5L4 20M3 21h8'),
   scales: svg('M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0L5 7zM19 7l-2.5 6a3 3 0 0 0 5 0L19 7z'),
+  ticket: svg('M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6zM14.5 6v2.2M14.5 10.9v2.2M14.5 15.8V18'),
+  lock: svg('M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9h-13z'),
   paper: svg('M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7M9 8h3'),
   pen: svg('M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1zM14.5 6.5l3 3'),
   target: svg('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z'),
@@ -1862,7 +2230,15 @@ const ACH = [
   {id: 'mbeat', icon: 'up', t: 'Fresh evidence', d: 'Beat your best mark on a paper'},
   {id: 'mday', icon: 'calendar', t: 'Both sittings', d: 'Sit both sessions of one mock under exam conditions'},
   {id: 'mdrill', icon: 'undo', t: 'Lessons learned', d: 'Put right 10 questions you got wrong'},
-  {id: 'mall', icon: 'stack', t: 'Seen it all', d: 'Finish every mock paper'}
+  {id: 'mall', icon: 'stack', t: 'Seen it all', d: 'Finish every mock paper'},
+  {id: 'sp1', icon: 'bolt', t: 'Summary trial', d: 'Finish a sprint'},
+  {id: 'sp10', icon: 'bolt', t: 'Fast track', d: 'Finish ten sprints'},
+  {id: 'st3', icon: 'star', t: 'Three-star judgment', d: 'Three stars on a paper'},
+  {id: 'st18', icon: 'crown', t: 'Full bench', d: 'Three stars on every paper'},
+  {id: 'off1', icon: 'shield', t: 'Rehabilitated', d: 'Put right a question you had wrong twice'},
+  {id: 'd3', icon: 'calendar', t: 'Good behaviour', d: 'Study three days in a row'},
+  {id: 'd7', icon: 'calendar', t: 'A week on the record', d: 'Study seven days in a row'},
+  {id: 'd14', icon: 'calendar', t: 'Standing order', d: 'Study fourteen days in a row'}
 ];
 const ACHS = {}; ACH.forEach(a => { ACHS[a.id] = a; });
 const won = () => ACH.filter(a => game.ach[a.id]).length;
@@ -1877,7 +2253,7 @@ function toast(a) {
   toasting = true;
   const el = document.createElement('div'), t = toasts.shift();
   el.className = 'toast';
-  el.innerHTML = `<span class="badge">${ICON[t.icon]}</span><span class="toast-t"><small>Achievement</small><b>${esc(t.t)}</b></span>`;
+  el.innerHTML = `<span class="badge">${ICON[t.icon]}</span><span class="toast-t"><small>${esc(t.k || 'Achievement')}</small><b>${esc(t.t)}</b></span>`;
   $('#toasts').appendChild(el);
   setTimeout(() => el.classList.add('out'), 2100);
   setTimeout(() => { el.remove(); toasting = false; toast(); }, 2500);
@@ -1905,6 +2281,7 @@ function unlock(id) {
   game.ach[id] = Date.now(); saveGame();
   if (roundWon) roundWon.push(id);
   else { toast(ACHS[id]); if (session) (session.won = session.won || []).push(id); }
+  if (game.xp != null) earn(50);
 }
 const finished = ch => !unseen(ch.core).length;
 /* After every mark: runs, tallies, and how much of the deck is known. */
@@ -2148,7 +2525,7 @@ function freshen() {
   });
 }
 document.addEventListener('visibilitychange', freshen);
-load().then(() => { route(); freshen(); keepOffline(['data/index.json'].concat(D.subjects.map(s => 'data/' + s.file), D.mocks.map(m => 'data/' + m.file))); }).catch(err => {
+load().then(() => { backPay(); route(); freshen(); keepOffline(['data/index.json'].concat(D.subjects.map(s => 'data/' + s.file), D.mocks.map(m => 'data/' + m.file))); }).catch(err => {
   $('#menu-body').innerHTML = `<p class="state">The cards did not load.</p><button class="btn line" type="button" data-reload>Try again</button>`;
   console.error(err);
 });
@@ -2160,7 +2537,7 @@ function catchUp(e) {
   if (snap() === mine) return;
   mine = snap();
   progress = plain(store.get(KEY.p, {}));
-  game = Object.assign(newGame(), plain(store.get(KEY.g, null))); game.ach = plain(game.ach);
+  game = readGame();
   route();
 }
 document.addEventListener('visibilitychange', catchUp);
