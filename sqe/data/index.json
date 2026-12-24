@@ -40,5 +40,12 @@
    "title": "Ethics and Professional Conduct",
    "file": "epc.json"
   }
+ ],
+ "mocks": [
+  {
+   "id": "flk2",
+   "title": "FLK2",
+   "file": "mock-flk2.json"
+  }
  ]
 }

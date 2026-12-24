@@ -202,7 +202,9 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .sheet-head h1{font-size:clamp(28px,6vw,38px)}
 .sheet-head .bar{height:12px;margin-top:4px}
 .crumb{font-size:15px;font-weight:700;text-decoration:none;padding:10px 12px 10px 0;justify-self:start;color:var(--ink-2)}
-.sec+.state{margin:60px 0;color:var(--ink-2)}
+.state{margin:60px 0 20px;color:var(--ink-2)}
+.sheet-head{position:relative}
+.sheet-head .trophy{top:14px}
 
 /* ---------- refinements ---------- */
 /* menu CTA no longer pushes the grid wider than the screen */
@@ -330,30 +332,35 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .s-rep{display:flex;align-items:center;justify-content:space-between}
 #s-rep{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
 #s-rep:not(:empty){padding:1px 8px;border-radius:99px;background:rgba(15,24,48,.78)}
-#v-study[data-heat] .s-title,#v-study[data-heat] .prog-n,#v-study[data-heat] .s-back{text-shadow:0 1px 3px rgba(8,12,26,.95),0 0 10px rgba(8,12,26,.9)}
-#v-study[data-heat] .s-undo{background:rgba(15,24,48,.72)}
+.hot[data-heat] .s-title,.hot[data-heat] .prog-n,.hot[data-heat] .s-back{text-shadow:0 1px 3px rgba(8,12,26,.95),0 0 10px rgba(8,12,26,.9)}
+.hot[data-heat] .s-undo{background:rgba(15,24,48,.72)}
 #s-rep svg{width:13px;height:13px}
 .streak{display:inline-flex;align-items:center;gap:3px;padding:1px 9px 1px 6px;border-radius:99px;background:rgba(15,24,48,.78);color:#ffb04a;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;opacity:0;transform:scale(.6);transform-origin:left center;transition:opacity .2s ease,transform .25s cubic-bezier(.3,1.5,.5,1)}
 .streak.on{opacity:1;transform:none}
 .streak svg{width:16px;height:16px;fill:rgba(255,150,40,.35)}
 .streak.pop b{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
-#v-study[data-heat="3"] .streak,#v-study[data-heat="4"] .streak{font-size:17px;color:#ffc061}
-#v-study[data-heat="5"] .streak{font-size:19px;color:#ffe08a;text-shadow:0 0 12px #ff7a1a}
+.hot[data-heat="3"] .streak,.hot[data-heat="4"] .streak{font-size:17px;color:#ffc061}
+.hot[data-heat="5"] .streak{font-size:19px;color:#ffe08a;text-shadow:0 0 12px #ff7a1a}
 .fire{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .fire.front{z-index:5}
 /* the room warms as the run grows */
-#v-study::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease;background:radial-gradient(130% 75% at 50% 110%,rgba(255,110,20,.6),rgba(255,60,0,.2) 45%,transparent 72%)}
-#v-study[data-heat="2"]::before{opacity:.2}
-#v-study[data-heat="3"]::before{opacity:.5}
-#v-study[data-heat="4"]::before{opacity:.8}
-#v-study[data-heat="5"]::before{opacity:.9;animation:glow 1.1s ease-in-out infinite alternate}
+.hot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease;background:radial-gradient(130% 75% at 50% 110%,rgba(255,110,20,.6),rgba(255,60,0,.2) 45%,transparent 72%)}
+.hot[data-heat="2"]::before{opacity:.2}
+.hot[data-heat="3"]::before{opacity:.5}
+.hot[data-heat="4"]::before{opacity:.8}
+.hot[data-heat="5"]::before{opacity:.9;animation:glow 1.1s ease-in-out infinite alternate}
 @keyframes glow{to{opacity:.6}}
-#v-study[data-heat="1"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 18px rgba(255,150,40,.22)}
-#v-study[data-heat="2"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 30px rgba(255,140,30,.42)}
-#v-study[data-heat="3"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 48px 2px rgba(255,130,20,.6)}
-#v-study[data-heat="4"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 74px 6px rgba(255,120,10,.75)}
-#v-study[data-heat="5"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 110px 12px rgba(255,105,0,.9)}
-#v-study[data-heat="3"] .prog-track,#v-study[data-heat="4"] .prog-track,#v-study[data-heat="5"] .prog-track{box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 0 16px rgba(255,130,20,.6)}
+.hot[data-heat="1"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 18px rgba(255,150,40,.22)}
+.hot[data-heat="1"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 18px rgba(255,150,40,.22)}
+.hot[data-heat="2"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 30px rgba(255,140,30,.42)}
+.hot[data-heat="2"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 30px rgba(255,140,30,.42)}
+.hot[data-heat="3"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 48px 2px rgba(255,130,20,.6)}
+.hot[data-heat="3"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 48px 2px rgba(255,130,20,.6)}
+.hot[data-heat="4"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 74px 6px rgba(255,120,10,.75)}
+.hot[data-heat="4"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 74px 6px rgba(255,120,10,.75)}
+.hot[data-heat="5"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 110px 12px rgba(255,105,0,.9)}
+.hot[data-heat="5"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 110px 12px rgba(255,105,0,.9)}
+.hot[data-heat="3"] .prog-track,.hot[data-heat="4"] .prog-track,.hot[data-heat="5"] .prog-track{box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 0 16px rgba(255,130,20,.6)}
 .stage.shake{animation:shake .28s ease}
 @keyframes shake{25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,2px)}}
 .combo{position:absolute;left:50%;top:38%;z-index:6;display:flex;align-items:center;gap:6px;color:#ffe08a;font:700 64px/1 var(--display);text-shadow:0 0 24px #ff7a1a,0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:combo 1s cubic-bezier(.2,.9,.3,1) forwards}
@@ -361,7 +368,7 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 @keyframes combo{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}32%{transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1.05)}}
 
 /* finish screen: a cross and a tick, each a button that runs those cards again */
-.marks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.marks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
 .mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;padding:14px 8px 12px;border-radius:16px;border:2px solid;text-decoration:none;cursor:pointer;font:700 32px/1 var(--body);font-variant-numeric:tabular-nums;transition:transform .09s ease,box-shadow .09s ease}
 .mark-n{display:flex;align-items:center;gap:10px}
 .mark-n svg{width:30px;height:30px}
@@ -426,6 +433,120 @@ a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
 .modal .btn{width:100%}
 @keyframes fade{from{opacity:0}}
 
+/* ---------- mock exams ---------- */
+/* On the menu and the hub a paper is an exam script lying on the desk: cream paper, a folded corner, and once it
+   has been sat, its mark ringed in red pen. */
+.mocktile{grid-template-columns:auto minmax(0,1fr) auto auto;background:#fffdf3;border-color:#fffdf3;color:var(--card-ink)}
+@media (hover:hover){.mocktile:hover{background:#fff;border-color:#fff}}
+.mocktile .tile-t{font-size:20px}
+.mocktile .tile-n,.mocktile .tile-go{color:var(--card-ink-2)}
+.mocktile>svg:first-child{width:26px;height:26px;color:var(--card-tape-ink)}
+.mocktile small{display:block;font:400 14px/1.3 var(--body);color:var(--card-ink-2)}
+.pen{display:inline-grid;place-items:center;min-width:54px;padding:5px 9px 3px;border:2.5px solid #c8323a;border-radius:50%;color:#c8323a;font:italic 700 19px/1 var(--display);transform:rotate(-7deg);font-variant-numeric:lining-nums}
+.setname{margin:30px 0 10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.setname:first-of-type{margin-top:22px}
+.scripts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.script{position:relative;display:grid;align-content:start;gap:6px;min-height:168px;padding:16px 14px 14px;border-radius:5px 22px 5px 5px;background:#fffdf3;color:var(--card-ink);text-decoration:none;box-shadow:0 2px 3px rgba(0,0,0,.3),0 18px 30px -16px rgba(0,0,0,.8);transform:rotate(-1.1deg);transition:transform .12s ease}
+.script:nth-child(even){transform:rotate(.9deg)}
+.script:active{transform:scale(.97)}
+.script::after{content:"";position:absolute;top:0;right:0;width:22px;height:22px;background:linear-gradient(225deg,var(--desk) 50%,#d9d3bd 50%);border-radius:0 0 0 5px}
+.script b{font:700 21px/1.15 var(--display)}
+.script small{font-size:14px;line-height:1.35;color:var(--card-ink-2)}
+.script .meta{margin-top:auto;font-size:13px;line-height:1.4;color:var(--card-ink-2);font-variant-numeric:tabular-nums}
+.script .pen{position:absolute;right:10px;bottom:12px}
+.script .going{justify-self:start;margin-top:4px;padding:3px 9px;background:var(--tape);color:#3a0c20;font-size:12px;font-weight:700;letter-spacing:.04em;transform:rotate(-2deg)}
+.cover{position:relative;margin-top:8px;padding:26px 22px 22px;border-radius:6px 30px 6px 6px;background:#fffdf3;color:var(--card-ink);box-shadow:0 2px 4px rgba(0,0,0,.3),0 26px 46px -20px rgba(0,0,0,.85)}
+.cover::after{content:"";position:absolute;top:0;right:0;width:30px;height:30px;background:linear-gradient(225deg,var(--desk) 50%,#d9d3bd 50%);border-radius:0 0 0 6px}
+.cover .eyebrow{color:var(--card-tape-ink)}
+.cover h1{margin-top:6px;font-size:clamp(32px,8vw,42px)}
+.cover ul{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1.5px solid var(--card-ink);display:grid;gap:4px;font-size:17px}
+.cover .meta{margin:14px 0 0;color:var(--card-ink-2);font-size:15px}
+.cover .pen{position:absolute;right:22px;top:58px;font-size:24px;min-width:70px;padding:8px 10px 5px}
+.hist{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* The paper itself */
+#v-exam.on{display:flex;flex-direction:column;overflow:hidden}
+#v-exam .s-title{text-align:left}
+.x-clock{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px 0 11px;border-radius:99px;border:1px solid var(--rule);background:rgba(15,24,48,.72);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.x-clock.low{color:#ffb04a;border-color:#8a5a1c}
+.x-clock.out{color:var(--again);border-color:var(--again)}
+.candle{position:relative;width:8px;height:20px;border-radius:2px;background:rgba(255,255,255,.12)}
+.candle i{position:absolute;left:0;right:0;bottom:0;min-height:2px;border-radius:2px;background:#f3e6c0}
+.candle i::before{content:"";position:absolute;left:50%;top:-9px;width:7px;height:9px;margin-left:-3.5px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 70%,#fff3b0 0,#ffb13d 45%,#f0641e 100%);transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scale(1) rotate(-3deg)}100%{transform:scale(.86,1.12) rotate(4deg)}}
+.x-flag{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--rule);background:rgba(15,24,48,.72);color:var(--ink-2);cursor:pointer}
+.x-flag svg{width:20px;height:20px}
+.x-flag[aria-pressed="true"]{color:var(--tape);border-color:var(--tape);background:rgba(238,121,165,.14)}
+.x-flag[aria-pressed="true"] svg path{fill:currentColor}
+#x-pace{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink-2)}
+#x-pace.ahead{color:var(--good)} #x-pace.behind{color:var(--again)}
+.x-scroll{flex:1;min-height:0;position:relative;z-index:1;overflow-y:auto;overscroll-behavior:contain;padding:10px 14px 18px}
+.x-sheet{--t:var(--card-ink);--t2:var(--card-ink-2);max-width:612px;margin:0 auto;padding:20px 18px 22px;border-radius:9px;background:#fffdf3;color:var(--card-ink);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);transition:box-shadow .25s ease;overflow-wrap:anywhere}
+.x-sheet.enter{animation:deal .26s cubic-bezier(.2,.8,.3,1)}
+.x-num{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--card-tape-ink)}
+.x-num .tag{margin-left:auto;padding:3px 8px;border-radius:99px;letter-spacing:.04em;text-transform:none;font-size:12px}
+.x-num .tag.ok{background:#1b7553;color:#fff} .x-num .tag.no{background:#c62828;color:#fff} .x-num .tag.none{background:rgba(20,28,48,.12);color:var(--card-ink-2)}
+.x-stem p{margin:0 0 .8em;font-size:17px;line-height:1.5}
+.x-lead{margin:2px 0 14px;font-size:17.5px;line-height:1.42;font-weight:700}
+.x-opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.x-opt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;align-items:start;width:100%;padding:11px 12px;border-radius:11px;border:1.5px solid rgba(20,28,48,.2);background:#fff;color:var(--card-ink);font:400 16.5px/1.42 var(--body);text-align:left;cursor:pointer;transition:border-color .12s ease,background .12s ease,transform .09s ease}
+.x-opt:active:not(:disabled){transform:scale(.985)}
+.x-opt:disabled{cursor:default}
+.x-let{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1.5px solid rgba(20,28,48,.45);font-size:14px;font-weight:700;line-height:1}
+.x-let svg{width:16px;height:16px}
+.x-opt.sel{border-color:var(--card-ink);background:#eef2ff;box-shadow:0 0 0 1.5px var(--card-ink)}
+.x-opt.sel .x-let{background:var(--card-ink);border-color:var(--card-ink);color:#fff}
+.x-opt.right{border-color:#1b7553;background:#e4f6ec;box-shadow:0 0 0 1.5px #1b7553}
+.x-opt.right .x-let{background:#1b7553;border-color:#1b7553;color:#fff}
+.x-opt.wrong{border-color:#c62828;background:#fdeaea;box-shadow:0 0 0 1.5px #c62828}
+.x-opt.wrong .x-let{background:#c62828;border-color:#c62828;color:#fff}
+.x-opt.dim{opacity:.62}
+.x-why{margin:16px 0 0;padding:12px 14px;border-left:4px solid var(--card-tape);border-radius:4px;background:rgba(20,28,48,.06);font-size:16px;line-height:1.5;animation:rise .34s cubic-bezier(.2,.8,.3,1)}
+.x-why b{display:block;margin-bottom:2px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--card-tape-ink)}
+.x-src{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;font-size:13px;color:var(--card-ink-2)}
+.x-report{font-size:13px;color:var(--card-ink-2);padding:8px 0}
+.x-ctrl{flex:none;position:relative;z-index:2;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.5fr);gap:10px;width:100%;max-width:640px;margin:0 auto;padding:8px 16px calc(14px + env(safe-area-inset-bottom))}
+.x-ctrl .btn{min-height:54px;padding-inline:10px}
+.x-ctrl .btn:disabled{opacity:.4;cursor:default}
+#x-grid{font-variant-numeric:tabular-nums}
+.grid-card{width:min(100%,420px);max-height:calc(100% - 20px);overflow-y:auto;justify-items:stretch;text-align:left;gap:14px;padding:22px 18px 18px}
+.grid-card h2{font-size:22px}
+.x-cells{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.x-cell{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:7px;border:1.5px solid var(--rule);background:transparent;color:var(--ink-2);font:700 13px/1 var(--body);font-variant-numeric:tabular-nums;cursor:pointer}
+.x-cell.ans{background:var(--ink);border-color:var(--ink);color:var(--desk)}
+.x-cell.ok{background:var(--good);border-color:var(--good);color:var(--on-good)}
+.x-cell.no{background:var(--again);border-color:var(--again);color:#3d0a0a}
+.x-cell.cur{box-shadow:0 0 0 2.5px var(--tape)}
+.x-cell.flag::after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--tape);border:2px solid var(--panel)}
+.legend{margin:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2)}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px;vertical-align:-1px;border:1.5px solid var(--rule)}
+.legend .a{background:var(--ink);border-color:var(--ink)} .legend .f{border-radius:50%;background:var(--tape);border-color:var(--tape)}
+
+/* The mark */
+.res-row{display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 18px}
+.res-pct{font:400 30px/1 var(--display);color:var(--ink-2);padding-bottom:10px;font-variant-numeric:lining-nums}
+.stampd{align-self:center;margin-left:auto;padding:8px 14px 6px;border:3px solid var(--good);border-radius:6px;color:var(--good);font:700 22px/1 var(--body);letter-spacing:.16em;transform:rotate(-8deg);animation:stampin .5s cubic-bezier(.3,1.6,.5,1) 1s both}
+@keyframes stampin{from{opacity:0;transform:rotate(-8deg) scale(2.2)}}
+.passbar{position:relative;margin-top:14px}
+.passbar .bar{height:14px}
+.passbar .line{position:absolute;top:-5px;bottom:-5px;width:2.5px;margin-left:-1px;border-radius:2px;background:var(--ink)}
+.passbar small{position:absolute;top:22px;transform:translateX(-50%);font-size:12px;color:var(--ink-2);white-space:nowrap}
+.res-meta{margin:30px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.res-meta b{color:var(--ink)}
+.marks.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mark.flagd{color:var(--tape);border-color:var(--tape);background:rgba(238,121,165,.12);box-shadow:0 5px 0 rgba(140,50,90,.8)}
+.mark.flagd .mark-go{background:var(--tape);color:#3a0c20}
+.marks.three .mark{font-size:26px;min-height:104px;padding-inline:4px}
+.marks.three .mark-n{gap:6px}
+.marks.three .mark-n svg{width:24px;height:24px}
+.marks.three .mark-go{padding:6px 10px;font-size:13px}
+.subs{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.subs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline;font-size:15px}
+.subs b{font-variant-numeric:tabular-nums}
+.subs .bar{grid-column:1 / -1;height:8px}
+.cardsback{margin:26px 0 0;padding:14px 16px;border-radius:14px;border:1px solid var(--rule);background:var(--panel);display:grid;gap:12px;font-size:15px;color:var(--ink-2)}
+.cardsback b{color:var(--ink)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -467,8 +588,8 @@ a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
   <div class="wrap" id="sub-body"></div>
 </section>
 
-<section id="v-study" class="view" aria-label="Study">
-  <canvas class="fire" id="fire" aria-hidden="true"></canvas>
+<section id="v-study" class="view hot" aria-label="Study">
+  <canvas class="fire" aria-hidden="true"></canvas>
   <header class="s-head">
     <a class="s-back" id="s-back" href="#menu" data-nav="back" aria-label="Back">←</a>
     <p class="s-title" id="s-title"></p>
@@ -486,7 +607,7 @@ a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
     <button class="btn bad" id="b-again" type="button" aria-label="Missed it" title="Left arrow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
     <button class="btn good" id="b-know" type="button" aria-label="Knew it" title="Right arrow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <canvas class="fire front" id="embers" aria-hidden="true"></canvas>
+  <canvas class="fire front" aria-hidden="true"></canvas>
 </section>
 
 <section id="v-summary" class="view" aria-label="Round finished">
@@ -499,7 +620,54 @@ a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
   <div class="wrap" id="ach-body"></div>
 </section>
 
+<section id="v-mocks" class="view" aria-label="Mock exams">
+  <div class="tape"></div>
+  <div class="wrap" id="mocks-body"></div>
+</section>
+
+<section id="v-paper" class="view" aria-label="Mock paper">
+  <div class="tape"></div>
+  <div class="wrap" id="paper-body"></div>
+</section>
+
+<section id="v-exam" class="view hot" aria-label="Mock paper in progress">
+  <canvas class="fire" aria-hidden="true"></canvas>
+  <header class="s-head">
+    <a class="s-back" id="x-back" href="#mocks" data-nav="back" aria-label="Leave the paper">←</a>
+    <p class="s-title" id="x-title"></p>
+    <span class="x-clock" id="x-clock" hidden><span class="candle" aria-hidden="true"><i id="x-wax"></i></span><span id="x-time" role="timer"></span></span>
+    <button class="x-flag" id="x-flag" type="button" aria-pressed="false" aria-label="Flag this question" title="F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </header>
+  <div class="prog" id="x-prog" role="progressbar" aria-label="Questions answered" aria-valuemin="0">
+    <div class="prog-track"><div class="prog-fill" id="x-fill"></div></div>
+    <span class="prog-n" id="x-n"></span>
+  </div>
+  <p class="s-rep"><span class="streak" id="x-streak"></span><span id="x-pace"></span></p>
+  <div class="x-scroll" id="x-scroll"><article class="x-sheet" id="x-sheet"></article></div>
+  <div class="x-ctrl">
+    <button class="btn line" id="x-prev" type="button" aria-label="Previous question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="btn line" id="x-grid" type="button" aria-label="All questions" title="G"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z" fill="currentColor"/></svg><span id="x-pos"></span></button>
+    <button class="btn primary" id="x-next" type="button"></button>
+  </div>
+  <canvas class="fire front" aria-hidden="true"></canvas>
+</section>
+
+<section id="v-result" class="view" aria-label="Mock paper result">
+  <div class="tape"></div>
+  <div class="wrap" id="result-body"></div>
+</section>
+
 <div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="modal" id="x-gridpop" role="dialog" aria-modal="true" aria-labelledby="x-gridt" hidden>
+  <div class="modal-card grid-card">
+    <h2 id="x-gridt">Questions</h2>
+    <div class="x-cells" id="x-cells"></div>
+    <p class="legend" id="x-legend"></p>
+    <button class="btn primary" id="x-finish" type="button"></button>
+    <button class="btn quiet" id="x-gridx" type="button">Back to the question</button>
+  </div>
+</div>
 
 <div class="modal" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t" hidden>
   <div class="modal-card">
@@ -524,7 +692,7 @@ const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- storage (this browser only) ---------- */
-const KEY = {p: 'sqe-flk2:progress:v1', s: 'sqe-flk2:session:v1', l: 'sqe-flk2:last:v1', c: 'sqe-flk2:chapter:v1', g: 'sqe-flk2:game:v1'};
+const KEY = {p: 'sqe-flk2:progress:v1', s: 'sqe-flk2:session:v1', l: 'sqe-flk2:last:v1', c: 'sqe-flk2:chapter:v1', g: 'sqe-flk2:game:v1', m: 'sqe-flk2:mock:v1'};
 const mem = {};
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : (k in mem ? mem[k] : d); } catch (e) { return k in mem ? mem[k] : d; } },
@@ -560,7 +728,7 @@ const roundSize = n => n <= ROUND + 5 ? n : ROUND;   // how many of n cards one 
 /* order: every card in book order. core: the cards counted in the bars and served first (p 1); a chapter's extra
    cards (p 2) are further detail, offered once its core cards have been seen. */
 const bare = () => Object.create(null);   // no inherited keys: "#sub-constructor" must not find anything
-const D = {subjects: [], subs: bare(), chapters: bare(), cards: bare(), order: [], core: [], pos: bare(), failed: []};
+const D = {subjects: [], subs: bare(), chapters: bare(), cards: bare(), order: [], core: [], pos: bare(), failed: [], mocks: []};
 /* Fresh from the network when it answers; the browser's stored copy when it does not (train, lift, weak signal). */
 const getJSON = async p => {
   for (const cache of ['no-cache', 'force-cache']) {
@@ -573,6 +741,7 @@ const getJSON = async p => {
 
 async function load() {
   const idx = await getJSON('data/index.json');
+  D.mocks = (Array.isArray(idx.mocks) ? idx.mocks : []).filter(m => m && m.id && m.file);
   /* One subject file that fails or does not parse costs that subject, not the whole app. */
   const files = await Promise.all(idx.subjects.map(s => getJSON('data/' + s.file).catch(e => { console.error(e); return null; })));
   if (!files.some(Boolean)) throw new Error('no deck loaded');
@@ -705,6 +874,15 @@ function draw() {
   const h = here();
   drawn = h;
   if (h !== 'menu') confirmReset = false;
+  if (X && h !== 'exam') leaveExam();
+  if (D.mocks.length) {
+    if (h === 'mocks') return openMocks();
+    if (h === 'exam') return openExam();
+    if (h.startsWith('mock-')) return openPaper(h.slice(5));
+    if (h.startsWith('result-')) return openResult(h.slice(7));
+    const rv = /^review-(.+)-(wrong|right|flag|all)$/.exec(h);
+    if (rv) return openReview(rv[1], rv[2]);
+  }
   if (h.startsWith('study-')) return openStudy(h.slice(6));
   if (h.startsWith('sub-') && D.subs[h.slice(4)]) return openSubject(D.subs[h.slice(4)]);
   if (h === 'summary' && lastRound()) return openSummary();
@@ -766,7 +944,7 @@ function renderMenu() {
     </div>
     ${D.failed.length ? `<p class="foot" style="margin-top:6px"><span>${esc(D.failed.join(', '))} did not load.</span><button class="textbtn" type="button" data-reload>Try again</button></p>` : ''}
   </div>
-  <ul class="tiles">` + D.subjects.map(sub => {
+  <ul class="tiles">${D.mocks.length ? mockTile() : ''}` + D.subjects.map(sub => {
     const ids = subIds(sub), k = knownIn(ids), done = k === ids.length;
     return `<li><a class="tile${done ? ' done' : ''}" href="#sub-${esc(sub.id)}">
       <span class="tile-t">${esc(sub.title)}${sub.sample ? ' <span class="pill">Sample</span>' : ''}</span>
@@ -786,7 +964,7 @@ $('#menu-body').addEventListener('click', e => {
   const r = e.target.closest('[data-reset]');
   if (!r) return;
   if (r.dataset.reset === 'ask') confirmReset = true;
-  else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); store.set(KEY.c, null); game = newGame(); saveGame(); } confirmReset = false; }
+  else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); store.set(KEY.c, null); game = newGame(); saveGame(); mock = newMock(); saveMock(); } confirmReset = false; }
   renderMenu();
 });
 
@@ -1167,6 +1345,403 @@ function openSummary() {
   if (fresh) { fresh = false; confetti($('#v-summary'), missed.length ? 14 : 44); }
 }
 
+/* ---------- mock exams ----------
+   M: the papers and their questions, fetched the first time a mock screen is opened. mock: her record (the paper in
+   progress, each paper's attempts, the questions she last got wrong). X: the paper on screen, which is mock.cur when
+   she is sitting or practising one, or a copy of a finished attempt when she is looking back through it. */
+const M = {sets: [], papers: bare(), q: bare(), ready: false, promise: null};
+const newMock = () => ({cur: null, done: {}, wrong: {}, fixed: 0});
+function readMock() {
+  const m = Object.assign(newMock(), plain(store.get(KEY.m, null)));
+  m.done = plain(m.done); m.wrong = plain(m.wrong); m.fixed = +m.fixed || 0;
+  const c = m.cur;
+  if (!c || typeof c !== 'object' || !Array.isArray(c.order) || typeof c.paper !== 'string') m.cur = null;
+  else { c.ans = plain(c.ans); c.flag = plain(c.flag); c.checked = plain(c.checked); c.pos = Math.max(0, c.pos | 0); c.used = Math.max(0, +c.used || 0); c.limit = Math.max(0, +c.limit || 0); c.kind = c.kind === 'exam' ? 'exam' : 'practice'; }
+  return m;
+}
+let mock = readMock();
+const saveMock = () => store.set(KEY.m, mock);
+const SUBJ = {land: 'Land Law', pp: 'Property Practice', trusts: 'Trusts', wills: 'Wills and Administration of Estates', sacc: 'Solicitors Accounts', crl: 'Criminal Law', crp: 'Criminal Practice', epc: 'Ethics'};
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const fmtClock = ms => { const t = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(t % 60).padStart(2, '0'); };
+const fmtSpan = min => { const h = Math.floor(min / 60), m = min % 60; return [h ? h + ' h' : '', m ? m + ' min' : ''].filter(Boolean).join(' '); };
+const doneRec = id => plain(mock.done[id]);
+
+function loadMocks() {
+  if (M.ready) return Promise.resolve();
+  if (!M.promise) M.promise = Promise.all(D.mocks.map(m => getJSON('data/' + m.file).catch(e => { console.error(e); return null; }))).then(files => {
+    files.forEach((f, i) => {
+      if (!f || typeof f.questions !== 'object' || !Array.isArray(f.papers)) return;
+      const set = {id: String(D.mocks[i].id), title: D.mocks[i].title || f.title || '', pass: +f.pass || 60, papers: []};
+      Object.keys(f.questions).forEach(id => {
+        const q = f.questions[id];
+        if (!q || !q.stem || !q.lead || !Array.isArray(q.opts) || q.opts.length < 2 || !(q.ans >= 0 && q.ans < q.opts.length)) return;
+        M.q[id] = {id, s: String(q.s || ''), ch: q.ch, sec: q.sec, stem: String(q.stem), lead: String(q.lead), opts: q.opts.map(String), ans: q.ans | 0, why: String(q.why || ''), cards: Array.isArray(q.cards) ? q.cards.map(String) : []};
+      });
+      f.papers.forEach(raw => {
+        const q = raw && Array.isArray(raw.q) ? raw.q.filter(id => M.q[id]) : [];
+        if (!raw || !raw.id || !q.length) return;
+        const paper = {id: String(raw.id), set, mock: raw.mock, session: raw.session, title: raw.title || `Mock ${raw.mock} · Session ${raw.session}`, subjects: Array.isArray(raw.subjects) ? raw.subjects.map(String) : [], minutes: +raw.minutes || Math.round(q.length * 1.7), q};
+        set.papers.push(paper); M.papers[paper.id] = paper;
+      });
+      if (set.papers.length) M.sets.push(set);
+    });
+    if (!M.sets.length) throw new Error('no mock papers loaded');
+    M.ready = true;
+  }).catch(e => { M.promise = null; throw e; });
+  return M.promise;
+}
+/* Every mock screen waits for the papers. While they load, and if they fail, the screen says so. */
+function withMocks(body, view, then) {
+  if (M.ready) return then();
+  $(body).innerHTML = `<header class="sheet-head"><a class="crumb" href="#menu" data-nav="home">← Menu</a><h1>Mock exams</h1></header><p class="state">Loading…</p>`;
+  show(view);
+  const at = here();
+  loadMocks().then(() => { if (here() === at) route(); }, () => { if (here() === at && $(body + ' .state')) $(body + ' .state').outerHTML = `<p class="state">The mock exams did not load.</p><button class="btn line" type="button" data-reload>Try again</button>`; });
+}
+
+/* The menu's way in: an exam script on the desk, with her best mark in red pen once she has one. */
+function mockTile() {
+  mock = X && mock.cur === X ? mock : readMock();
+  const sat = Object.keys(mock.done).filter(k => k !== 'drill' && plain(mock.done[k]).best != null);
+  const best = sat.length ? Math.max(...sat.map(k => mock.done[k].best)) : null;
+  return `<li><a class="tile mocktile" href="#mocks">${ICON.paper}<span class="tile-t" style="display:block">Mock exams<small>${mock.cur ? 'Paper in progress' : sat.length ? plural(sat.length, 'paper', 'papers') + ' sat' : 'Full papers, exam style'}</small></span>${best != null ? `<span class="pen" aria-label="Best mark ${best}%">${best}%</span>` : '<span></span>'}${CHEVRON}</a></li>`;
+}
+function scriptTile(p) {
+  const r = doneRec(p.id), going = mock.cur && mock.cur.paper === p.id;
+  return `<a class="script" href="#mock-${esc(p.id)}"><b>Session ${esc(p.session)}</b><small>${p.subjects.slice(0, 3).map(esc).join('<br>')}</small>
+    ${going ? `<span class="going">In progress</span>` : ''}${r.best != null ? `<span class="pen" aria-label="Best mark ${r.best}%">${r.best}%</span>` : ''}
+    <span class="meta">${p.q.length} questions<br>${fmtSpan(p.minutes)}</span></a>`;
+}
+function openMocks() {
+  withMocks('#mocks-body', 'mocks', () => {
+    mock = readMock();
+    const wrong = Object.keys(mock.wrong).filter(id => M.q[id]).length, busy = mock.cur && M.papers[mock.cur.paper];
+    let h = `<header class="sheet-head">${trophyLink()}<a class="crumb" href="#menu" data-nav="home">← Menu</a><h1>Mock exams</h1></header>`;
+    M.sets.forEach(set => {
+      [...new Set(set.papers.map(p => p.mock))].forEach(n => {
+        h += `<h2 class="setname">${esc(set.title)} · Mock ${esc(n)}</h2><div class="scripts">${set.papers.filter(p => p.mock === n).map(scriptTile).join('')}</div>`;
+      });
+    });
+    if (mock.cur && mock.cur.paper === 'drill') h += `<div class="go" style="margin-top:30px"><a class="btn again" href="#exam">${ROTATE}Carry on with wrong answers</a></div>`;
+    else if (wrong) h += `<div class="go" style="margin-top:30px"><button class="btn again" type="button" data-start="drill"${busy ? ` data-sure="${esc(busy.title)} is in progress and will be dropped. Tap again"` : ''}>${ROTATE}Wrong answers · ${Math.min(10, wrong)}${wrong > 10 ? ' of ' + wrong : ''}</button></div>`;
+    $('#mocks-body').innerHTML = h;
+    show('mocks');
+  });
+}
+function openPaper(pid) {
+  withMocks('#paper-body', 'paper', () => {
+    const p = M.papers[pid];
+    if (!p) return nav('mocks', true);
+    mock = readMock();
+    const r = doneRec(p.id), cur = mock.cur && mock.cur.paper === p.id ? mock.cur : null, other = mock.cur && !cur ? (M.papers[mock.cur.paper] || {title: 'Wrong answers'}) : null;
+    const sure = other ? ` data-sure="${esc(other.title)} is in progress and will be dropped. Tap again"` : '';
+    let h = `<header class="sheet-head"><a class="crumb" href="#mocks" data-nav="back">← Mock exams</a></header>
+    <div class="cover"><p class="eyebrow">${esc(p.set.title)} · Mock ${esc(p.mock)}</p><h1>Session ${esc(p.session)}</h1>
+      ${r.best != null ? `<span class="pen" aria-label="Best mark ${r.best}%">${r.best}%</span>` : ''}
+      <ul>${p.subjects.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="meta">${p.q.length} questions · ${fmtSpan(p.minutes)} · pass line ${p.set.pass}%</p></div>
+    <div class="go">`;
+    if (cur) {
+      const answered = cur.order.filter(id => cur.ans[id] != null).length;
+      h += `<a class="btn primary cta" href="#exam"><span>Carry on</span><small>${cur.kind === 'exam' ? 'Exam conditions · ' + fmtClock(cur.limit - cur.used) + ' left' : 'Practice'} · ${answered}/${cur.order.length} answered</small></a>
+        <button class="btn quiet" type="button" data-start="${cur.kind}" data-paper="${esc(p.id)}" data-sure="This attempt will be dropped. Tap again to start over">Start again</button>`;
+    } else h += `<button class="btn primary cta" type="button" data-start="exam" data-paper="${esc(p.id)}"${sure}><span>Exam conditions</span><small>Timed, and marked at the end</small></button>
+        <button class="btn line cta" type="button" data-start="practice" data-paper="${esc(p.id)}"${sure}><span>Practice</span><small>The answer and the reason after each question</small></button>`;
+    if (r.last) h += `<a class="btn line" href="#result-${esc(p.id)}">Last result · ${r.last.score}/${r.last.total}</a>`;
+    h += `</div>`;
+    if (Array.isArray(r.hist) && r.hist.length) h += `<ul class="hist">${r.hist.slice(-5).reverse().map(a => `<li>${new Date(a.at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})} · ${a.mode === 'exam' ? 'exam conditions' : 'practice'} · ${a.score}/${a.total} · ${pct(a.score, a.total)}%</li>`).join('')}</ul>`;
+    $('#paper-body').innerHTML = h;
+    show('paper');
+  });
+}
+/* Starting a paper drops the one in progress, so a button that would do that asks for a second tap first. */
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-start]');
+  if (!b || !M.ready) return;
+  if (b.dataset.sure && !b.dataset.armed) { b.dataset.armed = '1'; b.innerHTML = `<span>${esc(b.dataset.sure)}</span>`; return; }
+  mock = readMock();
+  const kind = b.dataset.start, p = M.papers[b.dataset.paper];
+  let order;
+  if (kind === 'drill') order = Object.keys(mock.wrong).filter(id => M.q[id]).sort((x, y) => mock.wrong[x] - mock.wrong[y]).slice(0, 10);
+  else if (p) order = p.q.slice();
+  if (!order || !order.length) return;
+  mock.cur = {paper: kind === 'drill' ? 'drill' : p.id, kind: kind === 'exam' ? 'exam' : 'practice', title: kind === 'drill' ? 'Wrong answers' : p.title, order, ans: {}, flag: {}, checked: {}, pos: 0, used: 0, limit: kind === 'exam' ? p.minutes * 60000 : 0, cards: 0, at: Date.now()};
+  saveMock();
+  nav('exam');
+});
+
+/* ----- the paper on screen ----- */
+let X = null, clock = 0, tickAt = 0, savedAt = 0, freshResult = false;
+const xq = () => X && M.q[X.order[X.pos]];
+const shown = id => X.kind === 'review' || !!X.checked[id];   // is the answer to this question on show?
+function openExam() {
+  withMocks('#mocks-body', 'mocks', () => {
+    if (!(X && X === mock.cur)) mock = readMock();
+    const c = mock.cur;
+    if (!c) return nav('mocks', true);
+    c.order = c.order.filter(id => M.q[id]);
+    if (!c.order.length) { mock.cur = null; saveMock(); return nav('mocks', true); }
+    c.pos = Math.min(c.pos, c.order.length - 1);
+    X = c; showExam();
+  });
+}
+function openReview(pid, which) {
+  withMocks('#mocks-body', 'mocks', () => {
+    mock = readMock();
+    const a = doneRec(pid).last;
+    if (!a || !Array.isArray(a.order)) return nav('mocks', true);
+    const ans = plain(a.ans), flag = plain(a.flag), all = a.order.filter(id => M.q[id]), ok = id => ans[id] === M.q[id].ans;
+    const order = all.filter(id => which === 'wrong' ? !ok(id) : which === 'right' ? ok(id) : which === 'flag' ? flag[id] : true);
+    if (!order.length) return nav('result-' + pid, true);
+    const num = {}; all.forEach((id, i) => { num[id] = i + 1; });
+    X = {paper: pid, kind: 'review', title: (M.papers[pid] ? M.papers[pid].title : 'Wrong answers') + ' · ' + {wrong: 'wrong', right: 'right', flag: 'flagged', all: 'all'}[which], order, ans, flag, checked: {}, pos: 0, num};
+    showExam();
+  });
+}
+function showExam() {
+  const v = $('#v-exam');
+  v.dataset.mode = X.kind;
+  $('#x-title').textContent = X.title;
+  $('#x-clock').hidden = X.kind !== 'exam';
+  $('#x-flag').hidden = X.kind === 'review';
+  $('#x-pace').textContent = ''; $('#x-pace').className = '';
+  $('#x-back').href = '#' + (X.kind === 'review' ? 'result-' + X.paper : X.paper === 'drill' ? 'mocks' : 'mock-' + X.paper);
+  show('exam'); drawQ(true); heat(false);
+  if (X.kind === 'exam') startClock();
+}
+/* Leaving the paper (the arrow, Back, another screen): the clock stops and her place is kept. */
+function leaveExam() {
+  stopClock(); $('#x-gridpop').hidden = true;
+  if (X.kind !== 'review' && mock.cur === X) saveMock();
+  X = null;
+}
+function sourceLine(q) {
+  const ch = D.chapters[q.ch];
+  return [ch ? ch.sub.title : SUBJ[q.s] || '', ch ? chName(ch) : '', q.sec ? '§ ' + q.sec : ''].filter(Boolean).join(' · ');
+}
+function drawQ(arrive) {
+  const q = xq(), id = q.id, picked = X.ans[id], open = shown(id);
+  const tag = !open ? '' : picked == null ? `<span class="tag none">Not answered</span>` : picked === q.ans ? `<span class="tag ok">Right</span>` : `<span class="tag no">Wrong</span>`;
+  const sheet = $('#x-sheet');
+  sheet.innerHTML = `<p class="x-num">Question ${X.num ? X.num[id] : X.pos + 1}${tag}</p>
+    <div class="x-stem">${q.stem.split(/\n\s*\n/).map(t => `<p>${fmt(t.trim())}</p>`).join('')}</div>
+    <p class="x-lead">${fmt(q.lead)}</p>
+    <ol class="x-opts">${q.opts.map((o, i) => {
+      const cls = open ? (i === q.ans ? ' right' : i === picked ? ' wrong' : ' dim') : i === picked ? ' sel' : '';
+      return `<li><button class="x-opt${cls}" type="button" data-i="${i}"${open ? ' disabled' : ''} aria-pressed="${i === picked}"><span class="x-let">${open && i === q.ans ? TICK : open && i === picked ? CROSS : 'ABCDEFG'[i]}</span><span>${fmt(o)}</span></button></li>`;
+    }).join('')}</ol>
+    ${open ? `<div class="x-why"><b>Why</b>${fmt(q.why)}</div><p class="x-src">${esc(sourceLine(q))} <button class="textbtn x-report" type="button" data-report="${esc(id)}">Report this question</button></p>` : ''}`;
+  if (arrive) { $('#x-scroll').scrollTop = 0; if (!reduced) { sheet.classList.remove('enter'); void sheet.offsetWidth; sheet.classList.add('enter'); } }
+  xUpdate();
+}
+function xUpdate() {
+  const total = X.order.length, id = X.order[X.pos], last = X.pos === total - 1;
+  const answered = X.order.filter(k => X.ans[k] != null).length, checked = X.order.filter(k => X.checked[k]), right = checked.filter(k => X.ans[k] === M.q[k].ans).length;
+  const done = X.kind === 'practice' ? checked.length : X.kind === 'exam' ? answered : X.pos + 1, p = total ? done / total : 0;
+  const col = X.kind === 'practice' ? hue(checked.length ? right / checked.length : 0) : X.kind === 'exam' ? '#ee79a5' : '#a0acc7';
+  const fill = $('#x-fill'), prog = $('#x-prog');
+  fill.style.width = p * 100 + '%'; fill.style.backgroundColor = col; fill.style.color = col; fill.style.opacity = done ? 1 : 0;
+  $('#x-n').textContent = X.kind === 'practice' ? `${right}/${checked.length}` : `${done}/${total}`;
+  prog.setAttribute('aria-valuemax', total); prog.setAttribute('aria-valuenow', done);
+  $('#x-prev').disabled = X.pos === 0;
+  $('#x-pos').textContent = `${X.pos + 1}/${total}`;
+  const next = $('#x-next');
+  if (X.kind === 'practice' && !X.checked[id]) { next.textContent = 'Check'; next.disabled = X.ans[id] == null; }
+  else { next.textContent = !last ? 'Next' : X.kind === 'review' ? 'Done' : 'Finish'; next.disabled = false; }
+  $('#x-flag').setAttribute('aria-pressed', !!X.flag[id]);
+}
+/* What a marked answer leaves behind: the question joins or leaves the wrong-answers list, and the flashcards
+   behind a wrong answer go back to her missed pile. Returns how many cards that newly put there. */
+function afterMark(q, ok) {
+  if (ok) { if (mock.wrong[q.id]) { delete mock.wrong[q.id]; mock.fixed++; } return 0; }
+  mock.wrong[q.id] = Date.now();
+  let n = 0;
+  q.cards.forEach(id => { if (!D.cards[id]) return; const r = rec(id); if (r[0] !== 1) n++; progress[id] = [1, r[1] + (r[0] === 1 ? 0 : 1), minute()]; });
+  return n;
+}
+function pick(i) {
+  const q = xq();
+  if (!q || shown(q.id) || !(i >= 0 && i < q.opts.length)) return;
+  if (X.ans[q.id] === i && X.kind === 'exam') delete X.ans[q.id]; else X.ans[q.id] = i;   // under exam conditions a second tap clears the answer
+  saveMock(); drawQ(false);
+}
+function checkQ() {
+  const q = xq(), id = q.id;
+  if (X.kind !== 'practice' || X.checked[id] || X.ans[id] == null) return;
+  const ok = X.ans[id] === q.ans;
+  X.checked[id] = 1;
+  X.cards = (X.cards || 0) + afterMark(q, ok);
+  if (ok) { game.streak++; game.best = Math.max(game.best, game.streak); } else breakStreak();
+  saveGame(); store.set(KEY.p, progress); saveMock();
+  try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+  drawQ(false); heat(ok); award();
+  const prog = $('#x-prog');
+  if (ok && !reduced) { prog.classList.remove('bump'); void prog.offsetWidth; prog.classList.add('bump'); }
+  const why = $('#x-sheet .x-why'); if (why) why.scrollIntoView({block: 'nearest', behavior: reduced ? 'auto' : 'smooth'});
+}
+function step(d) {
+  if (!X) return;
+  const n = X.pos + d;
+  if (n < 0) return;
+  if (n >= X.order.length) return X.kind === 'review' ? back('result-' + X.paper) : openGrid();
+  X.pos = n;
+  if (X.kind !== 'review') saveMock();
+  drawQ(true);
+}
+function openGrid() {
+  const un = X.order.filter(id => X.ans[id] == null).length;
+  $('#x-cells').innerHTML = X.order.map((id, i) => {
+    const cls = shown(id) ? (X.ans[id] === M.q[id].ans ? ' ok' : ' no') : X.ans[id] != null ? ' ans' : '';
+    return `<button class="x-cell${cls}${X.flag[id] ? ' flag' : ''}${i === X.pos ? ' cur' : ''}" type="button" data-go="${i}" aria-label="Question ${X.num ? X.num[id] : i + 1}">${X.num ? X.num[id] : i + 1}</button>`;
+  }).join('');
+  $('#x-legend').innerHTML = X.kind === 'exam'
+    ? `<span><i class="a"></i>Answered</span><span><i></i>Not answered</span><span><i class="f"></i>Flagged</span>`
+    : `<span><i style="background:var(--good);border-color:var(--good)"></i>Right</span><span><i style="background:var(--again);border-color:var(--again)"></i>Wrong</span>${X.kind === 'practice' ? '<span><i></i>To do</span>' : ''}`;
+  const fin = $('#x-finish');
+  fin.hidden = X.kind === 'review'; fin.dataset.armed = '';
+  fin.textContent = un ? `Finish with ${un} unanswered` : 'Finish the paper';
+  fin.className = 'btn ' + (un ? 'again' : 'primary');
+  $('#x-gridpop').hidden = false;
+}
+const closeGrid = () => { $('#x-gridpop').hidden = true; };
+
+/* The clock runs only while the paper is on screen: a phone put down, or another screen, does not eat her time. */
+function startClock() { stopClock(); tickAt = performance.now(); clock = setInterval(tick, 250); tick(); }
+function stopClock() { if (clock) { clearInterval(clock); clock = 0; } }
+function tick() {
+  if (!X || X.kind !== 'exam') return stopClock();
+  const now = performance.now();
+  if ($('#v-exam').classList.contains('on') && !document.hidden) X.used += Math.max(0, Math.min(1000, now - tickAt));
+  tickAt = now;
+  const left = X.limit - X.used, box = $('#x-clock');
+  $('#x-time').textContent = fmtClock(left);
+  $('#x-wax').style.height = Math.max(0, Math.min(100, 100 * left / X.limit)) + '%';
+  box.classList.toggle('low', left < 15 * 60000 && left >= 5 * 60000); box.classList.toggle('out', left < 5 * 60000);
+  /* pace: how many answers ahead of or behind an even spread of the time she is */
+  const diff = X.order.filter(id => X.ans[id] != null).length - Math.floor(X.order.length * X.used / X.limit), pace = $('#x-pace');
+  pace.textContent = X.used < 60000 || Math.abs(diff) < 3 ? '' : diff > 0 ? `${diff} ahead` : `${-diff} behind`;
+  pace.className = diff > 0 ? 'ahead' : 'behind';
+  if (now - savedAt > 5000) { savedAt = now; saveMock(); }
+  if (left <= 0) finishPaper(true);
+}
+
+function finishPaper(timeUp) {
+  if (!X || X.kind === 'review') return;
+  stopClock(); closeGrid();
+  const total = X.order.length, bySub = {};
+  let score = 0, cards = X.cards || 0;
+  X.order.forEach(id => {
+    const q = M.q[id], ok = X.ans[id] === q.ans, b = bySub[q.s] || (bySub[q.s] = [0, 0]);
+    b[1]++; if (ok) { b[0]++; score++; }
+    /* In practice mode the checked ones were dealt with as she went. A question left blank counts against the mark
+       but says nothing about what she knows: it sends no flashcards back and stays off the wrong-answers list. */
+    if (!X.checked[id] && X.ans[id] != null) cards += afterMark(q, ok);
+  });
+  store.set(KEY.p, progress);
+  const p = M.papers[X.paper], pc = pct(score, total), r = mock.done[X.paper] = plain(mock.done[X.paper]), before = r.best;
+  const a = {mode: X.kind, at: Date.now(), used: Math.round(X.used), limit: X.limit, total, score, ans: X.ans, flag: X.flag, order: X.order, bySub, cards, timeUp: !!timeUp, won: []};
+  roundWon = [];
+  if (p) {
+    if (X.kind === 'exam') {
+      unlock('m1');
+      if (pc >= p.set.pass) unlock('m60');
+      if (pc >= 70) unlock('m70');
+      if (pc >= 80) unlock('m80');
+      if (pc >= p.set.pass && X.limit - X.used >= 15 * 60000) unlock('mfast');
+      if (X.order.every(id => X.ans[id] != null)) unlock('mfull');
+      r.exam = true;
+    } else unlock('mp');
+    if (before != null && pc > before) unlock('mbeat');
+  }
+  if (mock.fixed >= 10) unlock('mdrill');
+  r.last = a; r.best = before == null ? pc : Math.max(before, pc);
+  r.hist = (Array.isArray(r.hist) ? r.hist : []).concat({at: a.at, mode: a.mode, score, total}).slice(-12);
+  if (p) {
+    const pair = p.set.papers.filter(x => x.mock === p.mock);
+    if (pair.length > 1 && pair.every(x => plain(mock.done[x.id]).exam)) unlock('mday');
+    if (M.sets.every(set => set.papers.every(x => plain(mock.done[x.id]).last))) unlock('mall');
+  }
+  a.won = roundWon; roundWon = null;
+  const pid = X.paper;
+  mock.cur = null; saveMock();
+  X = null; freshResult = true;
+  nav('result-' + pid, true);
+}
+
+function countUp(el, to) {
+  if (reduced || !to) { el.textContent = to; return; }
+  const t0 = performance.now();
+  const frame = t => { const k = Math.max(0, Math.min(1, (t - t0) / 900)); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(frame); };
+  requestAnimationFrame(frame);
+}
+function openResult(pid) {
+  withMocks('#result-body', 'result', () => {
+    mock = readMock();
+    const a = doneRec(pid).last;
+    if (!a || !Array.isArray(a.order)) return nav('mocks', true);
+    const p = M.papers[pid], pass = p ? p.set.pass : 0, pc = pct(a.score, a.total), passed = !!p && pc >= pass;
+    const ans = plain(a.ans), flag = plain(a.flag), ids = a.order.filter(id => M.q[id]), ok = id => ans[id] === M.q[id].ans;
+    const nRight = ids.filter(ok).length, nWrong = ids.length - nRight, nFlag = ids.filter(id => flag[id]).length, missed = D.order.filter(due).length;
+    const tile = (cls, which, n, icon, label) => n
+      ? `<a class="mark ${cls}" href="#review-${esc(pid)}-${which}" aria-label="${label}: ${n}. Look through them"><span class="mark-n">${icon}<b>${n}</b></span><span class="mark-go">Review</span></a>`
+      : `<span class="mark ${cls} none" aria-label="${label}: 0"><span class="mark-n">${icon}<b>0</b></span></span>`;
+    let h = `<header class="sheet-head fin${passed ? ' clean' : ''}">${trophyLink()}
+      <p class="fin-where">${esc(p ? p.set.title + ' · ' + p.title : 'Wrong answers')} · ${a.mode === 'exam' ? 'exam conditions' : 'practice'}</p>
+      <div class="res-row"><h1 class="score" aria-label="${a.score} of ${a.total}, ${pc} per cent"><span class="score-n"><span id="res-n">${freshResult ? 0 : a.score}</span><i>/${a.total}</i></span></h1><span class="res-pct">${pc}%</span>${passed ? `<span class="stampd">PASS</span>` : ''}</div>
+      ${p ? `<div class="passbar">${bar(a.score, a.total)}<span class="line" style="left:${pass}%"></span><small style="left:${pass}%">pass line ${pass}%</small></div>` : bar(a.score, a.total)}
+    </header>`;
+    if (a.mode === 'exam' && a.limit) h += `<p class="res-meta"><span><b>${fmtClock(a.used)}</b> of ${fmtClock(a.limit)} used</span><span><b>${fmtClock(a.used / a.total)}</b> a question</span>${a.timeUp ? '<span>Time ran out</span>' : ''}</p>`;
+    h += `<div class="marks${nFlag ? ' three' : ''}"${p && !(a.mode === 'exam' && a.limit) ? ' style="margin-top:44px"' : ''}>${tile('bad', 'wrong', nWrong, CROSS, 'Wrong')}${tile('good', 'right', nRight, TICK, 'Right')}${nFlag ? tile('flagd', 'flag', nFlag, ICON.flag, 'Flagged') : ''}</div>`;
+    if (freshResult && Array.isArray(a.won) && a.won.length) h += `<ul class="won" aria-label="Achievements won">${a.won.filter(id => ACHS[id]).map((id, i) => `<li style="animation-delay:${1.1 + i * .12}s"><button class="chip" type="button" data-ach="${esc(id)}" aria-label="${esc(ACHS[id].t)}">${ICON[ACHS[id].icon]}</button></li>`).join('')}</ul>`;
+    const subs = Object.keys(plain(a.bySub));
+    if (subs.length > 1) h += `<ul class="subs">${Object.keys(SUBJ).filter(k => a.bySub[k]).map(k => `<li><span>${esc(SUBJ[k])}</span><b>${a.bySub[k][0]}/${a.bySub[k][1]}</b>${bar(a.bySub[k][0], a.bySub[k][1])}</li>`).join('')}</ul>`;
+    if (a.cards) h += `<div class="cardsback"><span><b>${plural(a.cards, 'flashcard', 'flashcards')}</b> behind your wrong answers ${a.cards === 1 ? 'is' : 'are'} back in your missed pile.</span>${missed ? `<a class="btn again" href="#study-missed">Repeat ${roundSize(missed)} missed</a>` : ''}</div>`;
+    h += `<div class="go"><a class="btn primary" href="#mocks" data-nav="home">Back to mock exams</a></div>`;
+    $('#result-body').innerHTML = h;
+    show('result');
+    if (freshResult) { freshResult = false; countUp($('#res-n'), a.score); setTimeout(() => confetti($('#v-result'), passed ? 50 : 12), 700); }
+  });
+}
+
+$('#x-sheet').addEventListener('click', e => {
+  const b = e.target.closest('.x-opt'); if (b && X) return pick(+b.dataset.i);
+  const r = e.target.closest('[data-report]'), q = r && M.q[r.dataset.report];
+  if (!q) return;
+  const text = `Mock question ${q.id} looks wrong.\n\n${q.lead}\nMarked as right: ${q.opts[q.ans]}\n\nWhat I think: `;
+  const copied = () => { r.textContent = 'Copied: paste it into a message'; };
+  if (navigator.share) navigator.share({text}).catch(() => {});
+  else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(copied, () => {});
+});
+$('#x-prev').addEventListener('click', () => step(-1));
+$('#x-next').addEventListener('click', () => { if (!X) return; if (X.kind === 'practice' && !X.checked[X.order[X.pos]]) checkQ(); else step(1); });
+$('#x-grid').addEventListener('click', () => X && openGrid());
+$('#x-gridx').addEventListener('click', closeGrid);
+$('#x-flag').addEventListener('click', () => { if (!X || X.kind === 'review') return; const id = X.order[X.pos]; if (X.flag[id]) delete X.flag[id]; else X.flag[id] = 1; saveMock(); xUpdate(); });
+$('#x-gridpop').addEventListener('click', e => {
+  if (e.target === $('#x-gridpop')) return closeGrid();
+  const c = e.target.closest('[data-go]');
+  if (c && X) { X.pos = +c.dataset.go; if (X.kind !== 'review') saveMock(); closeGrid(); drawQ(true); }
+});
+$('#x-finish').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!X || X.kind === 'review') return;
+  if (X.order.some(id => X.ans[id] == null) && !b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Tap again to finish'; return; }
+  finishPaper(false);
+});
+document.addEventListener('keydown', e => {
+  if (!X || !$('#v-exam').classList.contains('on') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key, grid = !$('#x-gridpop').hidden;
+  if (k === 'Escape') { if (grid) closeGrid(); else back($('#x-back').getAttribute('href').slice(1)); return; }
+  if (grid) return;
+  const i = 'abcde'.indexOf(k.toLowerCase()) >= 0 ? 'abcde'.indexOf(k.toLowerCase()) : '12345'.indexOf(k);
+  if (i >= 0) { e.preventDefault(); pick(i); }
+  else if (k === 'Enter' || k === 'ArrowRight') { if (e.target.closest && e.target.closest('button,a') && k === 'Enter') return; e.preventDefault(); $('#x-next').disabled || $('#x-next').click(); }
+  else if (k === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  else if (k === 'f' || k === 'F') { e.preventDefault(); $('#x-flag').click(); }
+  else if (k === 'g' || k === 'G') { e.preventDefault(); openGrid(); }
+});
+
 /* ---------- the game: a run of right answers sets things alight, and achievements are won ---------- */
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICON = {
@@ -1193,7 +1768,13 @@ const ICON = {
   coins: svg('M7 8c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2-2.2-2.2-5-2.2-5 1-5 2.2zM7 8v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2V8M7 12v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-4'),
   bars: svg('M5 4h14v16H5zM9 4v16M12 4v16M15 4v16'),
   gavel: svg('M13.5 3.5l7 7-2.5 2.5-7-7zM14.5 9.5L4 20M3 21h8'),
-  scales: svg('M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0L5 7zM19 7l-2.5 6a3 3 0 0 0 5 0L19 7z')
+  scales: svg('M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0L5 7zM19 7l-2.5 6a3 3 0 0 0 5 0L19 7z'),
+  paper: svg('M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7M9 8h3'),
+  pen: svg('M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1zM14.5 6.5l3 3'),
+  target: svg('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z'),
+  clock: svg('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.5 2'),
+  calendar: svg('M5 5h14v15H5zM5 9h14M9 3v4M15 3v4'),
+  flag: svg('M6 21V4M6 4h11l-2.5 4L17 12H6')
 };
 const ACH = [
   {id: 's2', icon: 'flame', t: 'Corroborated', d: '2 right in a row'},
@@ -1227,7 +1808,18 @@ const ACH = [
   {id: 'sub-crl', icon: 'bars', t: 'Mens rea', d: 'Finish Criminal Law'},
   {id: 'sub-crp', icon: 'gavel', t: 'Case closed', d: 'Finish Criminal Practice'},
   {id: 'sub-epc', icon: 'scales', t: 'Fit and proper', d: 'Finish Ethics'},
-  {id: 'all', icon: 'trophy', t: 'Admitted to the roll', d: 'Finish every subject'}
+  {id: 'all', icon: 'trophy', t: 'Admitted to the roll', d: 'Finish every subject'},
+  {id: 'm1', icon: 'paper', t: 'First sitting', d: 'Finish a mock paper under exam conditions'},
+  {id: 'mp', icon: 'pen', t: 'Dress rehearsal', d: 'Finish a mock paper in practice mode'},
+  {id: 'm60', icon: 'target', t: 'Over the line', d: 'Reach the pass line under exam conditions'},
+  {id: 'm70', icon: 'medal', t: 'Commended', d: '70% or more under exam conditions'},
+  {id: 'm80', icon: 'crown', t: 'Distinction', d: '80% or more under exam conditions'},
+  {id: 'mfast', icon: 'clock', t: 'Early release', d: 'Pass a paper with 15 minutes to spare'},
+  {id: 'mfull', icon: 'check', t: 'Full disclosure', d: 'Answer every question in a timed paper'},
+  {id: 'mbeat', icon: 'up', t: 'Fresh evidence', d: 'Beat your best mark on a paper'},
+  {id: 'mday', icon: 'calendar', t: 'Both sittings', d: 'Sit both sessions of one mock under exam conditions'},
+  {id: 'mdrill', icon: 'undo', t: 'Lessons learned', d: 'Put right 10 questions you got wrong'},
+  {id: 'mall', icon: 'stack', t: 'Seen it all', d: 'Finish every mock paper'}
 ];
 const ACHS = {}; ACH.forEach(a => { ACHS[a.id] = a; });
 const won = () => ACH.filter(a => game.ach[a.id]).length;
@@ -1261,6 +1853,7 @@ const hideAch = () => { $('#pop').hidden = true; };
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-ach]');
   if (t) return showAch(t.dataset.ach);
+  if (e.target.closest && e.target.closest('[data-reload]') && !e.target.closest('#menu-body')) return location.reload();
   if (!$('#pop').hidden && (e.target === $('#pop') || e.target.closest('#pop-x'))) hideAch();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#pop').hidden) { e.stopImmediatePropagation(); hideAch(); } }, true);
@@ -1305,12 +1898,15 @@ function openTrophies() {
   show('ach');
 }
 
-/* The run of right answers, and the fire it feeds. heat() sets how hot the study screen looks: 0 below two in a
-   row, then 1 to 5 at 2, 5, 10, 15 and 20. */
+/* The run of right answers, and the fire it feeds. It shows on the card round and on a mock paper in practice mode
+   (never under exam conditions). heat() sets how hot that screen looks: 0 below two in a row, then 1 to 5 at 2, 5,
+   10, 15 and 20. */
 const HEAT = [2, 5, 10, 15, 20];
+const hotView = () => $('#v-exam').classList.contains('on') ? $('#v-exam') : $('#v-study');
 function breakStreak() { if (game.streak >= 2) fire.puff(); game.streak = 0; }
 function heat(grew) {
-  const n = game.streak, v = $('#v-study'), chip = $('#streak');
+  const v = hotView(), lit = v.id === 'v-study' || v.dataset.mode === 'practice';
+  const n = lit ? game.streak : 0, chip = $('.streak', v);
   v.dataset.heat = HEAT.filter(x => n >= x).length;
   chip.innerHTML = n >= 2 ? `${ICON.flame}<b>${n}</b>` : '';
   chip.setAttribute('aria-label', n >= 2 ? `${n} right in a row` : '');
@@ -1323,15 +1919,14 @@ function heat(grew) {
     el.className = 'combo'; el.innerHTML = `${ICON.flame}<b>${n}</b>`;
     v.appendChild(el); setTimeout(() => el.remove(), 1100);
   }
-  if (n >= 20) { stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); }
+  if (n >= 20) { const box = $('.stage, .x-scroll', v); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
 }
-/* Fire is drawn on two canvases over the study screen: flames behind the card and the bar, sparks in front. Soft
-   glowing dots rise from the tip of the bar, then along it, then from the card's top edge, its sides and, far
-   into a run, from the foot of the screen. Added together they read as flame. */
+/* Fire is drawn on the two canvases of whichever of those screens is showing: flames behind the card (or the
+   question sheet) and the bar, sparks in front. Soft glowing dots rise from the tip of the bar, then along it, then
+   from the card's top edge, its sides and, far into a run, from the foot of the screen. Added together they read
+   as flame. */
 const fire = (() => {
-  const back = $('#fire'), front = $('#embers');
-  if (!back.getContext) return {set() {}, puff() {}};
-  const bx = back.getContext('2d'), fx = front.getContext('2d');
+  if (!document.createElement('canvas').getContext) return {set() {}, puff() {}};
   const glow = stops => {
     const c = document.createElement('canvas'); c.width = c.height = 64;
     const g = c.getContext('2d'), grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -1340,16 +1935,32 @@ const fire = (() => {
   };
   const dot = glow(['rgba(255,226,150,.62)', 'rgba(255,160,45,.42)', 'rgba(235,70,10,.16)', 'rgba(160,20,0,0)']);
   const ember = glow(['rgba(255,150,50,.34)', 'rgba(240,80,15,.24)', 'rgba(200,40,5,.1)', 'rgba(120,10,0,0)']);
+  let host = null, back = null, front = null, bx = null, fx = null;
   let W = 0, H = 0, flames = [], sparks = [], smoke = [], raf = 0, streak = 0, last = 0, R = null;
   const due = {}, rnd = (a, b) => a + Math.random() * (b - a);
   /* How many dots a source owes this frame. Never negative, and never more than a frame could sensibly need. */
   const count = (key, perSecond, dt) => { due[key] = Math.max(0, (due[key] || 0) + perSecond * dt); const n = Math.min(60, Math.floor(due[key]) || 0); due[key] -= n; return n; };
   const add = (list, x, y, size, rise, life, drift) => list.push({x, y, s: size, vy: rise, vx: drift === undefined ? rnd(-8, 8) : drift, life, max: life, w: Math.random() * 6.3});
+  const where = () => document.querySelector('#v-study.on, #v-exam.on[data-mode="practice"]');
+  function wipe() { flames = []; sparks = []; smoke = []; if (bx && W) { bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H); } }
+  function attach(v) {
+    if (v === host) return;
+    wipe(); host = v; R = null; W = H = 0;
+    if (!v) return;
+    back = $('.fire', v); front = $('.fire.front', v);
+    bx = back.getContext('2d'); fx = front.getContext('2d');
+  }
   function measure() {
     const v = back.getBoundingClientRect();
     if (Math.round(v.width) !== W || Math.round(v.height) !== H) { W = back.width = front.width = Math.round(v.width); H = back.height = front.height = Math.round(v.height); }
-    const pile = $('.pile', stage), t = $('.prog-track').getBoundingClientRect(), f = $('#prog-fill').getBoundingClientRect(), p = pile && pile.getBoundingClientRect();
-    R = {bar: {x: t.left - v.left, y: t.top - v.top + t.height / 2, w: Math.max(14, f.width)}, card: p && p.width ? {x: p.left - v.left, y: p.top - v.top, w: p.width, h: p.height} : null};
+    const t = $('.prog-track', host).getBoundingClientRect(), f = $('.prog-fill', host).getBoundingClientRect();
+    let p = null;
+    if (host.id === 'v-study') { const pile = $('.pile', host), r = pile && pile.getBoundingClientRect(); if (r && r.width) p = {x: r.left, y: r.top, w: r.width, h: r.height}; }
+    else {   // the question sheet scrolls: the fire keeps to the part of it that is in view
+      const sh = $('#x-sheet').getBoundingClientRect(), box = $('#x-scroll').getBoundingClientRect(), top = Math.max(sh.top, box.top), bottom = Math.min(sh.bottom, box.bottom);
+      if (bottom - top > 60) p = {x: sh.left, y: top, w: sh.width, h: bottom - top};
+    }
+    R = {bar: {x: t.left - v.left, y: t.top - v.top + t.height / 2, w: Math.max(14, f.width)}, card: p && {x: p.x - v.left, y: p.y - v.top, w: p.w, h: p.h}};
   }
   function feed(dt) {
     const s = streak, I = Math.min(1, (s - 1) / 19), b = R.bar, c = R.card;
@@ -1366,8 +1977,9 @@ const fire = (() => {
   function frame(t) {
     raf = 0;
     const dt = Math.max(0, Math.min(.05, (t - last) / 1000)) || .016; last = t;   // the first frame's time can lie before `last`
-    if (!$('#v-study').classList.contains('on') || document.hidden) { flames = []; sparks = []; smoke = []; if (W) { bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H); } return; }
-    measure();
+    const v = document.hidden ? null : where();
+    if (!v) { attach(null); return; }
+    attach(v); measure();
     if (streak >= 2) feed(dt);
     bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H);
     bx.globalCompositeOperation = 'source-over'; bx.fillStyle = '#9aa3b8';
@@ -1390,7 +2002,7 @@ const fire = (() => {
     set(n) { streak = n; if (n >= 2) run(); },
     /* The run has ended: the fire goes out in a puff of smoke. */
     puff() {
-      if (reduced || !R) return;
+      if (reduced || !R || host !== where()) return;
       const c = R.card, b = R.bar;
       for (let i = 0; i < 10; i++) add(smoke, b.x + b.w - rnd(0, 20), b.y - 4, rnd(5, 9), rnd(18, 40), rnd(.6, 1.1));
       if (c) for (let i = 0; i < 26; i++) add(smoke, c.x + rnd(0, c.w), c.y + rnd(-4, 10), rnd(8, 18), rnd(20, 60), rnd(.7, 1.4));
@@ -1416,7 +2028,7 @@ function keepOffline(files) {
 let pageTag = null, asked = 0;
 const tagOf = u => fetch(u, {method: 'HEAD', cache: 'no-store'}).then(r => r.ok ? (r.headers.get('etag') || r.headers.get('last-modified') || '').replace(/^W\/|"/g, '') : '');
 /* The page and every card file: a corrected deck is a new version too. */
-const serverTag = () => Promise.all(['./', 'data/index.json'].concat(D.subjects.map(s => 'data/' + s.file)).map(tagOf)).then(t => t.every(Boolean) ? t.join(' ') : '').catch(() => '');
+const serverTag = () => Promise.all(['./', 'data/index.json'].concat(D.subjects.map(s => 'data/' + s.file), D.mocks.map(m => 'data/' + m.file)).map(tagOf)).then(t => t.every(Boolean) ? t.join(' ') : '').catch(() => '');
 function freshen() {
   if (document.hidden || location.protocol !== 'https:' || !$('#v-menu').classList.contains('on')) return;
   if (pageTag && Date.now() - asked < 12e4) return;   // no more than one look every two minutes
@@ -1431,7 +2043,7 @@ function freshen() {
   });
 }
 document.addEventListener('visibilitychange', freshen);
-load().then(() => { route(); freshen(); keepOffline(['data/index.json'].concat(D.subjects.map(s => 'data/' + s.file))); }).catch(err => {
+load().then(() => { route(); freshen(); keepOffline(['data/index.json'].concat(D.subjects.map(s => 'data/' + s.file), D.mocks.map(m => 'data/' + m.file))); }).catch(err => {
   $('#menu-body').innerHTML = `<p class="state">The cards did not load.</p><button class="btn line" type="button" data-reload>Try again</button>`;
   console.error(err);
 });
