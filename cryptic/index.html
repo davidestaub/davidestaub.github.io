@@ -51,9 +51,8 @@ button:focus-visible{outline:2px solid var(--at);outline-offset:2px}
   background-size:calc(var(--cols)*var(--cs) + (var(--cols) - 1)*var(--gap)) calc(var(--rows)*var(--cs) + (var(--rows) - 1)*var(--gap));
   background-position:calc(var(--c)*(var(--cs) + var(--gap))*-1) calc(var(--r)*(var(--cs) + var(--gap))*-1);
   opacity:0;transform:scale(.25);border-radius:50%;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),border-radius .6s ease,filter .4s}
-.c.inked .pt,#grid.preview .pt{opacity:1;transform:none;border-radius:0}   /* the colour soaks in from the middle of the square */
-#grid.drain .pt{transition-delay:var(--dd)}
-.c.inked.lt,#grid.preview .c.lt{color:var(--paper)}
+.c.inked .pt{opacity:1;transform:none;border-radius:0}   /* the colour soaks in from the middle of the square */
+.c.inked.lt{color:var(--paper)}
 .c.inked > .l{text-shadow:0 0 3px rgba(255,255,255,.3)}                    /* a faint halo keeps letters clear where a square straddles two colours */
 .c.inked.lt > .l{text-shadow:0 0 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.5)}
 .c::after{content:"";position:absolute;inset:0;pointer-events:none;transition:background-color .12s}
@@ -234,16 +233,15 @@ function open(k){
     return {k:j,d,n,len,en,idx,ours,clue:clue+' ('+en+')'};
   });
   at={}; for(const e of E) e.idx.forEach((x,i)=>{ (at[x]=at[x]||{})[e.d]=[e,i]; });
-  const t=stored(k); fill=t.f; shown=t.s; bad=new Set(); won=false; cellEl={}; const mine=++seq;
+  const t=stored(k); fill=t.f; shown=t.s; bad=new Set(); won=false; cellEl={}; seq++;
   gridEl.textContent=''; wordEl.textContent=''; gridEl.className='';
   gridEl.style.gridTemplateColumns=`repeat(${COLS},var(--cs))`; board.style.setProperty('--cols',COLS); board.style.setProperty('--rows',ROWS); fit(); makeArt(k);
-  const R=rng(511+k*37);
   for(let x=0;x<ROWS*COLS;x++){
     if(G[x]==='.'){ const q=document.createElement('div'); q.className='b'; gridEl.appendChild(q); continue; }
     const b=document.createElement('button'); b.className='c'; b.dataset.x=x;
     if(['A','D'].some(d=>at[x][d]&&at[x][d][0].ours)) b.classList.add('t');
     const r=Math.floor(x/COLS), c=x%COLS, p=document.createElement('i'); p.className='pt';                // this square's window onto the painting
-    p.style.setProperty('--c',c); p.style.setProperty('--r',r); p.style.setProperty('--dd',(R()*1.1).toFixed(2)+'s'); b.appendChild(p);
+    p.style.setProperty('--c',c); p.style.setProperty('--r',r); b.appendChild(p);
     let dark=0; for(const [u,v] of [[.5,.5],[.35,.38],[.65,.38],[.35,.62],[.65,.62],[.5,.3],[.5,.7],[.3,.5],[.7,.5]]){ const o=(Math.floor((r+v)/ROWS*720)*720+Math.floor((c+u)/COLS*720))*4; dark+=lum([artPx[o],artPx[o+1],artPx[o+2]]); }
     if(dark/9<.18) b.classList.add('lt');                                        // light lettering where the paint is dark
     const l=document.createElement('span'); l.className='l'; b.appendChild(l); b._l=l;
@@ -266,11 +264,6 @@ function open(k){
   was=E.map(filled);
   if(E.every(solved)) win(false); else paint();
   markTabs();
-  if(!won&&!fill.some(Boolean)&&!calm.matches){                                  // an empty grid opens with a glimpse of the whole painting, which then drains away
-    const later=(ms,f)=>setTimeout(()=>{ if(mine===seq&&!won) f(); },ms);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(mine===seq) gridEl.classList.add('preview'); }));
-    later(1700,()=>{ gridEl.classList.add('drain'); gridEl.classList.remove('preview'); }); later(3900,()=>gridEl.classList.remove('drain'));
-  }
 }
 
 // ---- state helpers
@@ -368,7 +361,6 @@ function win(fresh){                                // the grid stays exactly as
   const nx=nextOpen(), go=$('go'), fin=$('fin'), mine=++seq;
   $('fb').textContent=FIN[0]; $('fs').textContent=nx<0?FIN[1]:'';
   go.hidden=nx<0; if(nx>=0) go.textContent='On to '+PUZ[nx].name;
-  gridEl.classList.remove('preview','drain');
   if(!fresh||calm.matches){ fin.hidden=false; return; }
   sheet.scrollTo({top:0,behavior:'smooth'});
   setTimeout(()=>{ if(mine===seq&&won){ fin.hidden=false; fin.classList.add('rise'); } },900);   // after the last answer has caught the light
