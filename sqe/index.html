@@ -335,36 +335,50 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .hot[data-heat] .s-title,.hot[data-heat] .prog-n,.hot[data-heat] .s-back{text-shadow:0 1px 3px rgba(8,12,26,.95),0 0 10px rgba(8,12,26,.9)}
 .hot[data-heat] .s-undo{background:rgba(15,24,48,.72)}
 #s-rep svg{width:13px;height:13px}
-.streak{display:inline-flex;align-items:center;gap:3px;padding:1px 9px 1px 6px;border-radius:99px;background:rgba(15,24,48,.78);color:#ffb04a;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;opacity:0;transform:scale(.6);transform-origin:left center;transition:opacity .2s ease,transform .25s cubic-bezier(.3,1.5,.5,1)}
+.streak{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 7px;border-radius:99px;background:rgba(15,24,48,.78);color:var(--f2);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;opacity:0;transform:scale(.6);transform-origin:left center;transition:opacity .2s ease,transform .25s cubic-bezier(.3,1.5,.5,1)}
 .streak.on{opacity:1;transform:none}
-.streak svg{width:16px;height:16px;fill:rgba(255,150,40,.35)}
+.streak .pf{width:12px;height:15px}
 .streak.pop b{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
-.hot[data-heat="3"] .streak,.hot[data-heat="4"] .streak{font-size:17px;color:#ffc061}
-.hot[data-heat="5"] .streak{font-size:19px;color:#ffe08a;text-shadow:0 0 12px #ff7a1a}
-.fire{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hot[data-heat="3"] .streak,.hot[data-heat="4"] .streak{font-size:17px}
+.hot[data-heat="3"] .streak .pf,.hot[data-heat="4"] .streak .pf{width:14px;height:17.5px}
+.hot[data-heat="5"] .streak{font-size:19px;color:var(--f3);text-shadow:0 0 12px rgb(var(--lit))}
+.hot[data-heat="5"] .streak .pf{width:16px;height:20px}
+/* The fire is pixel art: a small flame drawn in squares beside the count, and flames on a coarse grid behind the card.
+   Its colours (--f1 outside, --f2, --f3 at the heart, --lit for the light it throws) turn pink at 15 in a row and
+   blue at 20. */
+.pf{flex:none;overflow:visible}
+.pf .pf-b{visibility:hidden}
+.pf .pf-a{animation:pfa .46s steps(1) infinite}
+.pf .pf-b{animation:pfb .46s steps(1) infinite}
+@keyframes pfa{50%{visibility:hidden}}
+@keyframes pfb{50%{visibility:visible}}
+.hot{--f1:#e0401a;--f2:#ffa31f;--f3:#fff0a8;--lit:255,130,20}
+.hot[data-heat="4"]{--f1:#c2247a;--f2:#ff6fb0;--f3:#ffe6f2;--lit:240,80,160}
+.hot[data-heat="5"]{--f1:#2a4fd6;--f2:#4cb4ff;--f3:#f2fdff;--lit:70,150,255}
+.fire{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;image-rendering:crisp-edges;image-rendering:pixelated}
 .fire.front{z-index:5}
 /* the room warms as the run grows */
-.hot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease;background:radial-gradient(130% 75% at 50% 110%,rgba(255,110,20,.6),rgba(255,60,0,.2) 45%,transparent 72%)}
+.hot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease;background:radial-gradient(130% 75% at 50% 110%,rgba(var(--lit),.5),rgba(var(--lit),.16) 45%,transparent 72%)}
 .hot[data-heat="2"]::before{opacity:.2}
-.hot[data-heat="3"]::before{opacity:.5}
-.hot[data-heat="4"]::before{opacity:.8}
-.hot[data-heat="5"]::before{opacity:.9;animation:glow 1.1s ease-in-out infinite alternate}
-@keyframes glow{to{opacity:.6}}
-.hot[data-heat="1"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 18px rgba(255,150,40,.22)}
-.hot[data-heat="1"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 18px rgba(255,150,40,.22)}
-.hot[data-heat="2"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 30px rgba(255,140,30,.42)}
-.hot[data-heat="2"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 30px rgba(255,140,30,.42)}
-.hot[data-heat="3"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 48px 2px rgba(255,130,20,.6)}
-.hot[data-heat="3"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 48px 2px rgba(255,130,20,.6)}
-.hot[data-heat="4"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 74px 6px rgba(255,120,10,.75)}
-.hot[data-heat="4"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 74px 6px rgba(255,120,10,.75)}
-.hot[data-heat="5"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 110px 12px rgba(255,105,0,.9)}
-.hot[data-heat="5"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 110px 12px rgba(255,105,0,.9)}
-.hot[data-heat="3"] .prog-track,.hot[data-heat="4"] .prog-track,.hot[data-heat="5"] .prog-track{box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 0 16px rgba(255,130,20,.6)}
-.stage.shake{animation:shake .28s ease}
+.hot[data-heat="3"]::before{opacity:.45}
+.hot[data-heat="4"]::before{opacity:.7}
+.hot[data-heat="5"]::before{opacity:.85;animation:glow 1.1s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.55}}
+.hot[data-heat="1"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 16px rgba(var(--lit),.2)}
+.hot[data-heat="1"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 16px rgba(var(--lit),.2)}
+.hot[data-heat="2"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 26px rgba(var(--lit),.36)}
+.hot[data-heat="2"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 26px rgba(var(--lit),.36)}
+.hot[data-heat="3"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 40px 2px rgba(var(--lit),.5)}
+.hot[data-heat="3"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 40px 2px rgba(var(--lit),.5)}
+.hot[data-heat="4"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 60px 4px rgba(var(--lit),.62)}
+.hot[data-heat="4"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 60px 4px rgba(var(--lit),.62)}
+.hot[data-heat="5"] .pile{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 90px 10px rgba(var(--lit),.75)}
+.hot[data-heat="5"] .x-sheet{box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 90px 10px rgba(var(--lit),.75)}
+.hot[data-heat="3"] .prog-track,.hot[data-heat="4"] .prog-track,.hot[data-heat="5"] .prog-track{box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 0 16px rgba(var(--lit),.55)}
+.stage.shake,.x-scroll.shake{animation:shake .28s ease}
 @keyframes shake{25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,2px)}}
-.combo{position:absolute;left:50%;top:38%;z-index:6;display:flex;align-items:center;gap:6px;color:#ffe08a;font:700 64px/1 var(--display);text-shadow:0 0 24px #ff7a1a,0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:combo 1s cubic-bezier(.2,.9,.3,1) forwards}
-.combo svg{width:54px;height:54px;fill:rgba(255,150,40,.5)}
+.combo{position:absolute;left:50%;top:38%;z-index:6;display:flex;align-items:center;gap:12px;color:var(--f3);font:700 64px/1 var(--display);text-shadow:0 0 24px rgb(var(--lit)),0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:combo 1s cubic-bezier(.2,.9,.3,1) forwards}
+.combo .pf{width:44px;height:55px;filter:drop-shadow(0 0 10px rgba(var(--lit),.8))}
 @keyframes combo{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}32%{transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1.05)}}
 
 /* finish screen: a cross and a tick, each a button that runs those cards again */
@@ -476,6 +490,9 @@ a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
 @keyframes flick{0%{transform:scale(1) rotate(-3deg)}100%{transform:scale(.86,1.12) rotate(4deg)}}
 .x-flag{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--rule);background:rgba(15,24,48,.72);color:var(--ink-2);cursor:pointer}
 .x-flag svg{width:20px;height:20px}
+.x-done{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--desk);font-weight:700;font-size:16px;text-decoration:none}
+.x-done[hidden]{display:none}
+.x-done:active{transform:scale(.96)}
 .x-flag[aria-pressed="true"]{color:var(--tape);border-color:var(--tape);background:rgba(238,121,165,.14)}
 .x-flag[aria-pressed="true"] svg path{fill:currentColor}
 #x-pace{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink-2)}
@@ -636,6 +653,7 @@ a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
     <a class="s-back" id="x-back" href="#mocks" data-nav="back" aria-label="Leave the paper">←</a>
     <p class="s-title" id="x-title"></p>
     <span class="x-clock" id="x-clock" hidden><span class="candle" aria-hidden="true"><i id="x-wax"></i></span><span id="x-time" role="timer"></span></span>
+    <a class="x-done" id="x-done" href="#mocks" data-nav="back" hidden>Done</a>
     <button class="x-flag" id="x-flag" type="button" aria-pressed="false" aria-label="Flag this question" title="F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </header>
   <div class="prog" id="x-prog" role="progressbar" aria-label="Questions answered" aria-valuemin="0">
@@ -665,6 +683,7 @@ a.mark:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
     <div class="x-cells" id="x-cells"></div>
     <p class="legend" id="x-legend"></p>
     <button class="btn primary" id="x-finish" type="button"></button>
+    <a class="btn line" id="x-leave" href="#mocks" data-nav="back"></a>
     <button class="btn quiet" id="x-gridx" type="button">Back to the question</button>
   </div>
 </div>
@@ -851,7 +870,17 @@ function nav(h, replace) {
   } catch (e) { if (replace) location.replace('#' + h); else location.hash = h; }   // a sandboxed frame may refuse pushState
   route();
 }
-function back(fallback) { if (trail().length) history.back(); else nav(fallback, true); }
+function back(fallback) {
+  if (!trail().length) return nav(fallback, true);
+  /* If the browser does not go back (nothing arrives to say it has), go to the fallback anyway: never leave her
+     stuck on a screen. Once it has moved, what she opens next is her own business. */
+  const at = here();
+  let moved = false;
+  const seen = () => { moved = true; };
+  addEventListener('popstate', seen, {once: true}); addEventListener('hashchange', seen, {once: true});
+  history.back();
+  setTimeout(() => { removeEventListener('popstate', seen); removeEventListener('hashchange', seen); if (!moved && here() === at) nav(fallback, true); }, 450);
+}
 function home(h) { const t = trail(), i = t.lastIndexOf(h); if (i >= 0) history.go(i - t.length); else nav(h, true); }
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -1356,7 +1385,7 @@ function readMock() {
   m.done = plain(m.done); m.wrong = plain(m.wrong); m.fixed = +m.fixed || 0;
   const c = m.cur;
   if (!c || typeof c !== 'object' || !Array.isArray(c.order) || typeof c.paper !== 'string') m.cur = null;
-  else { c.ans = plain(c.ans); c.flag = plain(c.flag); c.checked = plain(c.checked); c.pos = Math.max(0, c.pos | 0); c.used = Math.max(0, +c.used || 0); c.limit = Math.max(0, +c.limit || 0); c.kind = c.kind === 'exam' ? 'exam' : 'practice'; }
+  else { c.ans = plain(c.ans); c.flag = plain(c.flag); c.checked = plain(c.checked); c.pos = Math.max(0, c.pos | 0); c.used = Math.max(0, +c.used || 0); c.limit = Math.max(0, +c.limit || 0); c.kind = c.kind === 'exam' ? 'exam' : 'practice'; c.streak = Math.max(0, c.streak | 0); }
   return m;
 }
 let mock = readMock();
@@ -1466,7 +1495,7 @@ document.addEventListener('click', e => {
   if (kind === 'drill') order = Object.keys(mock.wrong).filter(id => M.q[id]).sort((x, y) => mock.wrong[x] - mock.wrong[y]).slice(0, 10);
   else if (p) order = p.q.slice();
   if (!order || !order.length) return;
-  mock.cur = {paper: kind === 'drill' ? 'drill' : p.id, kind: kind === 'exam' ? 'exam' : 'practice', title: kind === 'drill' ? 'Wrong answers' : p.title, order, ans: {}, flag: {}, checked: {}, pos: 0, used: 0, limit: kind === 'exam' ? p.minutes * 60000 : 0, cards: 0, at: Date.now()};
+  mock.cur = {paper: kind === 'drill' ? 'drill' : p.id, kind: kind === 'exam' ? 'exam' : 'practice', title: kind === 'drill' ? 'Wrong answers' : p.title, order, ans: {}, flag: {}, checked: {}, pos: 0, streak: 0, used: 0, limit: kind === 'exam' ? p.minutes * 60000 : 0, cards: 0, at: Date.now()};
   saveMock();
   nav('exam');
 });
@@ -1505,8 +1534,12 @@ function showExam() {
   $('#x-title').textContent = X.title;
   $('#x-clock').hidden = X.kind !== 'exam';
   $('#x-flag').hidden = X.kind === 'review';
+  $('#x-done').hidden = X.kind !== 'review';
   $('#x-pace').textContent = ''; $('#x-pace').className = '';
-  $('#x-back').href = '#' + (X.kind === 'review' ? 'result-' + X.paper : X.paper === 'drill' ? 'mocks' : 'mock-' + X.paper);
+  const out = '#' + (X.kind === 'review' ? 'result-' + X.paper : X.paper === 'drill' ? 'mocks' : 'mock-' + X.paper);
+  $('#x-back').href = $('#x-done').href = $('#x-leave').href = out;
+  $('#x-back').setAttribute('aria-label', X.kind === 'review' ? 'Back to the result' : 'Leave the paper');
+  $('#x-leave').textContent = X.kind === 'review' ? 'Back to the result' : 'Leave and carry on later';
   show('exam'); drawQ(true); heat(false);
   if (X.kind === 'exam') startClock();
 }
@@ -1572,7 +1605,8 @@ function checkQ() {
   const ok = X.ans[id] === q.ans;
   X.checked[id] = 1;
   X.cards = (X.cards || 0) + afterMark(q, ok);
-  if (ok) { game.streak++; game.best = Math.max(game.best, game.streak); } else breakStreak();
+  if (ok) { X.streak = (X.streak | 0) + 1; game.best = Math.max(game.best, X.streak); }
+  else { if (X.streak >= 2) fire.puff(); X.streak = 0; }
   saveGame(); store.set(KEY.p, progress); saveMock();
   try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
   drawQ(false); heat(ok); award();
@@ -1600,6 +1634,7 @@ function openGrid() {
     : `<span><i style="background:var(--good);border-color:var(--good)"></i>Right</span><span><i style="background:var(--again);border-color:var(--again)"></i>Wrong</span>${X.kind === 'practice' ? '<span><i></i>To do</span>' : ''}`;
   const fin = $('#x-finish');
   fin.hidden = X.kind === 'review'; fin.dataset.armed = '';
+  $('#x-leave').className = 'btn ' + (X.kind === 'review' ? 'primary' : 'line');
   fin.textContent = un ? `Finish with ${un} unanswered` : 'Finish the paper';
   fin.className = 'btn ' + (un ? 'again' : 'primary');
   $('#x-gridpop').hidden = false;
@@ -1700,7 +1735,15 @@ function openResult(pid) {
     h += `<div class="go"><a class="btn primary" href="#mocks" data-nav="home">Back to mock exams</a></div>`;
     $('#result-body').innerHTML = h;
     show('result');
-    if (freshResult) { freshResult = false; countUp($('#res-n'), a.score); setTimeout(() => confetti($('#v-result'), passed ? 50 : 12), 700); }
+    if (freshResult) {
+      freshResult = false; countUp($('#res-n'), a.score);
+      /* Confetti is for a pass, and there is more of it the further over the line she is: about 40 pieces on the
+         line, some 220 for full marks, thrown in up to three bursts. The wrong-answers drill has no line: it earns
+         confetti from 80%. Anything less gets none. */
+      const line = p ? pass : 80, over = pc < line ? -1 : (pc - line) / Math.max(1, 100 - line), n = over < 0 ? 0 : Math.round((p ? 40 : 24) + over * (p ? 180 : 60));
+      const bursts = over < 0 ? 0 : over >= .6 ? 3 : over >= .25 ? 2 : 1;
+      for (let i = 0; i < bursts; i++) setTimeout(() => { if ($('#v-result').classList.contains('on')) confetti($('#v-result'), Math.round(n / bursts)); }, 700 + i * 450);
+    }
   });
 }
 
@@ -1899,16 +1942,25 @@ function openTrophies() {
 }
 
 /* The run of right answers, and the fire it feeds. It shows on the card round and on a mock paper in practice mode
-   (never under exam conditions). heat() sets how hot that screen looks: 0 below two in a row, then 1 to 5 at 2, 5,
-   10, 15 and 20. */
+   (never under exam conditions). The card rounds share one run, which carries on from round to round; each practice
+   paper keeps its own, starting from nothing. heat() sets how hot the screen looks: 0 below two in a row, then 1 to 5
+   at 2, 5, 10, 15 and 20. */
 const HEAT = [2, 5, 10, 15, 20];
 const hotView = () => $('#v-exam').classList.contains('on') ? $('#v-exam') : $('#v-study');
+const runOn = v => v.id === 'v-study' ? game.streak : X && X.kind === 'practice' ? X.streak | 0 : 0;
+/* A small flame drawn in squares, in two frames that swap. r is its red edge, o the orange in it, y the heart. */
+const PIXFLAME = (() => {
+  const frames = [['....r...', '...rr...', '...rrr..', '..rror..', '.rroorr.', '.roooor.', 'rroyyorr', 'rroyyyor', '.rroyor.', '..rrrr..'],
+                  ['...r....', '...rr..r', '..rrr...', '..rorr..', '.rroorr.', '.roooor.', 'rroyyorr', 'royyyorr', '.royorr.', '..rrrr..']];
+  const tone = {r: 'var(--f1,#e0401a)', o: 'var(--f2,#ffa31f)', y: 'var(--f3,#fff0a8)'};
+  const draw = rows => rows.map((row, y) => row.replace(/([roy])\1*/g, (run, c, x) => `<rect x="${x}" y="${y}" width="${run.length}" height="1.04" fill="${tone[c]}"/>`).replace(/\./g, '')).join('');
+  return `<svg class="pf" viewBox="0 0 8 10" shape-rendering="crispEdges" aria-hidden="true"><g class="pf-a">${draw(frames[0])}</g><g class="pf-b">${draw(frames[1])}</g></svg>`;
+})();
 function breakStreak() { if (game.streak >= 2) fire.puff(); game.streak = 0; }
 function heat(grew) {
-  const v = hotView(), lit = v.id === 'v-study' || v.dataset.mode === 'practice';
-  const n = lit ? game.streak : 0, chip = $('.streak', v);
+  const v = hotView(), n = runOn(v), chip = $('.streak', v);
   v.dataset.heat = HEAT.filter(x => n >= x).length;
-  chip.innerHTML = n >= 2 ? `${ICON.flame}<b>${n}</b>` : '';
+  chip.innerHTML = n >= 2 ? `${PIXFLAME}<b>${n}</b>` : '';
   chip.setAttribute('aria-label', n >= 2 ? `${n} right in a row` : '');
   chip.classList.toggle('on', n >= 2);
   fire.set(n);
@@ -1916,43 +1968,53 @@ function heat(grew) {
   chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop');
   if (n % 5 === 0) {   // every fifth in a row: the count bursts across the screen
     const el = document.createElement('div');
-    el.className = 'combo'; el.innerHTML = `${ICON.flame}<b>${n}</b>`;
+    el.className = 'combo'; el.innerHTML = `${PIXFLAME}<b>${n}</b>`;
     v.appendChild(el); setTimeout(() => el.remove(), 1100);
   }
   if (n >= 20) { const box = $('.stage, .x-scroll', v); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
 }
-/* Fire is drawn on the two canvases of whichever of those screens is showing: flames behind the card (or the
-   question sheet) and the bar, sparks in front. Soft glowing dots rise from the tip of the bar, then along it, then
-   from the card's top edge, its sides and, far into a run, from the foot of the screen. Added together they read
-   as flame. */
+/* The fire is pixel art that moves: a coarse grid of squares over the screen, drawn on two small canvases that the
+   browser scales up without smoothing (flames behind the card and the bar, sparks in front). Each square holds a
+   heat from 0 to 36. Twenty-four times a second every square passes its heat to the one above, a little cooler and
+   a step to one side or the other, so whatever is lit below flickers upwards and fades: the method of the fire in
+   Doom. What is lit: the tip of the bar, then the bar; the top edge of the card (or the question sheet) from its
+   right corner, then its sides; far into a run, the foot of the screen. */
 const fire = (() => {
-  if (!document.createElement('canvas').getContext) return {set() {}, puff() {}};
-  const glow = stops => {
-    const c = document.createElement('canvas'); c.width = c.height = 64;
-    const g = c.getContext('2d'), grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    stops.forEach((col, i) => grad.addColorStop(i / (stops.length - 1), col));
-    g.fillStyle = grad; g.fillRect(0, 0, 64, 64); return c;
-  };
-  const dot = glow(['rgba(255,226,150,.62)', 'rgba(255,160,45,.42)', 'rgba(235,70,10,.16)', 'rgba(160,20,0,0)']);
-  const ember = glow(['rgba(255,150,50,.34)', 'rgba(240,80,15,.24)', 'rgba(200,40,5,.1)', 'rgba(120,10,0,0)']);
+  if (!document.createElement('canvas').getContext || typeof Uint32Array === 'undefined') return {set() {}, puff() {}};
+  const MAX = 36, STEP = 1 / 24;
+  /* three sets of colours, coolest first: fire, pink from 15 in a row, blue from 20 */
+  const RAMPS = [['#3b0f24', '#7d1626', '#c22a1e', '#ea5a1a', '#fb8c1c', '#ffb52a', '#ffd95a', '#fff4b8'],
+                 ['#2c1040', '#5d1a66', '#a3207f', '#d93a92', '#f562a6', '#ff93bf', '#ffc4da', '#fff0f6'],
+                 ['#101a4d', '#1c2f8f', '#2a4fd6', '#3b82f6', '#4cb4ff', '#7fdcff', '#bdf2ff', '#f2fdff']];
+  const PALS = RAMPS.map(ramp => {   // heat → the canvas's own 32-bit colour; the coolest band is half see-through
+    const pal = new Uint32Array(MAX + 1);
+    for (let h = 1; h <= MAX; h++) { const band = Math.min(7, Math.floor((h - 1) * 8 / MAX)), c = parseInt(ramp[band].slice(1), 16); pal[h] = ((band ? 255 : 150) << 24 | (c & 255) << 16 | (c >> 8 & 255) << 8 | c >> 16) >>> 0; }
+    return pal;
+  });
   let host = null, back = null, front = null, bx = null, fx = null;
-  let W = 0, H = 0, flames = [], sparks = [], smoke = [], raf = 0, streak = 0, last = 0, R = null;
-  const due = {}, rnd = (a, b) => a + Math.random() * (b - a);
-  /* How many dots a source owes this frame. Never negative, and never more than a frame could sensibly need. */
-  const count = (key, perSecond, dt) => { due[key] = Math.max(0, (due[key] || 0) + perSecond * dt); const n = Math.min(60, Math.floor(due[key]) || 0); due[key] -= n; return n; };
-  const add = (list, x, y, size, rise, life, drift) => list.push({x, y, s: size, vy: rise, vx: drift === undefined ? rnd(-8, 8) : drift, life, max: life, w: Math.random() * 6.3});
+  let GW = 0, GH = 0, cw = 1, ch = 1, hot = null, cool = null, img = null, px = null;
+  let sparks = [], puffs = [], raf = 0, streak = 0, last = 0, acc = 0, tick = 0, R = null, live = 0, owed = 0, set = 0;
+  const ri = n => (Math.random() * (n + 1)) | 0;
   const where = () => document.querySelector('#v-study.on, #v-exam.on[data-mode="practice"]');
-  function wipe() { flames = []; sparks = []; smoke = []; if (bx && W) { bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H); } }
+  function wipe() { sparks = []; puffs = []; live = 0; if (hot) hot.fill(0); if (bx && GW) { bx.clearRect(0, 0, GW, GH); fx.clearRect(0, 0, GW, GH); } }
   function attach(v) {
     if (v === host) return;
-    wipe(); host = v; R = null; W = H = 0;
+    wipe(); host = v; R = null; GW = GH = 0;
     if (!v) return;
     back = $('.fire', v); front = $('.fire.front', v);
     bx = back.getContext('2d'); fx = front.getContext('2d');
   }
+  /* Where the bar and the card are, in squares. The squares are about 6px across on a phone. */
   function measure() {
     const v = back.getBoundingClientRect();
-    if (Math.round(v.width) !== W || Math.round(v.height) !== H) { W = back.width = front.width = Math.round(v.width); H = back.height = front.height = Math.round(v.height); }
+    if (!v.width || !v.height) { R = null; return; }
+    const size = v.width > 700 ? 8 : 6, gw = Math.max(8, Math.round(v.width / size)), gh = Math.max(8, Math.round(v.height / size));
+    if (gw !== GW || gh !== GH) {
+      GW = gw; GH = gh; back.width = front.width = GW; back.height = front.height = GH;
+      hot = new Uint8Array(GW * GH); cool = new Uint8Array(GW * GH);
+      img = bx.createImageData(GW, GH); px = new Uint32Array(img.data.buffer); sparks = []; puffs = [];
+    }
+    cw = v.width / GW; ch = v.height / GH;
     const t = $('.prog-track', host).getBoundingClientRect(), f = $('.prog-fill', host).getBoundingClientRect();
     let p = null;
     if (host.id === 'v-study') { const pile = $('.pile', host), r = pile && pile.getBoundingClientRect(); if (r && r.width) p = {x: r.left, y: r.top, w: r.width, h: r.height}; }
@@ -1960,52 +2022,95 @@ const fire = (() => {
       const sh = $('#x-sheet').getBoundingClientRect(), box = $('#x-scroll').getBoundingClientRect(), top = Math.max(sh.top, box.top), bottom = Math.min(sh.bottom, box.bottom);
       if (bottom - top > 60) p = {x: sh.left, y: top, w: sh.width, h: bottom - top};
     }
-    R = {bar: {x: t.left - v.left, y: t.top - v.top + t.height / 2, w: Math.max(14, f.width)}, card: p && {x: p.x - v.left, y: p.y - v.top, w: p.w, h: p.h}};
+    const col = x => Math.floor((x - v.left) / cw), row = y => Math.floor((y - v.top) / ch);
+    R = {bar: {x0: col(t.left), x1: col(t.left + Math.max(10, f.width)), y: row(t.top + t.height / 2)},
+         card: p && {x0: col(p.x), x1: col(p.x + p.w - 1), y0: row(p.y + 1), y1: row(p.y + p.h - 1)}};
   }
-  function feed(dt) {
-    const s = streak, I = Math.min(1, (s - 1) / 19), b = R.bar, c = R.card;
-    for (let i = count('tip', 26 + 60 * I, dt); i-- > 0;) add(flames, b.x + b.w - rnd(0, 8), b.y, 18 + 22 * I, 30 + 60 * I, rnd(.3, .55));
-    if (s >= 4) for (let i = count('bar', b.w * (.22 + .7 * I), dt); i-- > 0;) add(flames, b.x + rnd(0, b.w), b.y, 16 + 20 * I, 26 + 50 * I, rnd(.25, .5));
+  /* Light a square, with how fast its flame cools as it climbs: a flame is about `rows` squares tall. */
+  const light = (x, y, h, rows) => {
+    if (x < 0 || y < 0 || x >= GW || y >= GH) return;
+    const i = y * GW + x;
+    if (hot[i] < h) { hot[i] = h; cool[i] = Math.max(6, Math.min(255, Math.round(MAX * 8 / Math.max(1, rows)))); }
+  };
+  /* Flames stand in tongues that lean and sway, not in a level wall: how tall the flame is at column x, from about
+     a third of full height to all of it. */
+  const sway = (x, t) => { const w = .5 + .5 * Math.sin(x * .8 + t * 2.3 + 1.5 * Math.sin(x * .31 - t * 1.1)); return .34 + .66 * w * Math.sqrt(w); };
+  function feed() {
+    const s = streak, I = Math.min(1, (s - 1) / 19), t = tick * STEP, b = R.bar, c = R.card;
+    /* the bar: its tip burns like a fuse, then the whole filled length */
+    for (let x = b.x1 - 1; x <= b.x1; x++) light(x, b.y, MAX, 3 + 2 * I);
+    if (s >= 4) for (let x = b.x0; x < b.x1 - 1; x++) light(x, b.y, MAX - 4, (2.2 + 2 * I) * sway(x * 1.7, t * 1.4));
     if (!c) return;
-    const lit = Math.min(1, (s - 1) / 4);   // how much of the card's top edge has caught, from its right corner
-    for (let i = count('top', 10 + c.w * lit * (.22 + 1.1 * I), dt); i-- > 0;) add(flames, c.x + c.w - rnd(0, Math.max(26, c.w * lit)), c.y + 10, 30 + 70 * I, 44 + 170 * I, rnd(.45, .6 + .7 * I));
-    if (s >= 5) for (let k = 0; k < 2; k++) for (let i = count('side' + k, c.h * (.08 + .5 * I), dt); i-- > 0;) add(flames, (k ? c.x + c.w - 6 : c.x + 6) + rnd(-4, 4), c.y + c.h * Math.pow(Math.random(), 1.6), 26 + 50 * I, 50 + 130 * I, rnd(.35, .5 + .5 * I), k ? rnd(0, 26) : rnd(-26, 0));
-    if (s >= 10) for (let i = count('foot', c.w * (.12 + .4 * I), dt); i-- > 0;) add(flames, c.x + rnd(0, c.w), c.y + c.h + 2, 30 + 40 * I, 20 + 40 * I, rnd(.3, .6));
-    if (s >= 15) { const J = Math.min(1, (s - 14) / 8); for (let i = count('floor', W * (.2 + .7 * J), dt); i-- > 0;) add(flames, rnd(0, W), H + 20, 90 + 90 * J, 150 + 260 * J, rnd(.8, 1.2 + .8 * J)); }
-    if (s >= 8) for (let i = count('spark', 4 + 34 * I, dt); i-- > 0;) add(sparks, c.x + rnd(0, c.w), c.y + rnd(0, c.h * .3), rnd(1.5, 3.2), rnd(70, 230), rnd(.9, 1.9), rnd(-30, 30));
+    /* the top edge of the card catches from its right corner, and is alight from end to end at five in a row */
+    const wide = c.x1 - c.x0 + 1, from = c.x1 + 1 - Math.max(5, Math.round(wide * Math.min(1, (s - 1) / 4))), tall = 5 + 9 * I;
+    for (let x = from; x <= c.x1; x++) light(x, c.y0, MAX, tall * sway(x, t) * (x - from < 3 ? .45 + .18 * (x - from) : 1));
+    /* then small flames climb its sides, one after another, further up the longer the run */
+    if (s >= 5) {
+      const reach = Math.max(8, Math.round((c.y1 - c.y0) * (.3 + .7 * I))), n = 2 + Math.round(3 * I), high = 7 + 5 * I;
+      for (let k = 0; k < n; k++) for (let side = 0; side < 2; side++) {
+        const y = c.y0 + reach - ((tick * .3 + (k + side * .5) * reach / n) % reach | 0), x = side ? c.x1 + 1 : c.x0 - 1, out = side ? x + 1 : x - 1;
+        light(x, y, MAX, high); light(x, y + 1, MAX, high); light(out, y + 1, MAX - 6, high * .55); light(out, y, MAX - 12, high * .4);
+      }
+    }
+    /* far into a run, the foot of the screen */
+    if (s >= 15) { const J = Math.min(1, (s - 14) / 8); for (let x = 0; x < GW; x++) light(x, GH - 1, MAX, (6 + 13 * J) * sway(x * .55, t * .6)); }
+    if (s >= 5) for (owed += (1 + 9 * I) * STEP; owed >= 1; owed--) sparks.push({x: from + Math.random() * (c.x1 - from + 1), y: c.y0 - 1 - Math.random() * tall * .6, vx: (Math.random() - .5) * 4, vy: 6 + Math.random() * 10, life: .6 + Math.random() * .9, w: Math.random() * 6});
+  }
+  function step() {
+    tick++;
+    if (streak >= 2 && R) feed();
+    for (let y = 1; y < GH; y++) {
+      const row = y * GW, up = row - GW;
+      for (let x = 0; x < GW; x++) {
+        const h = hot[row + x];
+        if (!h) { hot[up + x] = 0; continue; }
+        /* cool is in eighths of a shade: mostly the same loss each row, so the colours sit in clean bands, with
+           now and then one shade more, and a step sideways about one time in three, for the flicker */
+        const c = cool[row + x], q = Math.random(), to = q < .17 ? x - 1 : q < .34 ? x + 1 : x;
+        const d = (c >> 3) + (Math.random() * 8 < (c & 7) ? 1 : 0) + (q > .9 ? 1 : 0);
+        if (to < 0 || to >= GW) continue;
+        hot[up + to] = h > d ? h - d : 0; cool[up + to] = c;
+      }
+    }
+    if (streak < 2) for (let i = (GH - 1) * GW; i < GW * GH; i++) hot[i] = hot[i] > 4 ? hot[i] - 4 : 0;   // the foot of the screen has nothing below it to put it out
+    for (const p of sparks) { p.life -= STEP; p.w += STEP * 7; p.y -= p.vy * STEP; p.x += (p.vx + Math.sin(p.w) * 3) * STEP; }
+    for (const p of puffs) { p.life -= STEP; p.y -= p.vy * STEP; p.x += p.vx * STEP; }
+    const lid = R ? R.bar.y - 3 : 0;   // sparks go out before they reach the title
+    sparks = sparks.filter(p => p.life > 0 && p.y > lid); puffs = puffs.filter(p => p.life > 0);
+    if (sparks.length > 90) sparks.splice(0, sparks.length - 90);
+  }
+  function draw() {
+    const pal = PALS[set];
+    live = 0;
+    for (let i = 0, n = GW * GH; i < n; i++) { const h = hot[i]; px[i] = pal[h]; if (h) live++; }
+    bx.putImageData(img, 0, 0);
+    for (const p of puffs) { const a = p.life / p.max; bx.fillStyle = `rgba(160,168,190,${a > .66 ? .55 : a > .33 ? .36 : .18})`; const z = a > .5 ? 2 : 1; bx.fillRect(p.x | 0, p.y | 0, z, z); }
+    fx.clearRect(0, 0, GW, GH);
+    const ramp = RAMPS[set];
+    for (const p of sparks) { const a = p.life; fx.fillStyle = ramp[a > .7 ? 7 : a > .45 ? 6 : a > .2 ? 5 : 3]; if ((p.w | 0) % 5) fx.fillRect(p.x | 0, p.y | 0, 1, 1); }   // every so often a spark blinks
   }
   function frame(t) {
     raf = 0;
-    const dt = Math.max(0, Math.min(.05, (t - last) / 1000)) || .016; last = t;   // the first frame's time can lie before `last`
+    const dt = Math.max(0, Math.min(.1, (t - last) / 1000)) || STEP; last = t;   // the first frame's time can lie before `last`
     const v = document.hidden ? null : where();
     if (!v) { attach(null); return; }
-    attach(v); measure();
-    if (streak >= 2) feed(dt);
-    bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H);
-    bx.globalCompositeOperation = 'source-over'; bx.fillStyle = '#9aa3b8';
-    smoke = smoke.filter(p => (p.life -= dt) > 0);
-    for (const p of smoke) { p.y -= p.vy * dt; p.x += p.vx * dt; const a = p.life / p.max; bx.globalAlpha = a * .32; bx.beginPath(); bx.arc(p.x, p.y, p.s * (1.7 - a * .7), 0, 6.3); bx.fill(); }
-    bx.globalCompositeOperation = 'lighter';
-    if (flames.length > 640) flames.splice(0, flames.length - 640);
-    flames = flames.filter(p => (p.life -= dt) > 0);
-    /* each dot is drawn taller than wide and shrinks as it rises: a tongue of flame */
-    for (const p of flames) { p.y -= p.vy * dt; p.w += dt * 9; p.x += (p.vx + Math.sin(p.w) * 14) * dt; const a = p.life / p.max, z = p.s * (.3 + .7 * a); bx.globalAlpha = Math.min(1, a * 1.4); bx.drawImage(p.s > 80 ? ember : dot, p.x - z / 2, p.y - z * .8, z, z * 1.5); }
-    bx.globalAlpha = 1;
-    fx.globalCompositeOperation = 'lighter';
-    sparks = sparks.filter(p => (p.life -= dt) > 0);
-    for (const p of sparks) { p.y -= p.vy * dt; p.w += dt * 6; p.x += (p.vx + Math.sin(p.w) * 22) * dt; const a = p.life / p.max; fx.globalAlpha = a; fx.fillStyle = a > .5 ? '#ffd27a' : '#ff8a3c'; fx.fillRect(p.x, p.y, p.s, p.s); }
-    fx.globalAlpha = 1;
-    if (streak >= 2 || flames.length || sparks.length || smoke.length) raf = requestAnimationFrame(frame);
+    attach(v);
+    acc = Math.min(acc + dt, STEP * 3);
+    if (acc >= STEP) {
+      measure();
+      if (GW) { while (acc >= STEP) { acc -= STEP; step(); } draw(); } else acc = 0;
+    }
+    if (streak >= 2 || live || sparks.length || puffs.length) raf = requestAnimationFrame(frame);
   }
   const run = () => { if (!raf && !reduced) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   return {
-    set(n) { streak = n; if (n >= 2) run(); },
-    /* The run has ended: the fire goes out in a puff of smoke. */
+    set(n) { streak = n; if (n >= 2) { set = n >= 20 ? 2 : n >= 15 ? 1 : 0; run(); } },
+    /* The run has ended: the fire sinks, and smoke goes up in squares. */
     puff() {
-      if (reduced || !R || host !== where()) return;
-      const c = R.card, b = R.bar;
-      for (let i = 0; i < 10; i++) add(smoke, b.x + b.w - rnd(0, 20), b.y - 4, rnd(5, 9), rnd(18, 40), rnd(.6, 1.1));
-      if (c) for (let i = 0; i < 26; i++) add(smoke, c.x + rnd(0, c.w), c.y + rnd(-4, 10), rnd(8, 18), rnd(20, 60), rnd(.7, 1.4));
+      if (reduced || !R || !GW || host !== where()) return;
+      const c = R.card, b = R.bar, smoke = (x, y) => { const life = .5 + Math.random() * .8; puffs.push({x, y, vx: (Math.random() - .5) * 3, vy: 3 + Math.random() * 8, life, max: life}); };
+      for (let i = 0; i < 5; i++) smoke(b.x1 - ri(3), b.y - 1 - ri(2));
+      if (c) for (let i = 0; i < 22; i++) smoke(c.x0 + ri(c.x1 - c.x0), c.y0 - ri(4));
       run();
     }
   };
