@@ -47,5 +47,19 @@
    "title": "FLK2",
    "file": "mock-flk2.json"
   }
- ]
+ ],
+ "rewards": {
+  "list": {
+   "1": "Solve the cryptic together",
+   "2": "A pint on me",
+   "3": "Coffee and a pastry",
+   "4": "Film night: movie of your choice",
+   "5": "Supermarket pizza dinner",
+   "6": "Two margaritas on me",
+   "7": "Home-cooked dinner",
+   "8": "Photo shoot",
+   "9": "One dress from ASOS",
+   "10": "Dinner out"
+  }
+ }
 }

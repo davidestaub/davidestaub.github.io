@@ -836,15 +836,15 @@ const plain = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
 const ROUND = 20, RECHECK = 120;
 let progress = plain(store.get(KEY.p, {}));
 /* The game record: the current run of right answers, the best run, a few tallies, and when each achievement was won. */
-/* Since points: xp (null until what she had already done has been counted), lv (the highest level already
-   announced), days (the run of days on which she studied), cal (points earned on each recent day) and coup (the
+/* Since points: xp (null until the cards have loaded), lv (the highest level already announced), epoch (which
+   start of the points she is counted from), days (the run of days on which she studied), cal (points earned on each recent day) and coup (the
    coupons she holds, by level: when it came and when she redeemed it). */
-const newGame = () => ({streak: 0, best: 0, bad: 0, fixed: 0, undone: 0, ach: {}, xp: null, lv: 0, days: {last: '', run: 0, best: 0}, cal: {}, coup: {}});
+const newGame = () => ({streak: 0, best: 0, bad: 0, fixed: 0, undone: 0, ach: {}, xp: null, lv: 0, epoch: 0, days: {last: '', run: 0, best: 0}, cal: {}, coup: {}});
 function readGame() {
   const g = Object.assign(newGame(), plain(store.get(KEY.g, null)));
   g.ach = plain(g.ach); g.cal = plain(g.cal); g.coup = plain(g.coup);
   g.days = Object.assign({last: '', run: 0, best: 0}, plain(g.days));
-  g.xp = g.xp == null ? null : Math.max(0, +g.xp || 0); g.lv = Math.max(0, g.lv | 0);
+  g.xp = g.xp == null ? null : Math.max(0, +g.xp || 0); g.lv = Math.max(0, g.lv | 0); g.epoch = g.epoch | 0;
   return g;
 }
 let game = readGame();
@@ -1112,7 +1112,7 @@ $('#menu-body').addEventListener('click', e => {
   const r = e.target.closest('[data-reset]');
   if (!r) return;
   if (r.dataset.reset === 'ask') confirmReset = true;
-  else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); store.set(KEY.c, null); game = newGame(); game.xp = 0; saveGame(); mock = newMock(); saveMock(); } confirmReset = false; }
+  else { if (r.dataset.reset === 'yes') { progress = {}; store.set(KEY.p, progress); store.set(KEY.s, null); store.set(KEY.l, null); store.set(KEY.c, null); game = newGame(); game.xp = 0; game.epoch = EPOCH; saveGame(); mock = newMock(); saveMock(); } confirmReset = false; }
   renderMenu();
 });
 
@@ -1505,7 +1505,7 @@ function openSummary() {
    day. LEVELS[n] is the total that reaches level n; RANKS names each level. A level can carry a coupon, set in the
    `rewards` part of data/index.json: {"list": {"1": "…", "2": "…"}, "show": "all" or "next"}. Without `show` a prize
    stays a mystery until its level is reached. With no list there are no coupons and the ladder shows only the ranks. */
-const LEVELS = [0, 100, 400, 1000, 2000, 3500, 5500, 8500, 12500, 18000, 25000];
+const LEVELS = [0, 300, 800, 1500, 2500, 4000, 6000, 9000, 13000, 18500, 25000];   // about 1,000 points to an hour of study: a quarter of an hour to level 1, some 25 hours to the top
 const RANKS = ['Law student', 'Paralegal', 'Trainee solicitor', 'Newly qualified', 'Associate', 'Senior associate', 'Partner', 'Senior partner', 'Judge', 'Lady Justice', 'Lady Chief Justice'];
 const TOP = LEVELS.length - 1;
 const levelOf = xp => { let l = 0; while (l < TOP && xp >= LEVELS[l + 1]) l++; return l; };
@@ -1541,16 +1541,11 @@ function earn(n) {
   if (newDay) [[3, 'd3'], [7, 'd7'], [14, 'd14']].forEach(([k, id]) => { if (d.run >= k) unlock(id); });
   return n;
 }
-/* The first time this version runs, count what she has already done, so she does not start from nothing: 10 for
-   each card she knows, 50 for each achievement, and her mock papers as they would have scored. After that, hand
-   out the coupon of any level she has reached and has none for (the list may have been set later). */
-function backPay() {
-  if (game.xp == null) {
-    let xp = D.order.filter(id => st(id) >= 2).length * 10 + won() * 50;
-    const done = plain(readMock().done);
-    Object.keys(done).forEach(k => { const a = plain(done[k]).last; if (a && a.total >= 20) xp += (a.score | 0) * 20 + (a.mode === 'exam' ? 300 : 150); });
-    game.xp = xp; game.lv = levelOf(xp);
-  }
+/* Points began for everyone at nothing when the coupons came in (EPOCH): what was done before then earns no prizes.
+   After that, hand out the coupon of any level she has reached and has none for (the list may have changed). */
+const EPOCH = 1;
+function startPoints() {
+  if (game.epoch !== EPOCH) { game.xp = 0; game.lv = 0; game.coup = {}; game.epoch = EPOCH; }
   for (let l = 1; l <= game.lv; l++) if (rewardFor(l) && !game.coup[l]) game.coup[l] = {got: Date.now()};
   saveGame();
 }
@@ -1595,7 +1590,7 @@ function openLevel() {
     <li><span>A sprint finished</span><b>50</b></li>
     <li><span>A paper finished in practice, or under exam conditions</span><b>150 · 300</b></li>
     <li><span>A pass, and each star</span><b>200 · 100</b></li>
-    <li><span>An achievement</span><b>50</b></li>
+    <li><span>An achievement</span><b>25</b></li>
     <li><span>The first study of a day</span><b>30</b></li>
   </ul></details>`;
   $('#level-body').innerHTML = h;
@@ -2281,7 +2276,7 @@ function unlock(id) {
   game.ach[id] = Date.now(); saveGame();
   if (roundWon) roundWon.push(id);
   else { toast(ACHS[id]); if (session) (session.won = session.won || []).push(id); }
-  if (game.xp != null) earn(50);
+  if (game.xp != null) earn(25);
 }
 const finished = ch => !unseen(ch.core).length;
 /* After every mark: runs, tallies, and how much of the deck is known. */
@@ -2525,7 +2520,7 @@ function freshen() {
   });
 }
 document.addEventListener('visibilitychange', freshen);
-load().then(() => { backPay(); route(); freshen(); keepOffline(['data/index.json'].concat(D.subjects.map(s => 'data/' + s.file), D.mocks.map(m => 'data/' + m.file))); }).catch(err => {
+load().then(() => { startPoints(); route(); freshen(); keepOffline(['data/index.json'].concat(D.subjects.map(s => 'data/' + s.file), D.mocks.map(m => 'data/' + m.file))); }).catch(err => {
   $('#menu-body').innerHTML = `<p class="state">The cards did not load.</p><button class="btn line" type="button" data-reload>Try again</button>`;
   console.error(err);
 });
