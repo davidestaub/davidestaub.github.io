@@ -534,7 +534,6 @@ button.ticket:active{transform:scale(.985)}
 .ticket.next{outline-color:var(--tape)}
 .coupon-card{width:min(100%,400px);padding:16px 16px 18px;gap:12px}
 .coupon-card img{display:block;width:100%;max-width:300px;margin:-6px auto -10px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
-.coupon-card .btn[hidden]{display:none}
 .coupon-card .pop-k{margin:2px 0 0}
 /* stars on a paper, the readiness bars, the sprint button */
 .stars{display:inline-flex;gap:2px;vertical-align:middle}
@@ -805,7 +804,6 @@ button.ticket:active{transform:scale(.985)}
     <img id="cp-img" alt="">
     <p class="pop-k" id="cp-k"></p>
     <button class="btn primary" id="cp-send" type="button"></button>
-    <button class="btn line" id="cp-copy" type="button"></button>
     <button class="btn quiet" id="cp-x" type="button">Close</button>
   </div>
 </div>
@@ -1614,10 +1612,10 @@ function openLevel() {
   if (Object.keys(game.coup).some(k => !game.coup[k].seen)) { Object.keys(game.coup).forEach(k => { game.coup[k].seen = 1; }); saveGame(); }
 }
 /* A coupon is redeemed by sending it. The app draws it as a sticker: the ticket cut out with a white edge, a little
-   askew. Two copies are made when the coupon is opened, so that sending is one tap: a square picture on the desk's
-   navy, which goes to the phone's share sheet as an image on its own (WhatsApp, Messages, anything), and the same
-   sticker on nothing at all, which "Copy as sticker" puts on the clipboard to paste into a chat. */
-let couponFile = null, couponCut = null, couponNo = 0;
+   askew. The picture is made when the coupon is opened, so that sending is one tap: a square on the desk's navy,
+   which goes to the phone's share sheet as an image on its own (WhatsApp, Messages, anything). The dialog shows the
+   same sticker on nothing at all (`cut`). */
+let couponFile = null, couponNo = 0;
 function couponPicture(n, cut) {
   const size = cut ? 512 : 1080, k = size / 1080, c = document.createElement('canvas'), g = c.getContext('2d'), css = getComputedStyle(document.documentElement);
   const display = css.getPropertyValue('--display').trim() || 'Georgia, serif', body = css.getPropertyValue('--body').trim() || 'sans-serif';
@@ -1654,23 +1652,19 @@ function couponPicture(n, cut) {
 }
 function showCoupon(n) {
   const c = game.coup[n]; if (!c || !rewardFor(n)) return;
-  couponNo = n; couponFile = couponCut = null;
+  couponNo = n; couponFile = null;
   const draw = () => {
     if (couponNo !== n) return;
     const pic = couponPicture(n, false), cut = couponPicture(n, true);
     $('#cp-img').src = cut.toDataURL('image/png'); $('#cp-img').alt = `Coupon for level ${n}: ${rewardFor(n)}`;
-    if (!pic.toBlob) return;
-    pic.toBlob(b => { if (b && couponNo === n && typeof File === 'function') couponFile = new File([b], `coupon-level-${n}.png`, {type: 'image/png'}); }, 'image/png');
-    cut.toBlob(b => { if (b && couponNo === n) couponCut = b; }, 'image/png');
+    if (pic.toBlob) pic.toBlob(b => { if (b && couponNo === n && typeof File === 'function') couponFile = new File([b], `coupon-level-${n}.png`, {type: 'image/png'}); }, 'image/png');
   };
   draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);   // again once the lettering has loaded
   $('#cp-k').textContent = c.used ? 'Redeemed ' + new Date(c.used).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}) : 'Send it to redeem it';
   $('#cp-send').textContent = c.used ? 'Send again' : 'Send to redeem';
-  $('#cp-copy').textContent = 'Copy as sticker';
-  $('#cp-copy').hidden = !(navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem === 'function');
   $('#coupon').hidden = false; $('#cp-send').focus();
 }
-/* Sent or copied, the coupon is stamped as redeemed. */
+/* Sent, the coupon is stamped as redeemed. */
 function couponUsed(close, said) {
   const c = game.coup[couponNo]; if (!c) return;
   c.used = c.used || Date.now(); saveGame();
@@ -1686,15 +1680,10 @@ function sendCoupon() {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   couponUsed(false, 'Picture saved: send it from there');
 }
-function copyCoupon() {
-  if (!game.coup[couponNo] || !couponCut) return;
-  navigator.clipboard.write([new ClipboardItem({'image/png': couponCut})]).then(() => { $('#cp-copy').textContent = 'Copied'; couponUsed(false, 'Copied: paste it into the chat'); }, () => { $('#cp-copy').textContent = 'Could not copy'; });
-}
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-coupon]');
   if (t) return showCoupon(+t.dataset.coupon);
   if (e.target.closest && e.target.closest('#cp-send')) return sendCoupon();
-  if (e.target.closest && e.target.closest('#cp-copy')) return copyCoupon();
   if (!$('#coupon').hidden && (e.target === $('#coupon') || e.target.closest('#cp-x'))) $('#coupon').hidden = true;
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#coupon').hidden) $('#coupon').hidden = true; });
