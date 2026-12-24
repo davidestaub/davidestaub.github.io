@@ -1503,8 +1503,8 @@ function openSummary() {
    Points come from learning, not from tapping: a flashcard known for the first time, a missed one put right, a mock
    question answered right (most the first time), a paper or sprint finished, an achievement, the first study of a
    day. LEVELS[n] is the total that reaches level n; RANKS names each level. A level can carry a coupon, set in the
-   `rewards` part of data/index.json: {"list": {"1": "…", "2": "…"}, "show": "next" or "all"}. With no list there are
-   no coupons and the ladder shows only the ranks. */
+   `rewards` part of data/index.json: {"list": {"1": "…", "2": "…"}, "show": "all" or "next"}. Without `show` a prize
+   stays a mystery until its level is reached. With no list there are no coupons and the ladder shows only the ranks. */
 const LEVELS = [0, 100, 400, 1000, 2000, 3500, 5500, 8500, 12500, 18000, 25000];
 const RANKS = ['Law student', 'Paralegal', 'Trainee solicitor', 'Newly qualified', 'Associate', 'Senior associate', 'Partner', 'Senior partner', 'Judge', 'Lady Justice', 'Lady Chief Justice'];
 const TOP = LEVELS.length - 1;
@@ -1568,7 +1568,7 @@ function levelCard(gain) {
 }
 function openLevel() {
   if (game.xp == null) return nav('menu', true);
-  const xp = game.xp, l = levelOf(xp), a = LEVELS[l], b = l < TOP ? LEVELS[l + 1] : a, run = dayRun(), rewards = hasRewards(), all = D.rewards.show === 'all';
+  const xp = game.xp, l = levelOf(xp), a = LEVELS[l], b = l < TOP ? LEVELS[l + 1] : a, run = dayRun(), rewards = hasRewards(), tell = D.rewards.show;   // which prizes not yet reached are named: 'all', 'next', or none
   const week = [6, 5, 4, 3, 2, 1, 0].map(n => { const d = daysAgo(n); return {on: !!game.cal[dayKey(d)], now: !n, name: 'SMTWTFS'[d.getDay()]}; });
   let h = `<header class="sheet-head">${trophyLink()}<a class="crumb" href="#menu" data-nav="back">← Back</a></header>
   <div class="lv-hero">
@@ -1585,7 +1585,7 @@ function openLevel() {
     const got = n <= l, c = game.coup[n], what = rewardFor(n), stub = `<span class="stub">LEVEL<b>${n}</b></span>`, at = `${esc(RANKS[n])} · ${num(LEVELS[n])} points`;
     if (got && what && c) h += `<li><button class="ticket${c.used ? ' used' : ''}" type="button" data-coupon="${n}">${stub}<span class="what">${esc(what)}<small>${esc(RANKS[n])}</small></span><span class="state">${c.used ? '<span class="done">REDEEMED</span>' : '<span class="pill">Redeem</span>'}</span></button></li>`;
     else if (got) h += `<li><div class="ticket reached">${stub}<span class="what">${esc(RANKS[n])}<small>${num(LEVELS[n])} points</small></span><span class="state">${TICK}</span></div></li>`;
-    else h += `<li><div class="ticket locked${n === l + 1 ? ' next' : ''}">${stub}<span class="what">${what ? (all || n === l + 1 ? esc(what) : 'A surprise') : esc(RANKS[n])}<small>${what ? at : num(LEVELS[n]) + ' points'}</small></span><span class="state">${ICON.lock}</span></div></li>`;
+    else h += `<li><div class="ticket locked${n === l + 1 ? ' next' : ''}">${stub}<span class="what">${what ? (tell === 'all' || (tell === 'next' && n === l + 1) ? esc(what) : '?') : esc(RANKS[n])}<small>${what ? at : num(LEVELS[n]) + ' points'}</small></span><span class="state">${ICON.lock}</span></div></li>`;
   }
   h += `</ul>
   <details class="how"><summary>How points work</summary><ul>
