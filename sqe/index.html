@@ -355,6 +355,35 @@ h1{margin:0;font:400 clamp(34px,7.5vw,46px)/1.08 var(--display);letter-spacing:-
 .hot{--f1:#e0401a;--f2:#ffa31f;--f3:#fff0a8;--lit:255,130,20}
 .hot[data-heat="4"]{--f1:#c2247a;--f2:#ff6fb0;--f3:#ffe6f2;--lit:240,80,160}
 .hot[data-heat="5"]{--f1:#2a4fd6;--f2:#4cb4ff;--f3:#f2fdff;--lit:70,150,255}
+/* Past twenty in a row the fire keeps climbing, in four more stages (data-blaze 1 to 4, at 25, 30, 40 and 50): the
+   glow round the card throbs, the edges of the screen light up, the count beats, and the colour goes from blue to
+   violet to white gold and, at fifty, through every colour in turn. */
+.hot[data-blaze="2"]{--f1:#6a1fc2;--f2:#b46bff;--f3:#faf0ff;--lit:160,90,255}
+.hot[data-blaze="3"]{--f1:#e8b000;--f2:#ffe066;--f3:#fff;--lit:255,214,90}
+.hot[data-blaze="4"]{--f1:#ff3d6e;--f2:#ffd23d;--f3:#fff;--lit:255,110,190}
+.hot[data-blaze] .pile,.hot[data-blaze] .x-sheet{animation:throb 1.15s ease-in-out infinite}
+.hot[data-blaze="2"] .pile,.hot[data-blaze="2"] .x-sheet{animation-duration:.9s}
+.hot[data-blaze="3"] .pile,.hot[data-blaze="3"] .x-sheet{animation-duration:.7s}
+.hot[data-blaze="4"] .pile,.hot[data-blaze="4"] .x-sheet{animation:prism 2s linear infinite}
+@keyframes throb{50%{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 130px 26px rgba(var(--lit),.95)}}
+@keyframes prism{0%,100%{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 120px 24px rgba(255,70,90,.95)}20%{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 140px 30px rgba(255,190,40,.95)}40%{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 120px 24px rgba(90,230,120,.95)}60%{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 140px 30px rgba(60,170,255,.95)}80%{box-shadow:0 30px 46px -20px rgba(0,0,0,.85),0 0 120px 24px rgba(190,100,255,.95)}}
+.hot[data-blaze]::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 50px 6px rgba(var(--lit),.3);animation:edge 1.15s ease-in-out infinite alternate}
+.hot[data-blaze="2"]::after{box-shadow:inset 0 0 70px 12px rgba(var(--lit),.38);animation-duration:.9s}
+.hot[data-blaze="3"]::after{box-shadow:inset 0 0 80px 14px rgba(var(--lit),.34);animation-duration:.7s}
+.hot[data-blaze="4"]::after{box-shadow:inset 0 0 90px 18px rgba(var(--lit),.4);animation:edge .5s ease-in-out infinite alternate,hue 2.4s linear infinite}
+.hot[data-blaze="3"]::before{opacity:.45;animation:none}
+.hot[data-blaze="4"]::before{opacity:.4;animation:hue 2.4s linear infinite}
+@keyframes edge{to{opacity:.45}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.hot[data-blaze] .streak{font-size:20px;animation:beat 1s ease-in-out infinite}
+.hot[data-blaze="2"] .streak{font-size:21px;animation-duration:.8s}
+.hot[data-blaze="3"] .streak{font-size:22px;animation-duration:.65s}
+.hot[data-blaze="4"] .streak{font-size:24px;animation-duration:.5s}
+.hot[data-blaze="4"] .streak .pf,.hot[data-blaze="4"] .combo .pf{animation:hue 1.2s linear infinite}
+.hot[data-blaze] .streak .pf{width:17px;height:21px}
+@keyframes beat{50%{transform:scale(1.14)}}
+.flash{position:absolute;inset:0;z-index:6;pointer-events:none;background:rgb(var(--lit));animation:flash .7s ease-out forwards}
+@keyframes flash{0%{opacity:.7}100%{opacity:0}}
 .fire{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;image-rendering:crisp-edges;image-rendering:pixelated}
 .fire.front{z-index:5}
 /* the room warms as the run grows */
@@ -503,13 +532,9 @@ button.ticket:active{transform:scale(.985)}
 .ticket.locked .stub b,.ticket.locked .what small{color:var(--ink-2)}
 .ticket.locked .what{font-weight:400;font-family:var(--body);font-size:16px}
 .ticket.next{outline-color:var(--tape)}
-.how{margin-top:26px;font-size:14px;color:var(--ink-2)}
-.how summary{cursor:pointer;font-weight:700;padding:8px 0}
-.how ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px}
-.how li{display:flex;justify-content:space-between;gap:14px}
-.how b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .coupon-card{width:min(100%,400px);padding:16px 16px 18px;gap:12px}
-.coupon-card img{display:block;width:100%;border-radius:12px;box-shadow:0 14px 30px -14px rgba(0,0,0,.8)}
+.coupon-card img{display:block;width:100%;max-width:300px;margin:-6px auto -10px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+.coupon-card .btn[hidden]{display:none}
 .coupon-card .pop-k{margin:2px 0 0}
 /* stars on a paper, the readiness bars, the sprint button */
 .stars{display:inline-flex;gap:2px;vertical-align:middle}
@@ -780,6 +805,7 @@ button.ticket:active{transform:scale(.985)}
     <img id="cp-img" alt="">
     <p class="pop-k" id="cp-k"></p>
     <button class="btn primary" id="cp-send" type="button"></button>
+    <button class="btn line" id="cp-copy" type="button"></button>
     <button class="btn quiet" id="cp-x" type="button">Close</button>
   </div>
 </div>
@@ -1582,80 +1608,93 @@ function openLevel() {
     else if (got) h += `<li><div class="ticket reached">${stub}<span class="what">${esc(RANKS[n])}<small>${num(LEVELS[n])} points</small></span><span class="state">${TICK}</span></div></li>`;
     else h += `<li><div class="ticket locked${n === l + 1 ? ' next' : ''}">${stub}<span class="what">${what ? (tell === 'all' || (tell === 'next' && n === l + 1) ? esc(what) : '?') : esc(RANKS[n])}<small>${what ? at : num(LEVELS[n]) + ' points'}</small></span><span class="state">${ICON.lock}</span></div></li>`;
   }
-  h += `</ul>
-  <details class="how"><summary>How points work</summary><ul>
-    <li><span>A new flashcard known first time</span><b>10</b></li>
-    <li><span>A missed flashcard put right</span><b>15</b></li>
-    <li><span>A mock question right (5 on a repeat)</span><b>20</b></li>
-    <li><span>A sprint finished</span><b>50</b></li>
-    <li><span>A paper finished in practice, or under exam conditions</span><b>150 · 300</b></li>
-    <li><span>A pass, and each star</span><b>200 · 100</b></li>
-    <li><span>An achievement</span><b>25</b></li>
-    <li><span>The first study of a day</span><b>30</b></li>
-  </ul></details>`;
+  h += `</ul>`;
   $('#level-body').innerHTML = h;
   show('level');
   if (Object.keys(game.coup).some(k => !game.coup[k].seen)) { Object.keys(game.coup).forEach(k => { game.coup[k].seen = 1; }); saveGame(); }
 }
-/* A coupon is redeemed by sending it: the app draws it as a picture and hands it to the phone's share sheet
-   (WhatsApp, Messages, anything), then stamps it. The picture is drawn when the coupon is opened, so that sending
-   is one tap. */
-let couponFile = null, couponNo = 0;
-function couponPicture(n) {
-  const W = 1200, H = 760, c = document.createElement('canvas'), g = c.getContext('2d'), css = getComputedStyle(document.documentElement);
+/* A coupon is redeemed by sending it. The app draws it as a sticker: the ticket cut out with a white edge, a little
+   askew. Two copies are made when the coupon is opened, so that sending is one tap: a square picture on the desk's
+   navy, which goes to the phone's share sheet as an image on its own (WhatsApp, Messages, anything), and the same
+   sticker on nothing at all, which "Copy as sticker" puts on the clipboard to paste into a chat. */
+let couponFile = null, couponCut = null, couponNo = 0;
+function couponPicture(n, cut) {
+  const size = cut ? 512 : 1080, k = size / 1080, c = document.createElement('canvas'), g = c.getContext('2d'), css = getComputedStyle(document.documentElement);
   const display = css.getPropertyValue('--display').trim() || 'Georgia, serif', body = css.getPropertyValue('--body').trim() || 'sans-serif';
-  c.width = W; c.height = H;
-  g.fillStyle = '#0f1830'; g.fillRect(0, 0, W, H);
-  const x = 70, y = 90, w = W - 140, hh = H - 180, cut = x + 250, r = 22;
-  g.fillStyle = '#fffdf3'; g.beginPath();   // the ticket: rounded corners, a notch above and below the tear line
-  g.moveTo(x + r, y); g.lineTo(cut - 22, y); g.arc(cut, y, 22, Math.PI, 0, true); g.lineTo(x + w - r, y); g.arcTo(x + w, y, x + w, y + r, r);
-  g.lineTo(x + w, y + hh - r); g.arcTo(x + w, y + hh, x + w - r, y + hh, r); g.lineTo(cut + 22, y + hh); g.arc(cut, y + hh, 22, 0, Math.PI, true);
-  g.lineTo(x + r, y + hh); g.arcTo(x, y + hh, x, y + hh - r, r); g.lineTo(x, y + r); g.arcTo(x, y, x + r, y, r); g.fill();
-  g.strokeStyle = '#cfc7ad'; g.lineWidth = 4; g.setLineDash([14, 12]); g.beginPath(); g.moveTo(cut, y + 40); g.lineTo(cut, y + hh - 40); g.stroke(); g.setLineDash([]);
-  g.fillStyle = '#ee79a5'; g.save(); g.translate(x + 30, y - 16); g.rotate(-.05); g.fillRect(0, 0, 190, 44); g.restore();   // a strip of tape
-  g.textAlign = 'center'; g.fillStyle = '#a3275a'; g.font = `700 30px ${body}`; g.fillText('L E V E L', x + 125, y + hh / 2 - 76);
-  g.fillStyle = '#1b2238'; g.font = `700 150px ${display}`; g.fillText(String(n), x + 125, y + hh / 2 + 70);
-  g.textAlign = 'left'; g.fillStyle = '#a3275a'; g.font = `700 30px ${body}`; g.fillText('C O U P O N', cut + 60, y + 100);
+  c.width = c.height = size;
+  if (!cut) { g.fillStyle = '#0f1830'; g.fillRect(0, 0, size, size); }
+  g.scale(k, k); g.translate(540, 540); g.rotate(-.075);
+  const w = cut ? 960 : 900, h = w * .6, x = -w / 2, y = -h / 2, tear = x + w * .25, r = 30, nick = 26;
+  const ticket = () => {   // rounded corners, a nick above and below the tear line
+    g.beginPath(); g.moveTo(x + r, y); g.lineTo(tear - nick, y); g.arc(tear, y, nick, Math.PI, 0, true); g.lineTo(x + w - r, y); g.arcTo(x + w, y, x + w, y + r, r);
+    g.lineTo(x + w, y + h - r); g.arcTo(x + w, y + h, x + w - r, y + h, r); g.lineTo(tear + nick, y + h); g.arc(tear, y + h, nick, 0, Math.PI, true);
+    g.lineTo(x + r, y + h); g.arcTo(x, y + h, x, y + h - r, r); g.lineTo(x, y + r); g.arcTo(x, y, x + r, y, r); g.closePath();
+  };
+  g.save(); if (!cut) { g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 50; g.shadowOffsetY = 26; }
+  ticket(); g.lineJoin = 'round'; g.lineWidth = 46; g.strokeStyle = '#fff'; g.stroke(); g.restore();   // the white edge a sticker is cut with
+  ticket(); g.fillStyle = '#fffdf3'; g.fill();
+  g.strokeStyle = '#cfc7ad'; g.lineWidth = 5; g.setLineDash([16, 14]); g.beginPath(); g.moveTo(tear, y + 46); g.lineTo(tear, y + h - 46); g.stroke(); g.setLineDash([]);
+  g.save(); g.translate(x + 40, y - 34); g.rotate(-.06); g.fillStyle = '#ee79a5'; g.fillRect(0, 0, 210, 52); g.restore();   // a strip of tape
+  const mid = (x + tear) / 2;
+  g.textAlign = 'center'; g.fillStyle = '#a3275a'; g.font = `700 30px ${body}`; g.fillText('L E V E L', mid, -62);
+  g.fillStyle = '#1b2238'; g.font = `700 170px ${display}`; g.fillText(String(n), mid, 92);
+  g.textAlign = 'left'; g.fillStyle = '#a3275a'; g.font = `700 30px ${body}`; g.fillText('C O U P O N', tear + 54, y + 104);
   g.fillStyle = '#1b2238';
-  const words = rewardFor(n).split(/\s+/), maxW = x + w - cut - 120;
-  let size = 76, lines;
+  const words = rewardFor(n).split(/\s+/), room = x + w - tear - 100;
+  let px = 92, lines;
   do {   // the prize, as large as fits in three lines
-    g.font = `700 ${size}px ${display}`; lines = [''];
-    words.forEach(wd => { const t = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + wd : wd; if (g.measureText(t).width > maxW && lines[lines.length - 1]) lines.push(wd); else lines[lines.length - 1] = t; });
-    size -= 6;
-  } while (lines.length > 3 && size > 34);
-  lines.forEach((t, i) => g.fillText(t, cut + 60, y + 208 + i * (size + 16)));
-  const c0 = game.coup[n] || {};
-  g.fillStyle = '#5c6479'; g.font = `400 34px ${body}`;
-  g.fillText(`${RANKS[n]} · earned ${new Date(c0.got || Date.now()).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}`, cut + 60, y + hh - 56);
+    px -= 6; g.font = `700 ${px}px ${display}`; lines = [''];
+    words.forEach(wd => { const t = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + wd : wd; if (g.measureText(t).width > room && lines[lines.length - 1]) lines.push(wd); else lines[lines.length - 1] = t; });
+  } while ((lines.length > 3 || lines.some(t => g.measureText(t).width > room)) && px > 36);
+  const top = y + 150 + (h - 250 - lines.length * (px + 14)) / 2 + px;   // centred between the label and the foot
+  lines.forEach((t, i) => g.fillText(t, tear + 54, top + i * (px + 14)));
+  g.fillStyle = '#5c6479'; g.font = `400 32px ${body}`;
+  g.fillText(`${RANKS[n]} · ${new Date((game.coup[n] || {}).got || Date.now()).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'})}`, tear + 54, y + h - 50);
   return c;
 }
 function showCoupon(n) {
   const c = game.coup[n]; if (!c || !rewardFor(n)) return;
-  couponNo = n; couponFile = null;
+  couponNo = n; couponFile = couponCut = null;
   const draw = () => {
     if (couponNo !== n) return;
-    const pic = couponPicture(n);
-    $('#cp-img').src = pic.toDataURL('image/png'); $('#cp-img').alt = `Coupon for level ${n}: ${rewardFor(n)}`;
-    if (pic.toBlob && typeof File === 'function') pic.toBlob(b => { if (b && couponNo === n) couponFile = new File([b], `coupon-level-${n}.png`, {type: 'image/png'}); }, 'image/png');
+    const pic = couponPicture(n, false), cut = couponPicture(n, true);
+    $('#cp-img').src = cut.toDataURL('image/png'); $('#cp-img').alt = `Coupon for level ${n}: ${rewardFor(n)}`;
+    if (!pic.toBlob) return;
+    pic.toBlob(b => { if (b && couponNo === n && typeof File === 'function') couponFile = new File([b], `coupon-level-${n}.png`, {type: 'image/png'}); }, 'image/png');
+    cut.toBlob(b => { if (b && couponNo === n) couponCut = b; }, 'image/png');
   };
   draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);   // again once the lettering has loaded
   $('#cp-k').textContent = c.used ? 'Redeemed ' + new Date(c.used).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}) : 'Send it to redeem it';
   $('#cp-send').textContent = c.used ? 'Send again' : 'Send to redeem';
+  $('#cp-copy').textContent = 'Copy as sticker';
+  $('#cp-copy').hidden = !(navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem === 'function');
   $('#coupon').hidden = false; $('#cp-send').focus();
 }
+/* Sent or copied, the coupon is stamped as redeemed. */
+function couponUsed(close, said) {
+  const c = game.coup[couponNo]; if (!c) return;
+  c.used = c.used || Date.now(); saveGame();
+  if (close) $('#coupon').hidden = true; else { $('#cp-k').textContent = said; $('#cp-send').textContent = 'Send again'; }
+  if (here() === 'level') { const at = $('#v-level').scrollTop; openLevel(); $('#v-level').scrollTop = at; }
+}
 function sendCoupon() {
-  const n = couponNo, c = game.coup[n]; if (!c) return;
-  const text = `I'm redeeming my Level ${n} coupon: ${rewardFor(n)}`;
-  const used = () => { c.used = c.used || Date.now(); saveGame(); $('#coupon').hidden = true; if (here() === 'level') openLevel(); };
-  const plainText = () => { if (navigator.share) navigator.share({text}).then(used, () => {}); else { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); used(); } };
-  if (couponFile && navigator.canShare && navigator.canShare({files: [couponFile]})) navigator.share({files: [couponFile], text}).then(used, e => { if (e && e.name !== 'AbortError') plainText(); });
-  else plainText();
+  if (!game.coup[couponNo] || !couponFile) return;
+  /* The picture goes on its own: given words as well, some apps send only the words. */
+  if (navigator.canShare && navigator.canShare({files: [couponFile]})) return navigator.share({files: [couponFile]}).then(() => couponUsed(true), () => {});
+  const a = document.createElement('a');   // nowhere to share a picture from (a computer, say): save it instead
+  a.href = URL.createObjectURL(couponFile); a.download = couponFile.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  couponUsed(false, 'Picture saved: send it from there');
+}
+function copyCoupon() {
+  if (!game.coup[couponNo] || !couponCut) return;
+  navigator.clipboard.write([new ClipboardItem({'image/png': couponCut})]).then(() => { $('#cp-copy').textContent = 'Copied'; couponUsed(false, 'Copied: paste it into the chat'); }, () => { $('#cp-copy').textContent = 'Could not copy'; });
 }
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-coupon]');
   if (t) return showCoupon(+t.dataset.coupon);
   if (e.target.closest && e.target.closest('#cp-send')) return sendCoupon();
+  if (e.target.closest && e.target.closest('#cp-copy')) return copyCoupon();
   if (!$('#coupon').hidden && (e.target === $('#coupon') || e.target.closest('#cp-x'))) $('#coupon').hidden = true;
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#coupon').hidden) $('#coupon').hidden = true; });
@@ -2233,7 +2272,8 @@ const ACH = [
   {id: 'off1', icon: 'shield', t: 'Rehabilitated', d: 'Put right a question you had wrong twice'},
   {id: 'd3', icon: 'calendar', t: 'Good behaviour', d: 'Study three days in a row'},
   {id: 'd7', icon: 'calendar', t: 'A week on the record', d: 'Study seven days in a row'},
-  {id: 'd14', icon: 'calendar', t: 'Standing order', d: 'Study fourteen days in a row'}
+  {id: 'd14', icon: 'calendar', t: 'Standing order', d: 'Study fourteen days in a row'},
+  {id: 's50', icon: 'flame', t: 'Aggravated arson', d: '50 right in a row'}
 ];
 const ACHS = {}; ACH.forEach(a => { ACHS[a.id] = a; });
 const won = () => ACH.filter(a => game.ach[a.id]).length;
@@ -2281,7 +2321,7 @@ function unlock(id) {
 const finished = ch => !unseen(ch.core).length;
 /* After every mark: runs, tallies, and how much of the deck is known. */
 function award() {
-  [[2, 's2'], [5, 's5'], [10, 's10'], [20, 's20'], [30, 's30']].forEach(([n, id]) => { if (game.best >= n) unlock(id); });
+  [[2, 's2'], [5, 's5'], [10, 's10'], [20, 's20'], [30, 's30'], [50, 's50']].forEach(([n, id]) => { if (game.best >= n) unlock(id); });
   if (game.bad >= 10) unlock('honest');
   if (game.fixed >= 1) unlock('fix1');
   if (game.fixed >= 10) unlock('fix10');
@@ -2316,8 +2356,8 @@ function openTrophies() {
 /* The run of right answers, and the fire it feeds. It shows on the card round and on a mock paper in practice mode
    (never under exam conditions). The card rounds share one run, which carries on from round to round; each practice
    paper keeps its own, starting from nothing. heat() sets how hot the screen looks: 0 below two in a row, then 1 to 5
-   at 2, 5, 10, 15 and 20. */
-const HEAT = [2, 5, 10, 15, 20];
+   at 2, 5, 10, 15 and 20; past that, BLAZE adds four more stages at 25, 30, 40 and 50, the last. */
+const HEAT = [2, 5, 10, 15, 20], BLAZE = [25, 30, 40, 50];
 const hotView = () => $('#v-exam').classList.contains('on') ? $('#v-exam') : $('#v-study');
 const runOn = v => v.id === 'v-study' ? game.streak : X && X.kind === 'practice' ? X.streak | 0 : 0;
 /* A small flame drawn in squares, in two frames that swap. r is its red edge, o the orange in it, y the heart. */
@@ -2331,7 +2371,9 @@ const PIXFLAME = (() => {
 function breakStreak() { if (game.streak >= 2) fire.puff(); game.streak = 0; }
 function heat(grew) {
   const v = hotView(), n = runOn(v), chip = $('.streak', v);
+  const blaze = BLAZE.filter(x => n >= x).length;
   v.dataset.heat = HEAT.filter(x => n >= x).length;
+  if (blaze) v.dataset.blaze = blaze; else delete v.dataset.blaze;
   chip.innerHTML = n >= 2 ? `${PIXFLAME}<b>${n}</b>` : '';
   chip.setAttribute('aria-label', n >= 2 ? `${n} right in a row` : '');
   chip.classList.toggle('on', n >= 2);
@@ -2344,6 +2386,10 @@ function heat(grew) {
     v.appendChild(el); setTimeout(() => el.remove(), 1100);
   }
   if (n >= 20) { const box = $('.stage, .x-scroll', v); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
+  if (n === 20 || BLAZE.includes(n)) {   // a new stage of the fire: the screen flashes in its colour, and at fifty it rains confetti
+    const f = document.createElement('div'); f.className = 'flash'; v.appendChild(f); setTimeout(() => f.remove(), 720);
+    if (n === 50) confetti(v, 140);
+  }
 }
 /* The fire is pixel art that moves: a coarse grid of squares over the screen, drawn on two small canvases that the
    browser scales up without smoothing (flames behind the card and the bar, sparks in front). Each square holds a
@@ -2354,15 +2400,21 @@ function heat(grew) {
 const fire = (() => {
   if (!document.createElement('canvas').getContext || typeof Uint32Array === 'undefined') return {set() {}, puff() {}};
   const MAX = 36, STEP = 1 / 24;
-  /* three sets of colours, coolest first: fire, pink from 15 in a row, blue from 20 */
+  /* Sets of colours, coolest first: fire; pink from 15 in a row; blue from 20; violet from 30; white gold from 40.
+     At 50 the colours turn through the whole circle, a step every other tick: PRISM holds that wheel. */
   const RAMPS = [['#3b0f24', '#7d1626', '#c22a1e', '#ea5a1a', '#fb8c1c', '#ffb52a', '#ffd95a', '#fff4b8'],
                  ['#2c1040', '#5d1a66', '#a3207f', '#d93a92', '#f562a6', '#ff93bf', '#ffc4da', '#fff0f6'],
-                 ['#101a4d', '#1c2f8f', '#2a4fd6', '#3b82f6', '#4cb4ff', '#7fdcff', '#bdf2ff', '#f2fdff']];
-  const PALS = RAMPS.map(ramp => {   // heat → the canvas's own 32-bit colour; the coolest band is half see-through
+                 ['#101a4d', '#1c2f8f', '#2a4fd6', '#3b82f6', '#4cb4ff', '#7fdcff', '#bdf2ff', '#f2fdff'],
+                 ['#1a0b3d', '#3b1178', '#6a1fc2', '#9440ef', '#b46bff', '#d09aff', '#e7c8ff', '#faf0ff'],
+                 ['#7a3200', '#c25f00', '#f09200', '#ffbb14', '#ffd94a', '#ffec94', '#fff8d6', '#ffffff']];
+  const toPal = ramp => {   // heat → the canvas's own 32-bit colour; the coolest band is half see-through
     const pal = new Uint32Array(MAX + 1);
     for (let h = 1; h <= MAX; h++) { const band = Math.min(7, Math.floor((h - 1) * 8 / MAX)), c = parseInt(ramp[band].slice(1), 16); pal[h] = ((band ? 255 : 150) << 24 | (c & 255) << 16 | (c >> 8 & 255) << 8 | c >> 16) >>> 0; }
     return pal;
-  });
+  };
+  const hsl = (h, s, l) => { const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+  const PALS = RAMPS.map(toPal);
+  const PRISM = Array.from({length: 24}, (_, i) => { const ramp = [.2, .34, .46, .52, .56, .6, .66, .86].map((l, b) => hsl((i * 15 + b * 26) % 360, 1, l)); return {ramp, pal: toPal(ramp)}; });
   let host = null, back = null, front = null, bx = null, fx = null;
   let GW = 0, GH = 0, cw = 1, ch = 1, hot = null, cool = null, img = null, px = null;
   let sparks = [], puffs = [], raf = 0, streak = 0, last = 0, acc = 0, tick = 0, R = null, live = 0, owed = 0, set = 0;
@@ -2408,25 +2460,28 @@ const fire = (() => {
      a third of full height to all of it. */
   const sway = (x, t) => { const w = .5 + .5 * Math.sin(x * .8 + t * 2.3 + 1.5 * Math.sin(x * .31 - t * 1.1)); return .34 + .66 * w * Math.sqrt(w); };
   function feed() {
-    const s = streak, I = Math.min(1, (s - 1) / 19), t = tick * STEP, b = R.bar, c = R.card;
+    /* I: how far the run is towards 20. E: how far it is from 20 to 50, when everything grows again. */
+    const s = streak, I = Math.min(1, (s - 1) / 19), E = Math.max(0, Math.min(1, (s - 20) / 30)), t = tick * STEP, b = R.bar, c = R.card;
     /* the bar: its tip burns like a fuse, then the whole filled length */
-    for (let x = b.x1 - 1; x <= b.x1; x++) light(x, b.y, MAX, 3 + 2 * I);
-    if (s >= 4) for (let x = b.x0; x < b.x1 - 1; x++) light(x, b.y, MAX - 4, (2.2 + 2 * I) * sway(x * 1.7, t * 1.4));
+    for (let x = b.x1 - 1; x <= b.x1; x++) light(x, b.y, MAX, 3 + 2 * I + 3 * E);
+    if (s >= 4) for (let x = b.x0; x < b.x1 - 1; x++) light(x, b.y, MAX - 4, (2.2 + 2 * I + 3 * E) * sway(x * 1.7, t * 1.4));
+    /* from 30 in a row flames climb the edges of the screen as well */
+    if (s >= 30) { const m = 3 + Math.round(5 * E); for (let k = 0; k < m; k++) for (let side = 0; side < 2; side++) { const y = GH - 1 - ((tick * .5 + (k + side * .5) * GH / m) % GH | 0), x = side ? GW - 1 : 0; light(x, y, MAX, 8 + 8 * E); light(x, y + 1, MAX, 8 + 8 * E); light(side ? x - 1 : x + 1, y + 1, MAX - 8, 5 + 4 * E); } }
     if (!c) return;
     /* the top edge of the card catches from its right corner, and is alight from end to end at five in a row */
-    const wide = c.x1 - c.x0 + 1, from = c.x1 + 1 - Math.max(5, Math.round(wide * Math.min(1, (s - 1) / 4))), tall = 5 + 9 * I;
+    const wide = c.x1 - c.x0 + 1, from = c.x1 + 1 - Math.max(5, Math.round(wide * Math.min(1, (s - 1) / 4))), tall = 5 + 9 * I + 9 * E;
     for (let x = from; x <= c.x1; x++) light(x, c.y0, MAX, tall * sway(x, t) * (x - from < 3 ? .45 + .18 * (x - from) : 1));
     /* then small flames climb its sides, one after another, further up the longer the run */
     if (s >= 5) {
-      const reach = Math.max(8, Math.round((c.y1 - c.y0) * (.3 + .7 * I))), n = 2 + Math.round(3 * I), high = 7 + 5 * I;
+      const reach = Math.max(8, Math.round((c.y1 - c.y0) * (.3 + .7 * I))), n = 2 + Math.round(3 * I + 3 * E), high = 7 + 5 * I + 5 * E;
       for (let k = 0; k < n; k++) for (let side = 0; side < 2; side++) {
         const y = c.y0 + reach - ((tick * .3 + (k + side * .5) * reach / n) % reach | 0), x = side ? c.x1 + 1 : c.x0 - 1, out = side ? x + 1 : x - 1;
         light(x, y, MAX, high); light(x, y + 1, MAX, high); light(out, y + 1, MAX - 6, high * .55); light(out, y, MAX - 12, high * .4);
       }
     }
     /* far into a run, the foot of the screen */
-    if (s >= 15) { const J = Math.min(1, (s - 14) / 8); for (let x = 0; x < GW; x++) light(x, GH - 1, MAX, (6 + 13 * J) * sway(x * .55, t * .6)); }
-    if (s >= 5) for (owed += (1 + 9 * I) * STEP; owed >= 1; owed--) sparks.push({x: from + Math.random() * (c.x1 - from + 1), y: c.y0 - 1 - Math.random() * tall * .6, vx: (Math.random() - .5) * 4, vy: 6 + Math.random() * 10, life: .6 + Math.random() * .9, w: Math.random() * 6});
+    if (s >= 15) { const J = Math.min(1, (s - 14) / 8); for (let x = 0; x < GW; x++) light(x, GH - 1, MAX, (6 + 13 * J + 14 * E) * sway(x * .55, t * .6)); }
+    if (s >= 5) for (owed += (1 + 9 * I + 22 * E) * STEP; owed >= 1; owed--) sparks.push({x: from + Math.random() * (c.x1 - from + 1), y: c.y0 - 1 - Math.random() * tall * .6, vx: (Math.random() - .5) * 4, vy: 6 + Math.random() * 10, life: .6 + Math.random() * .9, w: Math.random() * 6});
   }
   function step() {
     tick++;
@@ -2449,16 +2504,16 @@ const fire = (() => {
     for (const p of puffs) { p.life -= STEP; p.y -= p.vy * STEP; p.x += p.vx * STEP; }
     const lid = R ? R.bar.y - 3 : 0;   // sparks go out before they reach the title
     sparks = sparks.filter(p => p.life > 0 && p.y > lid); puffs = puffs.filter(p => p.life > 0);
-    if (sparks.length > 90) sparks.splice(0, sparks.length - 90);
+    if (sparks.length > 170) sparks.splice(0, sparks.length - 170);
   }
   function draw() {
-    const pal = PALS[set];
+    const turn = set === 5 ? PRISM[(tick >> 1) % PRISM.length] : null, pal = turn ? turn.pal : PALS[set];
     live = 0;
     for (let i = 0, n = GW * GH; i < n; i++) { const h = hot[i]; px[i] = pal[h]; if (h) live++; }
     bx.putImageData(img, 0, 0);
     for (const p of puffs) { const a = p.life / p.max; bx.fillStyle = `rgba(160,168,190,${a > .66 ? .55 : a > .33 ? .36 : .18})`; const z = a > .5 ? 2 : 1; bx.fillRect(p.x | 0, p.y | 0, z, z); }
     fx.clearRect(0, 0, GW, GH);
-    const ramp = RAMPS[set];
+    const ramp = turn ? turn.ramp : RAMPS[set];
     for (const p of sparks) { const a = p.life; fx.fillStyle = ramp[a > .7 ? 7 : a > .45 ? 6 : a > .2 ? 5 : 3]; if ((p.w | 0) % 5) fx.fillRect(p.x | 0, p.y | 0, 1, 1); }   // every so often a spark blinks
   }
   function frame(t) {
@@ -2476,7 +2531,7 @@ const fire = (() => {
   }
   const run = () => { if (!raf && !reduced) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   return {
-    set(n) { streak = n; if (n >= 2) { set = n >= 20 ? 2 : n >= 15 ? 1 : 0; run(); } },
+    set(n) { streak = n; if (n >= 2) { set = n >= 50 ? 5 : n >= 40 ? 4 : n >= 30 ? 3 : n >= 20 ? 2 : n >= 15 ? 1 : 0; run(); } },
     /* The run has ended: the fire sinks, and smoke goes up in squares. */
     puff() {
       if (reduced || !R || !GW || host !== where()) return;
